@@ -6,10 +6,10 @@ import { ArrowRight, Brain, Check, ChevronRight, Leaf, Minus, Package, Plus, Shi
 import ProductReviews, { RatingSummary } from '@/components/ProductReviews'
 import { useCart } from '@/lib/CartContext'
 import NutritionTable from '@/components/NutritionTable'
+import AbarIntro from '@/components/AbarIntro'
 import { SHIPPING_CONFIG } from '@/lib/constants'
 
 const ingredientIcons = [Brain, Sparkles, Leaf]
-const PACK_CLIP = { clipPath: 'polygon(0 0, 88% 0, 100% 11%, 100% 100%, 0 100%)' }
 
 function PPowderPage({ product }) {
   const [email, setEmail] = useState('')
@@ -120,6 +120,7 @@ export default function ProductPage({ product }) {
 
   return (
     <div className="abar-world min-h-screen pb-20">
+      {isAbar && <AbarIntro />}
       <div className="brand-container pt-6 sm:pt-8">
         <nav className="mb-6 flex items-center gap-2 text-sm text-[#B9AA93]" aria-label="Breadcrumb">
           <Link href="/shop" className="transition-colors hover:text-[#E2C27E]">Shop</Link>
@@ -131,11 +132,11 @@ export default function ProductPage({ product }) {
           <div className="relative flex min-h-[340px] items-center justify-center rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_35%,#3A271C_0%,#241812_70%)] p-8 sm:min-h-[480px] sm:p-12">
             {product.bundleQty ? (
               <div className="flex flex-col items-center gap-3">
-                <img src={product.image} alt="A-Bar box" width="795" height="640" style={PACK_CLIP} className="w-[70%] shadow-[0_30px_60px_rgba(0,0,0,0.5)]" />
+                <img src={product.image} alt="A-Bar box" width="784" height="493" className="w-[70%] shadow-[0_30px_60px_rgba(0,0,0,0.5)]" />
                 <span className="font-display text-6xl font-black text-[#E2C27E] [font-stretch:80%]">×{product.bundleQty}</span>
               </div>
             ) : (
-              <img src={product.image} alt="BeGood A-Bar box: a brass axe in a chopping block, with the line Calm mind. Sharp focus." width="795" height="640" style={PACK_CLIP} className="w-full max-w-[560px] shadow-[0_40px_80px_rgba(0,0,0,0.55)]" />
+              <img src={product.image} alt="BeGood A-Bar box: a brass axe in a chopping block, with the line Calm mind. Sharp focus." width="784" height="493" className="w-full max-w-[560px] shadow-[0_40px_80px_rgba(0,0,0,0.55)]" />
             )}
             {isAbar && (
               <div className="absolute left-5 top-5 rounded-full border border-[#E2C27E]/30 bg-[#1A110C]/80 px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#E2C27E] backdrop-blur">

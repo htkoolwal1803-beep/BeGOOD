@@ -345,3 +345,101 @@
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* A-Bar intro: axe strikes the stump, "HARD WORK" appears, zoom into the box */
+.abar-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  visibility: hidden;
+  background: radial-gradient(ellipse at 50% 55%, #3A271C 0%, #1A110C 65%);
+  overflow: hidden;
+}
+.abar-intro[data-state="play"],
+.bg-intro-play .abar-intro {
+  visibility: visible;
+  animation: bgIntroOut 0.55s ease-in 2.9s forwards;
+}
+.bg-intro-lock,
+.bg-intro-lock body { overflow: hidden; }
+.abar-intro__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.abar-intro__scene {
+  grid-area: 1 / 1;
+  width: min(135vw, 100vh);
+  height: min(135vw, 100vh);
+  animation: bgIntroSceneOut 0.5s ease-in 2.0s forwards;
+}
+.abar-intro__axe {
+  transform: rotate(98deg);
+  animation: bgIntroAxe 0.75s 0s forwards;
+}
+.abar-intro__shake { animation: bgIntroShake 0.32s linear 0.62s; }
+.abar-intro__flash { opacity: 0; animation: bgIntroFlash 0.45s ease-out 0.62s; }
+.abar-intro__crack { stroke-dasharray: 60; stroke-dashoffset: 60; animation: bgIntroCrack 0.25s ease-out 0.64s forwards; }
+.abar-intro__chip { opacity: 0; transform-box: fill-box; transform-origin: center; animation: bgIntroChip 0.75s cubic-bezier(.2,.7,.4,1) 0.62s; }
+.abar-intro__engrave { opacity: 0; animation: bgIntroEngrave 0.5s ease-out 0.9s forwards; }
+.abar-intro__box {
+  grid-area: 1 / 1;
+  width: min(88vw, 130vh);
+  height: auto;
+  opacity: 0;
+  box-shadow: 0 40px 80px rgba(0,0,0,.55);
+  animation: bgIntroBox 1.45s cubic-bezier(.45,0,.2,1) 1.95s forwards;
+}
+.abar-intro__skip {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(226,194,126,.45);
+  background: rgba(26,17,12,.6);
+  color: #F3EBDD;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.abar-intro__skip:hover { border-color: #E2C27E; }
+@keyframes bgIntroAxe {
+  0% { transform: rotate(98deg); animation-timing-function: ease-out; }
+  22% { transform: rotate(108deg); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  82% { transform: rotate(-3deg); animation-timing-function: ease-out; }
+  92% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes bgIntroShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 5px); }
+  40% { transform: translate(5px, -4px); }
+  60% { transform: translate(-3px, 3px); }
+  80% { transform: translate(2px, -1px); }
+}
+@keyframes bgIntroFlash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bgIntroCrack { to { stroke-dashoffset: 0; } }
+@keyframes bgIntroChip {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 120px)) rotate(var(--r)); }
+}
+@keyframes bgIntroEngrave {
+  0% { opacity: 0; fill: #FFF3C4; }
+  40% { opacity: 1; fill: #FFF8DC; }
+  100% { opacity: 1; fill: #4A3410; }
+}
+@keyframes bgIntroSceneOut { to { opacity: 0; transform: scale(1.08); } }
+@keyframes bgIntroBox {
+  0% { opacity: 0; transform: scale(1.25); }
+  30% { opacity: 1; transform: scale(1); }
+  55% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+@keyframes bgIntroOut { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .abar-intro { display: none !important; }
+}

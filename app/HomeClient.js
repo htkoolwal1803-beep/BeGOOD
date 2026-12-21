@@ -7,7 +7,6 @@ import { useCart } from '@/lib/CartContext'
 import { getProductById } from '@/lib/products'
 import { ABAR_HERO_SRC } from '@/components/HeroPack'
 
-const PACK_CLIP = { clipPath: 'polygon(0 0, 88% 0, 100% 11%, 100% 100%, 0 100%)' }
 
 // The three moments printed on the side panels of the A-Bar box.
 const moments = [
@@ -113,10 +112,10 @@ export default function Home() {
             <img
               src={ABAR_HERO_SRC}
               alt="BeGood A-Bar box: a brass axe in a chopping block, with the line Calm mind. Sharp focus."
-              width="795"
-              height="640"
+              width="784"
+              height="493"
               fetchPriority="high"
-              style={PACK_CLIP}
+             
               className="relative block h-auto w-full shadow-[0_40px_80px_rgba(0,0,0,0.55)]"
             />
           </div>

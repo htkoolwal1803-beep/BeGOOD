@@ -6,7 +6,6 @@ import { useCart } from '@/lib/CartContext'
 import { useState } from 'react'
 import { RatingSummary } from '@/components/ProductReviews'
 
-const PACK_CLIP = { clipPath: 'polygon(0 0, 88% 0, 100% 11%, 100% 100%, 0 100%)' }
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart()
@@ -54,7 +53,7 @@ export default function ProductCard({ product }) {
           </span>
         ) : (
           <span className="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-[#241812] p-5">
-            <img src={product.image} alt={product.name} width="795" height="640" loading="lazy" style={PACK_CLIP} className="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
+            <img src={product.image} alt={product.name} width="784" height="493" loading="lazy" className="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
           </span>
         )}
       </Link>
