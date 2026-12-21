@@ -8,6 +8,7 @@ import { sendEmail, getEmailStatus, layout, siteUrl, siteLink } from '@/lib/emai
 import { TEMPLATE_KEYS, DEFAULT_TEMPLATES, mergeTemplate, fillTemplate, bodyToHtml, whatsappBody } from '@/lib/emailTemplates'
 import { sendWhatsAppTemplate, isWhatsAppConfigured, toWhatsAppNumber } from '@/lib/whatsapp'
 import { feedbackToReview, hasAdverseReport } from '@/lib/feedbackToReview'
+import { financeAuthorized, orderForFinance, notifyFinance } from '@/lib/finance'
 import { retentionQuery, fulfillmentUpdate, acquireRetentionRun } from '@/lib/retention.mjs'
 
 export const maxDuration = 300
@@ -187,6 +188,16 @@ export async function GET(request) {
     }
 
   try {
+    // GET /api/finance/orders?since=ISO - read-only order feed for BeGood Finance (shared secret).
+    if (segments[0] === 'finance' && segments[1] === 'orders' && segments.length === 2) {
+      if (!financeAuthorized(request)) return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 })
+      const { db } = await connectToDatabase()
+      const since = request.nextUrl.searchParams.get('since')
+      const filter = since ? { $or: [{ createdAt: { $gte: since } }, { updatedAt: { $gte: since } }, { shippedAt: { $gte: since } }, { deliveredAt: { $gte: since } }] } : {}
+      const orders = await db.collection('orders').find(filter).sort({ createdAt: 1 }).limit(5000).toArray()
+      return NextResponse.json({ success: true, orders: orders.map(orderForFinance) })
+    }
+
     if (segments[0] === 'admin' && segments[1] === 'email-status' && segments.length === 2) {
       return NextResponse.json({ success: true, email: await getEmailStatus() })
     }
@@ -931,6 +942,7 @@ export async function POST(request) {
         createdVia: 'razorpay_verified'
       }
       await db.collection('orders').insertOne(order)
+      await notifyFinance()
       await db.collection('pending_payments').deleteOne({ _id: pending._id })
       await db.collection('analytics').insertOne({
         event: 'order_completed',
@@ -1016,6 +1028,7 @@ export async function POST(request) {
           }
 
           await db.collection('orders').insertOne(order)
+      await notifyFinance()
           await db.collection('pending_payments').deleteOne({ _id: pendingOrder._id })
 
           console.log(`Order ${order.orderId} created via webhook for payment ${paymentId}`)
@@ -1558,6 +1571,7 @@ export async function POST(request) {
       }
       
       await db.collection('orders').insertOne(order)
+      await notifyFinance()
       
       // Clean up pending payment after successful order creation
       if (body.phone) {
@@ -1666,6 +1680,7 @@ export async function POST(request) {
         status: 'Subscription Active'
       }
       await db.collection('orders').insertOne(order)
+      await notifyFinance()
       
       return NextResponse.json({ success: true, subscription, order })
     }
@@ -2464,7 +2479,8 @@ export async function PUT(request) {
       if (result.matchedCount === 0) {
         return NextResponse.json({ success: false, message: 'Order not found' }, { status: 404 })
       }
-      
+      await notifyFinance()
+
       return NextResponse.json({ success: true })
     }
 
