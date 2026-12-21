@@ -42,6 +42,11 @@ function PPowderPage({ product }) {
           <h1 className="mt-6 font-serif text-6xl font-medium leading-none tracking-[-0.02em] sm:text-[5rem]">{product.name}<span className="italic text-[#F4BFB8]">.</span></h1>
           <p className="mt-4 font-serif text-[1.9rem] italic leading-tight text-[#F4D3CF]">{product.tagline}</p>
           <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-[#E9CFD6]">{product.fullDescription}</p>
+          <div className="mt-6 max-w-xl rounded-2xl border border-[#F4D3CF]/40 bg-[#F4D3CF]/10 p-4 text-[14px] leading-relaxed text-[#FBEDEA]">
+            <p><strong>Please note:</strong> If you have any medical condition, do not consider P-Powder a replacement for treatment. Consult your doctor before consuming it.</p>
+            <p className="mt-2"><strong>Do not consume if you are pregnant or trying to conceive.</strong></p>
+          </div>
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#E9CFD6]">Questions? Call <a href="tel:+918000366966" className="font-semibold text-[#F4D3CF] underline">+91 80003 66966</a> or email <a href="mailto:support@begoodshop.in" className="font-semibold text-[#F4D3CF] underline">support@begoodshop.in</a>.</p>
         </div>
         <form onSubmit={join} className="flex flex-col gap-4 rounded-[28px] bg-[#FBEDEA] p-9 text-[#3B1D36]">
           <h2 className="font-serif text-3xl font-semibold tracking-normal">Be first to know</h2>
@@ -225,7 +230,7 @@ export default function ProductPage({ product }) {
               <div className="border-b border-[#241812]/10 p-6 sm:p-8">
                 <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#8A6A2E]">Complete formula · Made with natural ingredients</p>
                 <h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Every ingredient, clearly listed.</h2>
-                <p className="mt-3 text-[#5A4A3D]">The same list that’s printed on the box.</p>
+                <p className="mt-3 text-[#5A4A3D]">Everything that goes into the bar.</p>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4">
                 {product.fullIngredients.map((ingredient, index) => (

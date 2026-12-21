@@ -19,7 +19,7 @@ const moments = [
 const ingredients = [
   { num: '01', name: 'L-Theanine', text: 'An amino acid found in tea, studied for relaxed alertness without drowsiness.' },
   { num: '02', name: 'Magnesium glycinate', text: 'A well-absorbed form of magnesium that supports normal nervous-system function.' },
-  { num: '03', name: 'Whole-food base', text: 'Oats, almond butter, walnuts, pumpkin seeds, cocoa and dates, in a 40 g bar you can eat anywhere.' }
+  { num: '03', name: 'Whole-food base', text: 'Oats, almond butter, almond flour, walnuts, pumpkin seeds, cocoa and dates, in a 40 g bar you can eat anywhere.' }
 ]
 
 // Customer words as given; "…" marks a cut.
@@ -151,7 +151,7 @@ export default function Home() {
             <p className="kicker">What’s inside</p>
             <h2 className="mt-3.5 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] [font-stretch:90%] sm:text-[3.25rem]">Made with natural ingredients. Nothing to hide.</h2>
             <p className="mt-6 text-[17px] leading-[1.7] text-[#CFC2AE]">
-              Rolled oats, almond butter, dates, walnuts, chicory, pumpkin seeds, cocoa and coffee, with L-Theanine and magnesium glycinate. Sweetened with dates. Every ingredient is printed on the box.
+              Rolled oats, almond butter, almond flour, dates, walnuts, chicory, pumpkin seeds, cocoa and coffee, with L-Theanine and magnesium glycinate. Sweetened with dates. Every ingredient is listed on the product page.
             </p>
             <Link href="/research" className="mt-6 inline-flex items-center gap-2 font-bold text-[#E2C27E] hover:text-[#F2D89E]">See the research and its limits <ArrowRight className="h-4 w-4" /></Link>
           </div>
@@ -229,8 +229,12 @@ export default function Home() {
             <p className="inline-block rounded-full bg-[#F4D3CF] px-3.5 py-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#4A2443]">Coming soon</p>
             <h2 className="mt-6 font-serif text-6xl font-medium leading-none tracking-[-0.02em] sm:text-[5rem]">P-Powder<span className="italic text-[#F4BFB8]">.</span></h2>
             <p className="mt-4 font-serif text-[1.9rem] italic leading-tight text-[#F4D3CF]">For period-day comfort.</p>
-            {/* TODO: replace with the P-Powder description from BeGood */}
-            <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-[#E9CFD6]">A new product from BeGood is on its way. Join the waitlist and we’ll let you know the day it launches.</p>
+            <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-[#E9CFD6]">P-Powder is a tasty, water-mixable powder that you have to take for 4 days, from day -1 to day 3 of your period. It will help you with your muscle cramps, your pain in the abdomen area, and mood regulation. It is made with all natural ingredients, so taking it for an additional 1 to 2 days wouldn’t be harmful if your period is delayed by 1 to 2 days. Launching January–March 2027, exclusively on begoodshop.in.</p>
+            <div className="mt-6 max-w-xl rounded-2xl border border-[#F4D3CF]/40 bg-[#F4D3CF]/10 p-4 text-[14px] leading-relaxed text-[#FBEDEA]">
+              <p><strong>Please note:</strong> If you have any medical condition, do not consider P-Powder a replacement for treatment. Consult your doctor before consuming it.</p>
+              <p className="mt-2"><strong>Do not consume if you are pregnant or trying to conceive.</strong></p>
+            </div>
+            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#E9CFD6]">Questions? Call <a href="tel:+918000366966" className="font-semibold text-[#F4D3CF] underline">+91 80003 66966</a> or email <a href="mailto:support@begoodshop.in" className="font-semibold text-[#F4D3CF] underline">support@begoodshop.in</a>.</p>
             <p className="mt-8 text-sm tracking-[0.04em] text-[#D9B3C4]">A new world from BeGood · Same promise: made with natural ingredients</p>
           </div>
           <form onSubmit={handleNotify} className="flex flex-col gap-4 rounded-[28px] bg-[#FBEDEA] p-9 text-[#3B1D36]">

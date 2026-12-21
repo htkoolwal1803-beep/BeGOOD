@@ -58,8 +58,8 @@ export default function ShopPage() {
           </div>
           <div className="grid border-t border-white/10 sm:grid-cols-3 lg:border-l lg:border-t-0">
             {[
-              [FlaskConical, 'Transparent formula', 'Every ingredient is listed on the box and on the product page.'],
-              [Leaf, 'Made with natural ingredients', 'Oats, almond butter, walnuts, pumpkin seeds, cocoa and dates.'],
+              [FlaskConical, 'Transparent formula', 'Every ingredient is listed on the product page.'],
+              [Leaf, 'Made with natural ingredients', 'Oats, almond butter, almond flour, walnuts, pumpkin seeds, cocoa and dates.'],
               [Microscope, 'Research-led', 'Ingredients chosen from published research, with the limits explained on our research page.']
             ].map(([Icon, title, text]) => (
               <div key={title} className="border-b border-white/10 p-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0 lg:flex lg:flex-col lg:justify-end">

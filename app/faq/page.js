@@ -17,7 +17,7 @@ const groups = [
       },
       {
         question: 'What are the full ingredients?',
-        answer: 'A-Bar contains rolled oats, almond butter, dates, walnuts, chicory powder, pumpkin seeds, glycerin, cocoa butter, cocoa powder, sunflower lecithin, coffee, L-Theanine, magnesium glycinate, pink salt, vitamin E and vanilla extract. It is made with natural ingredients and sweetened with dates.'
+        answer: 'A-Bar contains rolled oats, almond butter, almond flour, dates, walnuts, chicory powder, pumpkin seeds, glycerin, cocoa butter, cocoa powder, sunflower lecithin, coffee, L-Theanine, magnesium glycinate, pink salt, vitamin E and vanilla extract. It is made with natural ingredients and sweetened with dates.'
       },
       {
         question: 'How is the formula intended to work?',
@@ -159,7 +159,7 @@ groups.push(...[
       },
       {
         "question": "How do I contact BeGood about an order?",
-        "answer": "Use the contact page and include your order number and a description of the issue. For wrong, missing or transit-damaged items, the published policy asks you to report the issue within 24 hours of delivery with clear photos.",
+        "answer": "Call +91 80003 66966, email support@begoodshop.in or use the contact page, and include your order number and a description of the issue. For wrong, missing or transit-damaged items, the published policy asks you to report the issue within 24 hours of delivery with clear photos.",
         "href": "/contact"
       }
     ]

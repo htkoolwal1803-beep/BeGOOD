@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Mail, MapPin, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
 import BrandLogo from '@/components/BrandLogo'
 
 const explore = [
@@ -28,6 +28,9 @@ export default function Footer() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="mailto:support@begoodshop.in" className="inline-flex items-center gap-2 rounded-full border border-[#E2C27E]/30 px-4 py-2.5 text-sm font-semibold text-[#F3EBDD] transition-colors hover:border-[#E2C27E]">
                 <Mail className="h-4 w-4 text-[#E2C27E]" /> support@begoodshop.in
+              </a>
+              <a href="tel:+918000366966" className="inline-flex items-center gap-2 rounded-full border border-[#E2C27E]/30 px-4 py-2.5 text-sm font-semibold text-[#F3EBDD] transition-colors hover:border-[#E2C27E]">
+                <Phone className="h-4 w-4 text-[#E2C27E]" /> +91 80003 66966
               </a>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm text-[#CFC2AE]">
                 <MapPin className="h-4 w-4 text-[#E2C27E]" /> Jaipur, India
