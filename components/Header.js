@@ -6,6 +6,7 @@ import { useCart } from '@/lib/CartContext'
 import { useAuth } from '@/lib/AuthContext'
 import { useState } from 'react'
 import BrandLogo from '@/components/BrandLogo'
+import TopStrip from '@/components/TopStrip'
 
 export default function Header() {
   const { cartCount } = useCart()
@@ -31,9 +32,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-[#E2C27E]/15 bg-[#1A110C]/95 text-[#F3EBDD] backdrop-blur-xl">
       <meta name="google-site-verification" content="H0iZwFX5FeTVI0TST6S9N6Ef-rUefSS9biYBMVhIwto" />
 
-      <div className="bg-[#E2C27E] px-4 py-2 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-[#1A110C] sm:text-xs">
-        Free first-order delivery over ₹249 · Made with natural ingredients
-      </div>
+      <TopStrip />
 
       <div className="brand-container">
         <div className="flex h-[72px] items-center justify-between gap-4 lg:h-[82px]">
