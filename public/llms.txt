@@ -1,0 +1,29 @@
+# BeGood
+
+> BeGood is a functional food brand based in Jaipur, India. Its first product, A-Bar, is a 40 g functional chocolate bar with L-Theanine, magnesium glycinate and chicory root, sweetened with dates and honey. It is made as a calm-focus ritual before high-stakes moments such as exams, job interviews and presentations. A-Bar is a food, not a medicine, and is not a treatment for anxiety or any other condition.
+
+## Products
+- A-Bar, single 40 g bar: Rs 125. https://begoodshop.in/product/begood-abar-001
+- A-Bar Duo, 2 x 40 g: Rs 250. https://begoodshop.in/product/begood-abar-2pack
+- A-Bar Five Pack, 5 x 40 g: Rs 600. https://begoodshop.in/product/begood-abar-5pack
+
+## About A-Bar
+- Key ingredients: L-Theanine, magnesium glycinate, chicory root extract.
+- Full ingredients: L-Theanine, vitamin E, walnuts, chicory powder, cocoa powder, pumpkin seeds, coffee, dark chocolate, rolled oats, almond butter, dates, cocoa butter, honey, pink salt, magnesium glycinate, soy lecithin, glycerin, vanilla extract.
+- Vegetarian, not vegan (contains honey). Contains walnuts, almonds and soy.
+- Not sugar-free: about 8 g total sugars per 40 g bar. Contains coffee and cocoa, so it is not caffeine-free.
+- Intended use: one bar shortly before an exam, interview, presentation or demanding workday. A specific onset time has not been established, and individual experiences vary.
+- Evidence: L-Theanine and magnesium have been studied as ingredients; there is no human clinical trial of A-Bar itself. Details and limits: https://begoodshop.in/research
+
+## Buying
+- Sold online at https://begoodshop.in. Delivery fees are shown at checkout based on the pincode; self-pickup is available in Jaipur.
+- Payment through Razorpay (UPI, cards, netbanking). Cash on delivery for eligible products.
+
+## Key pages
+- Shop: https://begoodshop.in/shop
+- How it works: https://begoodshop.in/how-it-works
+- Research and nutrition: https://begoodshop.in/research
+- Guide, staying calm before exams and interviews: https://begoodshop.in/guides/calm-before-exams-interviews
+- FAQ: https://begoodshop.in/faq
+- About: https://begoodshop.in/about
+- Contact: https://begoodshop.in/contact

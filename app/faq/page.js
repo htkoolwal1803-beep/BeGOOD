@@ -1,4 +1,5 @@
-import { pageMetadata } from '@/lib/seo'
+import { pageMetadata, faqSchema } from '@/lib/seo'
+import StructuredData from '@/components/StructuredData'
 export const metadata = pageMetadata("A-Bar FAQs: Nutrition, Caffeine, Ingredients & Orders | BeGood", "Answers about BeGood A-Bar sugar, caffeine, calories, ingredients, research, allergies, daily use, delivery and orders.", "/faq")
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, HelpCircle, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react'
@@ -168,6 +169,7 @@ groups.push(...[
 export default function FAQPage() {
   return (
     <div className="brand-page min-h-screen pb-20">
+      <StructuredData data={faqSchema(groups.flatMap(group => group.questions))} />
       <section className="relative overflow-hidden border-b border-[#e4d8c7] py-16 sm:py-24">
         <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#d8c9e8]/40 blur-3xl" />
         <div className="brand-container relative text-center">

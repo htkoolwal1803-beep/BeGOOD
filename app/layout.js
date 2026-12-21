@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/lib/seo'
+import { SITE_URL, organizationSchema } from '@/lib/seo'
 import StructuredData from '@/components/StructuredData'
 import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
@@ -20,7 +20,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="smooth-scroll">
+    <html lang="en-IN" className="smooth-scroll">
       <head>
         {/* Google Analytics 4 */}
         <Script
@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
         <StructuredData data={{
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'Organization', '@id': SITE_URL + '/#organization', name: 'BeGood', url: SITE_URL },
+            organizationSchema,
             { '@type': 'WebSite', '@id': SITE_URL + '/#website', name: 'BeGood', url: SITE_URL, publisher: { '@id': SITE_URL + '/#organization' } },
           ],
         }} />
