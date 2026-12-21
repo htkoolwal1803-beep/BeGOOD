@@ -93,7 +93,7 @@ export default function Home() {
           <div>
             <p className="kicker">A-Bar · Functional chocolate</p>
             <h1 className="mt-5 font-display text-[3.4rem] font-extrabold leading-[0.95] tracking-[-0.035em] text-[#F3EBDD] [font-stretch:88%] sm:text-7xl lg:text-[5.5rem]">
-              Calm mind.<br />Sharp focus.
+              Calm mind<br />Sharp focus
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-[#CFC2AE]">
               A 40&nbsp;g functional chocolate bar with L-Theanine and magnesium glycinate, made for the moments you have to perform: the deadline, the interview, the room where everyone is watching.
@@ -150,7 +150,7 @@ export default function Home() {
             <p className="kicker">What’s inside</p>
             <h2 className="mt-3.5 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] [font-stretch:90%] sm:text-[3.25rem]">Made with natural ingredients. Nothing to hide.</h2>
             <p className="mt-6 text-[17px] leading-[1.7] text-[#CFC2AE]">
-              Rolled oats, almond butter, almond flour, dates, walnuts, chicory, pumpkin seeds, cocoa and coffee, with L-Theanine and magnesium glycinate. Sweetened with dates. Every ingredient is listed on the product page.
+              Dates, almond butter, roasted oats, almond flour, pumpkin seeds, walnuts, chicory inulin, cocoa and coffee, with L-Theanine and magnesium glycinate. Sweetened with dates, with no added sugar. Every ingredient is listed on the product page.
             </p>
             <Link href="/research" className="mt-6 inline-flex items-center gap-2 font-bold text-[#E2C27E] hover:text-[#F2D89E]">See the research and its limits <ArrowRight className="h-4 w-4" /></Link>
           </div>

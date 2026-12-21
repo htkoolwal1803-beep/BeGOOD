@@ -6,7 +6,6 @@ import { ArrowRight, Brain, Check, ChevronRight, Leaf, Minus, Package, Plus, Shi
 import ProductReviews, { RatingSummary } from '@/components/ProductReviews'
 import { useCart } from '@/lib/CartContext'
 import NutritionTable from '@/components/NutritionTable'
-import AbarIntro from '@/components/AbarIntro'
 import { SHIPPING_CONFIG } from '@/lib/constants'
 
 const ingredientIcons = [Brain, Sparkles, Leaf]
@@ -120,7 +119,6 @@ export default function ProductPage({ product }) {
 
   return (
     <div className="abar-world min-h-screen pb-20">
-      {isAbar && <AbarIntro />}
       <div className="brand-container pt-6 sm:pt-8">
         <nav className="mb-6 flex items-center gap-2 text-sm text-[#B9AA93]" aria-label="Breadcrumb">
           <Link href="/shop" className="transition-colors hover:text-[#E2C27E]">Shop</Link>
@@ -241,7 +239,7 @@ export default function ProductPage({ product }) {
                   </div>
                 ))}
               </div>
-              <p className="px-6 py-4 text-xs leading-5 text-[#5A4A3D] sm:px-8">Contains nuts (almonds, walnuts). Contains caffeine from coffee and cocoa. Check the pack before use if you have food allergies or sensitivities.</p>
+              <p className="px-6 py-4 text-xs leading-5 text-[#5A4A3D] sm:px-8">Allergens: contains oats (gluten) and nuts (almond, walnut). Contains caffeine; avoid at night. Not for children under 5, or pregnant or lactating women.</p>
             </section>
           )}
 

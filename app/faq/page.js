@@ -17,7 +17,7 @@ const groups = [
       },
       {
         question: 'What are the full ingredients?',
-        answer: 'A-Bar contains rolled oats, almond butter, almond flour, dates, walnuts, chicory powder, pumpkin seeds, glycerin, cocoa butter, cocoa powder, sunflower lecithin, coffee, L-Theanine, magnesium glycinate, pink salt, vitamin E and vanilla extract. It is made with natural ingredients and sweetened with dates.'
+        answer: 'A-Bar contains dates, almond butter, roasted oats, cocoa butter, almond flour, pumpkin seeds, walnuts, inulin (from chicory), cocoa powder (alkalised), humectant (INS 422), vanilla extract, emulsifier (INS 322, sunflower lecithin), instant coffee, L-Theanine, magnesium glycinate, vitamin E and pink salt. It is made with natural ingredients and sweetened with dates, with no added sugar.'
       },
       {
         question: 'How is the formula intended to work?',
@@ -25,7 +25,7 @@ const groups = [
       },
       {
         question: 'Is A-Bar vegetarian or vegan?',
-        answer: 'A-Bar is vegetarian. It contains walnuts and almonds; check the pack carefully if you have food allergies or sensitivities.'
+        answer: 'A-Bar is vegetarian. It contains oats (gluten) and nuts (almond, walnut); check the pack carefully if you have food allergies or sensitivities.'
       }
     ]
   },
@@ -79,12 +79,12 @@ groups.push(...[
     "questions": [
       {
         "question": "Is A-Bar sugar-free or sweetened naturally?",
-        "answer": "A-Bar is not sugar-free. It is sweetened with dates, which contribute natural sugars. The sugar figures on our research page come from a lab test of the previous recipe, which also contained honey; updated results for the current recipe will follow.",
+        "answer": "A-Bar is not sugar-free, but it has no added sugar. It is sweetened with dates, and one 40 g bar contains 8 g of total sugars, all from its ingredients.",
         "href": "/research"
       },
       {
         "question": "How many calories and how much protein are in one A-Bar?",
-        "answer": "One 40 g A-Bar provides approximately 175.92 kcal, 4.69 g protein and 4.50 g dietary fibre, calculated from the June 2026 laboratory results for the previous recipe. Updated results for the current recipe will follow. Bundle nutrition is stated per bar, not per whole pack.",
+        "answer": "One 40 g A-Bar provides 176 kcal, 4.7 g protein, 4.5 g dietary fibre, 9.4 g fat and 8 g total sugars (0 g added sugar), as printed on the pack. The full table is on the product page.",
         "href": "/research"
       },
       {
@@ -94,12 +94,12 @@ groups.push(...[
       },
       {
         "question": "How much magnesium and L-theanine are in A-Bar?",
-        "answer": "The lab measured total magnesium as Mg at 117.34 mg per 100 g, equivalent to approximately 46.94 mg per 40 g bar. This is total magnesium, not the weight of magnesium glycinate added. The report does not measure L-theanine; contact BeGood for current label information.",
+        "answer": "One 40 g bar contains 68 mg of magnesium (17% of the RDA) and 140 mg of L-Theanine, as printed on the pack.",
         "href": "/research"
       },
       {
         "question": "Does A-Bar contain nuts or gluten?",
-        "answer": "A-Bar contains walnuts, almonds and rolled oats. It uses sunflower lecithin, not soy lecithin. It should not be assumed to be gluten-free; gluten testing or certification is not established by the supplied report. Check the current pack and contact BeGood about allergy suitability before ordering.",
+        "answer": "Yes. A-Bar contains oats (gluten) and nuts (almond and walnut). It uses sunflower lecithin, not soy lecithin.",
         "href": "/contact"
       },
       {
@@ -129,7 +129,7 @@ groups.push(...[
       },
       {
         "question": "Can children, pregnant or breastfeeding people eat A-Bar?",
-        "answer": "The supplied evidence does not establish A-Bar suitability for children, pregnancy or breastfeeding. Review the full ingredient list with a qualified healthcare professional before use; do not infer suitability from the fact that it is chocolate.",
+        "answer": "The pack advises that A-Bar is not for children under 5 (because of its caffeine), or for pregnant or lactating women.",
         "href": "/contact"
       },
       {
