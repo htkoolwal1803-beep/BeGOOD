@@ -10,12 +10,12 @@ import { adminFetch, setAdminKey } from '@/lib/adminAuth'
 function Kpi({ label, value, sub, target, good }) {
   return (
     <div className="brand-card p-5">
-      <p className="text-xs uppercase tracking-wide text-[#6b736d] mb-1">{label}</p>
-      <p className={`text-3xl font-bold ${good === false ? 'text-[#b4472e]' : 'text-[#3f5a46]'}`}>
+      <p className="text-xs uppercase tracking-wide text-[#6B5D50] mb-1">{label}</p>
+      <p className={`text-3xl font-bold ${good === false ? 'text-[#b4472e]' : 'text-[#5A4030]'}`}>
         {value}
       </p>
-      {sub && <p className="text-sm text-[#59615b] mt-1">{sub}</p>}
-      {target && <p className="text-xs text-[#8b938b] mt-2">Target: {target}</p>}
+      {sub && <p className="text-sm text-[#5A4A3D] mt-1">{sub}</p>}
+      {target && <p className="text-xs text-[#8E806C] mt-2">Target: {target}</p>}
     </div>
   )
 }
@@ -61,18 +61,18 @@ export default function AdminKpisPage() {
       <div className="brand-page min-h-screen flex items-center justify-center px-4">
         <div className="brand-panel p-5 sm:p-8 w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-[#6f8a74]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Lock className="w-8 h-8 text-[#6f8a74]" />
+            <div className="w-16 h-16 bg-[#8A6A2E]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Lock className="w-8 h-8 text-[#8A6A2E]" />
             </div>
             <h1 className="font-playfair text-3xl font-bold mb-2">KPI Dashboard</h1>
-            <p className="text-[#59615b]">Enter password to continue</p>
+            <p className="text-[#5A4A3D]">Enter password to continue</p>
           </div>
           <form onSubmit={handleLogin} className="space-y-4">
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+              className="w-full min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
               placeholder="Enter admin password"
               required
             />
@@ -94,7 +94,7 @@ export default function AdminKpisPage() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="font-playfair text-3xl sm:text-4xl font-bold mb-1">KPI Dashboard</h1>
-            <p className="text-[#59615b]">The numbers that decide whether the business works</p>
+            <p className="text-[#5A4A3D]">The numbers that decide whether the business works</p>
           </div>
           <Link href="/admin">
             <Button variant="outline">
@@ -105,7 +105,7 @@ export default function AdminKpisPage() {
         </div>
 
         {loading && !k && (
-          <div className="flex items-center gap-2 text-[#59615b]">
+          <div className="flex items-center gap-2 text-[#5A4A3D]">
             <Loader2 className="w-5 h-5 animate-spin" />
             Loading metrics...
           </div>
@@ -116,7 +116,7 @@ export default function AdminKpisPage() {
             {/* The one that matters most for a consumable */}
             <section>
               <h2 className="flex items-center gap-2 font-semibold text-lg mb-3">
-                <RefreshCw className="w-5 h-5 text-[#6f8a74]" />
+                <RefreshCw className="w-5 h-5 text-[#8A6A2E]" />
                 Retention
               </h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -151,7 +151,7 @@ export default function AdminKpisPage() {
 
             <section>
               <h2 className="flex items-center gap-2 font-semibold text-lg mb-3">
-                <TrendingUp className="w-5 h-5 text-[#6f8a74]" />
+                <TrendingUp className="w-5 h-5 text-[#8A6A2E]" />
                 Conversion
               </h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -172,7 +172,7 @@ export default function AdminKpisPage() {
                 <Kpi label="Page views" value={k.funnel.pageViews} sub="Analytics events" />
                 <Kpi label="Add to cart" value={k.funnel.addToCart} />
               </div>
-              <p className="text-xs text-[#8b938b] mt-3">
+              <p className="text-xs text-[#8E806C] mt-3">
                 Visitor counts are approximated from analytics events, so read conversion
                 and abandonment as trend lines rather than exact figures.
               </p>
@@ -180,7 +180,7 @@ export default function AdminKpisPage() {
 
             <section>
               <h2 className="flex items-center gap-2 font-semibold text-lg mb-3">
-                <IndianRupee className="w-5 h-5 text-[#6f8a74]" />
+                <IndianRupee className="w-5 h-5 text-[#8A6A2E]" />
                 Revenue &amp; basket
               </h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -201,16 +201,16 @@ export default function AdminKpisPage() {
 
             <section>
               <h2 className="flex items-center gap-2 font-semibold text-lg mb-3">
-                <Users className="w-5 h-5 text-[#6f8a74]" />
+                <Users className="w-5 h-5 text-[#8A6A2E]" />
                 Monthly cohorts
               </h2>
-              <p className="text-sm text-[#59615b] mb-3">
+              <p className="text-sm text-[#5A4A3D] mb-3">
                 Grouped by the month a customer first ordered. A festival spike cannot
                 hide a falling repeat rate here, which is why this beats a single average.
               </p>
               <div className="brand-card p-0 overflow-x-auto">
                 <table className="w-full text-sm min-w-[480px]">
-                  <thead className="bg-[#dce6d7]/60">
+                  <thead className="bg-[#EFE6D3]/60">
                     <tr>
                       <th className="text-left px-4 py-3 font-semibold">Cohort</th>
                       <th className="text-right px-4 py-3 font-semibold">New customers</th>
@@ -222,7 +222,7 @@ export default function AdminKpisPage() {
                   <tbody>
                     {k.cohorts.length === 0 && (
                       <tr>
-                        <td colSpan={5} className="px-4 py-6 text-center text-[#59615b]">
+                        <td colSpan={5} className="px-4 py-6 text-center text-[#5A4A3D]">
                           No orders yet.
                         </td>
                       </tr>
@@ -232,7 +232,7 @@ export default function AdminKpisPage() {
                         <td className="px-4 py-3">{c.month}</td>
                         <td className="px-4 py-3 text-right">{c.newCustomers}</td>
                         <td className="px-4 py-3 text-right">{c.returned}</td>
-                        <td className={`px-4 py-3 text-right font-semibold ${c.repeatRate >= 40 ? 'text-[#3f5a46]' : 'text-[#b4472e]'}`}>
+                        <td className={`px-4 py-3 text-right font-semibold ${c.repeatRate >= 40 ? 'text-[#5A4030]' : 'text-[#b4472e]'}`}>
                           {c.repeatRate}%
                         </td>
                         <td className="px-4 py-3 text-right">₹{c.revenue.toLocaleString('en-IN')}</td>

@@ -17,7 +17,7 @@ const groups = [
       },
       {
         question: 'What are the full ingredients?',
-        answer: 'A-Bar contains L-Theanine, vitamin E, walnuts, chicory powder, cocoa powder, pumpkin seeds, coffee, dark chocolate, rolled oats, almond butter, dates, cocoa butter, honey, pink salt, magnesium glycinate, soy lecithin, glycerin and vanilla extract. A-Bar is sweetened with dates and honey. Nutrition per 40 g bar is listed on the product page.'
+        answer: 'A-Bar contains rolled oats, almond butter, dates, walnuts, chicory powder, pumpkin seeds, glycerin, cocoa butter, cocoa powder, sunflower lecithin, coffee, L-Theanine, magnesium glycinate, pink salt, vitamin E and vanilla extract. It is made with natural ingredients and sweetened with dates.'
       },
       {
         question: 'How is the formula intended to work?',
@@ -25,7 +25,7 @@ const groups = [
       },
       {
         question: 'Is A-Bar vegetarian or vegan?',
-        answer: 'A-Bar is vegetarian. It contains honey, so it is not vegan. It also contains walnuts, almonds and soy; check the pack carefully if you have food allergies or sensitivities.'
+        answer: 'A-Bar is vegetarian. It contains walnuts and almonds; check the pack carefully if you have food allergies or sensitivities.'
       }
     ]
   },
@@ -79,17 +79,17 @@ groups.push(...[
     "questions": [
       {
         "question": "Is A-Bar sugar-free or sweetened naturally?",
-        "answer": "A-Bar is not sugar-free. It is sweetened with dates and honey. The tested formulation contains approximately 8.02 g total sugars per 40 g bar. Dates and honey still contribute sugars.",
+        "answer": "A-Bar is not sugar-free. It is sweetened with dates, which contribute natural sugars. The sugar figures on our research page come from a lab test of the previous recipe, which also contained honey; updated results for the current recipe will follow.",
         "href": "/research"
       },
       {
         "question": "How many calories and how much protein are in one A-Bar?",
-        "answer": "One 40 g A-Bar provides approximately 175.92 kcal, 4.69 g protein and 4.50 g dietary fibre, calculated from the June 2026 laboratory sample results. Bundle nutrition is stated per bar, not per whole pack.",
+        "answer": "One 40 g A-Bar provides approximately 175.92 kcal, 4.69 g protein and 4.50 g dietary fibre, calculated from the June 2026 laboratory results for the previous recipe. Updated results for the current recipe will follow. Bundle nutrition is stated per bar, not per whole pack.",
         "href": "/research"
       },
       {
         "question": "Does A-Bar contain caffeine?",
-        "answer": "The ingredient list includes coffee, cocoa and dark chocolate, so A-Bar should not be treated as caffeine-free. The supplied nutrition report does not measure caffeine, and a verified amount per bar is not available here. Contact BeGood before choosing it if you need to limit caffeine.",
+        "answer": "The ingredient list includes coffee and cocoa, so A-Bar is not caffeine-free; the pack advises avoiding it at night. The supplied nutrition report does not measure caffeine, and a verified amount per bar is not available here. Contact BeGood before choosing it if you need to limit caffeine.",
         "href": "/contact"
       },
       {
@@ -98,13 +98,13 @@ groups.push(...[
         "href": "/research"
       },
       {
-        "question": "Does A-Bar contain nuts, soy or gluten?",
-        "answer": "A-Bar contains walnuts, almonds, soy and rolled oats. It should not be assumed to be gluten-free; gluten testing or certification is not established by the supplied report. Check the current pack and contact BeGood about allergy suitability before ordering.",
+        "question": "Does A-Bar contain nuts or gluten?",
+        "answer": "A-Bar contains walnuts, almonds and rolled oats. It uses sunflower lecithin, not soy lecithin. It should not be assumed to be gluten-free; gluten testing or certification is not established by the supplied report. Check the current pack and contact BeGood about allergy suitability before ordering.",
         "href": "/contact"
       },
       {
         "question": "Is A-Bar suitable for someone with diabetes?",
-        "answer": "A-Bar contains carbohydrate and sugars, including dates and honey. It is not presented as a diabetes-specific food. A healthcare professional can help assess the nutrition information against your individual dietary needs.",
+        "answer": "A-Bar contains carbohydrate and sugars, from dates. It is not presented as a diabetes-specific food. A healthcare professional can help assess the nutrition information against your individual dietary needs.",
         "href": "/research"
       }
     ]
@@ -144,7 +144,7 @@ groups.push(...[
     "questions": [
       {
         "question": "Where can I buy BeGood A-Bar and which packs are available?",
-        "answer": "Order through the BeGood shop at begoodshop.in. The catalogue includes a single 40 g A-Bar, a two-bar pack and a five-bar pack. Check the product page and checkout for current prices, availability and delivery charges.",
+        "answer": "Order through the BeGood shop at begoodshop.in. The catalogue includes a single 40 g A-Bar (₹200) and the A-Bar Five Pack (₹910). Check the product page and checkout for current prices, availability and delivery charges.",
         "href": "/shop"
       },
       {
@@ -174,8 +174,8 @@ export default function FAQPage() {
         <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-[#d8c9e8]/40 blur-3xl" />
         <div className="brand-container relative text-center">
           <span className="brand-pill"><HelpCircle className="h-4 w-4" /> Clear answers, no fine print</span>
-          <h1 className="mx-auto mt-6 max-w-4xl font-playfair text-5xl font-bold leading-tight text-[#2d2019] sm:text-6xl">Everything you may want to know before your first bite.</h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#59615b]">Common questions about A-Bar ingredients, sugar, caffeine, nutrition, research and ordering—answered with product information and clearly stated evidence limits.</p>
+          <h1 className="mx-auto mt-6 max-w-4xl font-playfair text-5xl font-bold leading-tight text-[#241812] sm:text-6xl">Everything you may want to know before your first bite.</h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#5A4A3D]">Common questions about A-Bar ingredients, sugar, caffeine, nutrition, research and ordering—answered with product information and clearly stated evidence limits.</p>
         </div>
       </section>
 
@@ -185,16 +185,16 @@ export default function FAQPage() {
             <div key={group.title} className="grid gap-5 lg:grid-cols-[0.32fr_0.68fr]">
               <div>
                 <span className="font-playfair text-5xl font-bold text-[#ded4c5]">0{groupIndex + 1}</span>
-                <h2 className="mt-2 text-xl font-bold text-[#2d2019]">{group.title}</h2>
+                <h2 className="mt-2 text-xl font-bold text-[#241812]">{group.title}</h2>
               </div>
               <div className="space-y-3">
                 {group.questions.map((faq) => (
                   <details key={faq.question} className="brand-card group overflow-hidden">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 transition-colors hover:bg-[#f4efe6] sm:p-6">
-                      <h3 className="font-bold leading-6 text-[#2d2019]">{faq.question}</h3>
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#eef3ea]"><ChevronDown className="h-4 w-4 text-[#1f4b3c] transition-transform group-open:rotate-180" /></span>
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 transition-colors hover:bg-[#EFE9DE] sm:p-6">
+                      <h3 className="font-bold leading-6 text-[#241812]">{faq.question}</h3>
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F4EEE2]"><ChevronDown className="h-4 w-4 text-[#3D2518] transition-transform group-open:rotate-180" /></span>
                     </summary>
-                    <div className="border-t border-[#e9dfcf] px-5 py-5 leading-7 text-[#59615b] sm:px-6">{faq.answer}{faq.href && <Link href={faq.href} className="mt-3 block font-semibold underline text-[#1f4b3c]">{faq.href.startsWith('/cart?') ? 'Open the A-Bar cart link' : faq.href === '/research' ? 'Read nutrition and evidence' : faq.href === '/shop' ? 'Browse A-Bar packs' : 'Contact BeGood'}</Link>}</div>
+                    <div className="border-t border-[#e9dfcf] px-5 py-5 leading-7 text-[#5A4A3D] sm:px-6">{faq.answer}{faq.href && <Link href={faq.href} className="mt-3 block font-semibold underline text-[#3D2518]">{faq.href.startsWith('/cart?') ? 'Open the A-Bar cart link' : faq.href === '/research' ? 'Read nutrition and evidence' : faq.href === '/shop' ? 'Browse A-Bar packs' : 'Contact BeGood'}</Link>}</div>
                   </details>
                 ))}
               </div>
@@ -204,11 +204,11 @@ export default function FAQPage() {
       </section>
 
       <section className="brand-container">
-        <div className="grid gap-6 rounded-[2rem] bg-[#172f28] p-7 text-[#fffaf1] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
-          <div className="flex gap-5"><span className="hidden h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/10 sm:grid"><MessageCircle className="h-7 w-7 text-[#bfaed7]" /></span><div><p className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#bfaed7]">Still deciding?</p><h2 className="mt-2 font-playfair text-3xl font-bold sm:text-4xl">Ask us directly.</h2><p className="mt-3 max-w-2xl leading-7 text-[#cddbd4]">We can help with ingredients, allergies, an order or the right bundle for your routine.</p></div></div>
+        <div className="grid gap-6 rounded-[2rem] bg-[#1A110C] p-7 text-[#FBF8F2] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
+          <div className="flex gap-5"><span className="hidden h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/10 sm:grid"><MessageCircle className="h-7 w-7 text-[#bfaed7]" /></span><div><p className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#bfaed7]">Still deciding?</p><h2 className="mt-2 font-playfair text-3xl font-bold sm:text-4xl">Ask us directly.</h2><p className="mt-3 max-w-2xl leading-7 text-[#D9CDBA]">We can help with ingredients, allergies, an order or the right bundle for your routine.</p></div></div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col"><Link href="/contact"><Button variant="secondary" size="lg">Contact BeGood <ArrowRight className="ml-2 h-5 w-5" /></Button></Link><Link href="/product/begood-abar-001" className="inline-flex items-center justify-center gap-2 py-2 font-bold text-white">View A-Bar <Sparkles className="h-4 w-4" /></Link></div>
         </div>
-        <p className="mx-auto mt-6 flex max-w-3xl items-start justify-center gap-2 text-center text-xs leading-5 text-[#6b736d]"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /> Product information is educational and not medical advice. Always check the pack for the latest ingredient and allergen information.</p>
+        <p className="mx-auto mt-6 flex max-w-3xl items-start justify-center gap-2 text-center text-xs leading-5 text-[#6B5D50]"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" /> Product information is educational and not medical advice. Always check the pack for the latest ingredient and allergen information.</p>
       </section>
     </div>
   )

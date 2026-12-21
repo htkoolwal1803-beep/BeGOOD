@@ -64,9 +64,9 @@ export default function CartPage() {
       <div className="brand-page min-h-screen flex items-center justify-center py-20">
         <div className="brand-panel max-w-md p-10 text-center">
           <ShoppingBag className="w-24 h-24 text-gray-300 mx-auto mb-6" />
-          {linkMessage && <p role="status" className="mb-4 text-[#59615b]">{linkMessage}</p>}
+          {linkMessage && <p role="status" className="mb-4 text-[#5A4A3D]">{linkMessage}</p>}
           <h1 className="font-playfair text-3xl font-bold mb-4">Your Cart is Empty</h1>
-          <p className="text-[#59615b] mb-8">Start shopping to add items to your cart</p>
+          <p className="text-[#5A4A3D] mb-8">Start shopping to add items to your cart</p>
           <Link href="/shop">
             <Button size="lg">Shop Now</Button>
           </Link>
@@ -80,7 +80,7 @@ export default function CartPage() {
       <div className="container mx-auto px-4">
         <h1 className="font-playfair text-4xl md:text-5xl font-bold mb-12 text-[#1f2229]">Shopping Cart</h1>
 
-        {linkMessage && <p role="status" className="mb-6 text-[#59615b]">{linkMessage}</p>}
+        {linkMessage && <p role="status" className="mb-6 text-[#5A4A3D]">{linkMessage}</p>}
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
@@ -103,7 +103,7 @@ export default function CartPage() {
                     content and pushes the whole row past the screen edge. */}
                 <div className="flex-1 min-w-0">
                   <h3 className="font-semibold text-base sm:text-lg mb-1 break-words">{item.name}</h3>
-                  <p className="text-[#59615b] text-xs sm:text-sm mb-3 break-words">
+                  <p className="text-[#5A4A3D] text-xs sm:text-sm mb-3 break-words">
                     {item.variant.size} {item.variant.flavor && `- ${item.variant.flavor}`}
                   </p>
 
@@ -112,14 +112,14 @@ export default function CartPage() {
                     <div className="flex items-center space-x-2 sm:space-x-3">
                       <button
                         onClick={() => updateQuantity(index, item.quantity - 1)}
-                        className="w-8 h-8 rounded-lg border-2 border-[#d9cbb5] hover:border-[#6f8a74] transition-colors flex items-center justify-center"
+                        className="w-8 h-8 rounded-lg border-2 border-[#d9cbb5] hover:border-[#8A6A2E] transition-colors flex items-center justify-center"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
                       <span className="w-8 text-center font-semibold">{item.quantity}</span>
                       <button
                         onClick={() => updateQuantity(index, item.quantity + 1)}
-                        className="w-8 h-8 rounded-lg border-2 border-[#d9cbb5] hover:border-[#6f8a74] transition-colors flex items-center justify-center"
+                        className="w-8 h-8 rounded-lg border-2 border-[#d9cbb5] hover:border-[#8A6A2E] transition-colors flex items-center justify-center"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -127,10 +127,10 @@ export default function CartPage() {
 
                     {/* Price */}
                     <div className="text-right whitespace-nowrap">
-                      <p className="text-lg sm:text-xl font-bold text-[#6f8a74]">
+                      <p className="text-lg sm:text-xl font-bold text-[#8A6A2E]">
                         ₹{item.variant.price * item.quantity}
                       </p>
-                      <p className="text-xs text-[#6b736d]">₹{item.variant.price} each</p>
+                      <p className="text-xs text-[#6B5D50]">₹{item.variant.price} each</p>
                     </div>
                   </div>
                 </div>
@@ -139,7 +139,7 @@ export default function CartPage() {
                 <button
                   onClick={() => removeFromCart(index)}
                   aria-label={`Remove ${item.name} from cart`}
-                  className="text-[#8b938b] hover:text-red-500 transition-colors self-start shrink-0 p-2 -m-2"
+                  className="text-[#8E806C] hover:text-red-500 transition-colors self-start shrink-0 p-2 -m-2"
                 >
                   <Trash2 className="w-5 h-5" />
                 </button>
@@ -154,30 +154,30 @@ export default function CartPage() {
 
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between">
-                  <span className="text-[#59615b]">Subtotal ({cartCount} items)</span>
+                  <span className="text-[#5A4A3D]">Subtotal ({cartCount} items)</span>
                   <span className="font-semibold">₹{cartTotal}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#59615b]">Delivery</span>
-                  <span className="font-semibold text-[#6b736d]">Calculated at checkout</span>
+                  <span className="text-[#5A4A3D]">Delivery</span>
+                  <span className="font-semibold text-[#6B5D50]">Calculated at checkout</span>
                 </div>
                 {/* Progress toward free delivery. Unexpected delivery cost is
                     the biggest single cause of cart abandonment, so show the
                     gap explicitly and give people a reason to close it. */}
                 {amountToFreeShipping > 0 ? (
-                  <div className="bg-[#dce6d7]/60 border border-[#c3d5c0] rounded-lg p-3 text-sm">
-                    <p className="text-[#3f5a46] mb-2">
+                  <div className="bg-[#EFE6D3]/60 border border-[#E2D3B3] rounded-lg p-3 text-sm">
+                    <p className="text-[#5A4030] mb-2">
                       <Truck className="w-4 h-4 inline mr-1" />
                       Add <strong>₹{amountToFreeShipping}</strong> more for free delivery
                       {!isFirstOrder && (
-                        <span className="block text-xs mt-1 text-[#4a5a4d]">
+                        <span className="block text-xs mt-1 text-[#5A4636]">
                           First order? Free delivery starts at ₹{SHIPPING_CONFIG.FIRST_ORDER_FREE_SHIPPING_THRESHOLD}.
                         </span>
                       )}
                     </p>
                     <div className="h-2 w-full rounded-full bg-[#e6ddcd] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#6f8a74] transition-all duration-500"
+                        className="h-full rounded-full bg-[#8A6A2E] transition-all duration-500"
                         style={{
                           width: `${Math.min(100, Math.round((cartTotal / freeShippingAt) * 100))}%`
                         }}
@@ -185,8 +185,8 @@ export default function CartPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-[#dce6d7]/60 border border-[#c3d5c0] rounded-lg p-3 text-sm">
-                    <p className="font-semibold text-[#3f5a46]">
+                  <div className="bg-[#EFE6D3]/60 border border-[#E2D3B3] rounded-lg p-3 text-sm">
+                    <p className="font-semibold text-[#5A4030]">
                       <Truck className="w-4 h-4 inline mr-1" />
                       You have free delivery on this order
                     </p>
@@ -201,7 +201,7 @@ export default function CartPage() {
                 </div>
                 <div className="border-t border-[#d9cbb5] pt-3 flex justify-between">
                   <span className="font-bold text-lg">Total</span>
-                  <span className="font-bold text-2xl text-[#6f8a74]">₹{cartTotal}</span>
+                  <span className="font-bold text-2xl text-[#8A6A2E]">₹{cartTotal}</span>
                 </div>
               </div>
 
@@ -218,7 +218,7 @@ export default function CartPage() {
               </Link>
 
               {/* Trust Badges */}
-              <div className="mt-6 pt-6 border-t border-[#d9cbb5] space-y-2 text-sm text-[#59615b]">
+              <div className="mt-6 pt-6 border-t border-[#d9cbb5] space-y-2 text-sm text-[#5A4A3D]">
                 <p className="flex items-center">
                   <span className="text-green-600 mr-2">✓</span>
                   Secure Checkout

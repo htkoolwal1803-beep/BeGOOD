@@ -170,18 +170,18 @@ export default function AdminRetentionPage() {
       <div className="brand-page min-h-screen flex items-center justify-center px-4">
         <div className="brand-panel p-5 sm:p-8 w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-[#6f8a74]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Lock className="w-8 h-8 text-[#6f8a74]" />
+            <div className="w-16 h-16 bg-[#8A6A2E]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Lock className="w-8 h-8 text-[#8A6A2E]" />
             </div>
             <h1 className="font-playfair text-3xl font-bold mb-2">Retention Emails</h1>
-            <p className="text-[#59615b]">Enter password to continue</p>
+            <p className="text-[#5A4A3D]">Enter password to continue</p>
           </div>
           <form onSubmit={handleLogin} className="space-y-4">
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+              className="w-full min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
               placeholder="Enter admin password"
               required
             />
@@ -204,7 +204,7 @@ export default function AdminRetentionPage() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="font-playfair text-3xl sm:text-4xl font-bold mb-1">Retention Emails</h1>
-            <p className="text-[#59615b]">Ask past customers for a review, with ₹20 off attached</p>
+            <p className="text-[#5A4A3D]">Ask past customers for a review, with ₹20 off attached</p>
           </div>
           <Link href="/admin">
             <Button variant="outline">
@@ -217,7 +217,7 @@ export default function AdminRetentionPage() {
         <div className="max-w-3xl space-y-6">
           <div className="brand-card p-5 sm:p-6">
             <h2 className="font-semibold text-lg mb-2">Email connection</h2>
-            <p className={`text-sm mb-3 ${emailStatus?.ok === false ? 'text-red-700' : 'text-[#59615b]'}`}>
+            <p className={`text-sm mb-3 ${emailStatus?.ok === false ? 'text-red-700' : 'text-[#5A4A3D]'}`}>
               {emailStatus?.detail || 'Checking Brevo connection...'}
             </p>
             <Button variant="outline" onClick={checkEmail}>Check connection again</Button>
@@ -226,21 +226,21 @@ export default function AdminRetentionPage() {
               cron and by the test send, so what you read here is what goes out. */}
           <div className="brand-card p-5 sm:p-6">
             <h2 className="font-semibold text-lg mb-2 flex items-center gap-2">
-              <Pencil className="w-5 h-5 text-[#6f8a74]" />
+              <Pencil className="w-5 h-5 text-[#8A6A2E]" />
               The emails
             </h2>
-            <p className="text-sm text-[#59615b] mb-5">
+            <p className="text-sm text-[#5A4A3D] mb-5">
               Edit any of these and the change applies to every future send. Use{' '}
-              <code className="px-1 rounded bg-[#e6ddcd] text-[#4a5a4d]">{'{{name}}'}</code>{' '}
+              <code className="px-1 rounded bg-[#e6ddcd] text-[#5A4636]">{'{{name}}'}</code>{' '}
               for the customer&apos;s name.
             </p>
 
             <div className="space-y-3">
               {templates.length === 0 && (
-                <p className="text-sm text-[#59615b]">Loading...</p>
+                <p className="text-sm text-[#5A4A3D]">Loading...</p>
               )}
               {templates.map((t) => (
-                <div key={t.key} className="rounded-xl border border-[#e6ddcd] bg-[#fbf7ed]/60">
+                <div key={t.key} className="rounded-xl border border-[#e6ddcd] bg-[#F6F1E7]/60">
                   <button
                     type="button"
                     onClick={() => (openKey === t.key ? setOpenKey(null) : startEdit(t))}
@@ -248,21 +248,21 @@ export default function AdminRetentionPage() {
                   >
                     <span className="text-sm font-semibold block">
                       {t.label}
-                      {t.isEdited && <span className="ml-2 text-xs font-normal text-[#6f8a74]">edited</span>}
+                      {t.isEdited && <span className="ml-2 text-xs font-normal text-[#8A6A2E]">edited</span>}
                     </span>
-                    <span className="text-xs text-[#6b736d] block mt-1">&ldquo;{t.subject}&rdquo;</span>
+                    <span className="text-xs text-[#6B5D50] block mt-1">&ldquo;{t.subject}&rdquo;</span>
                   </button>
 
                   {openKey === t.key && draft && (
                     <div className="px-4 pb-4 space-y-3 border-t border-[#e6ddcd] pt-4">
-                      <p className="text-xs text-[#8b938b]">{t.description}</p>
+                      <p className="text-xs text-[#8E806C]">{t.description}</p>
 
                       <div>
                         <label className="block text-xs font-semibold mb-1">Subject line</label>
                         <input
                           value={draft.subject}
                           onChange={(e) => setDraft({ ...draft, subject: e.target.value })}
-                          className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                          className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                         />
                       </div>
 
@@ -271,19 +271,19 @@ export default function AdminRetentionPage() {
                         <input
                           value={draft.heading}
                           onChange={(e) => setDraft({ ...draft, heading: e.target.value })}
-                          className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                          className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-semibold mb-1">
-                          Body <span className="font-normal text-[#8b938b]">(one paragraph per line)</span>
+                          Body <span className="font-normal text-[#8E806C]">(one paragraph per line)</span>
                         </label>
                         <textarea
                           rows={7}
                           value={draft.body}
                           onChange={(e) => setDraft({ ...draft, body: e.target.value })}
-                          className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                          className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                         />
                       </div>
 
@@ -293,7 +293,7 @@ export default function AdminRetentionPage() {
                           <input
                             value={draft.ctaLabel}
                             onChange={(e) => setDraft({ ...draft, ctaLabel: e.target.value })}
-                            className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                            className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                           />
                         </div>
                         <div>
@@ -301,7 +301,7 @@ export default function AdminRetentionPage() {
                           <input
                             value={draft.footnote}
                             onChange={(e) => setDraft({ ...draft, footnote: e.target.value })}
-                            className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                            className="w-full min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                           />
                         </div>
                       </div>
@@ -314,13 +314,13 @@ export default function AdminRetentionPage() {
                           type="button"
                           onClick={() => saveTemplate(true)}
                           disabled={saving}
-                          className="text-sm text-[#6b736d] underline flex items-center gap-1"
+                          className="text-sm text-[#6B5D50] underline flex items-center gap-1"
                         >
                           <RotateCcw className="w-3 h-3" />
                           Reset to original
                         </button>
                         {savedKey === draft.key && (
-                          <span className="text-sm text-[#3f5a46] flex items-center gap-1">
+                          <span className="text-sm text-[#5A4030] flex items-center gap-1">
                             <Check className="w-4 h-4" /> Saved
                           </span>
                         )}
@@ -341,7 +341,7 @@ export default function AdminRetentionPage() {
                   value={testTo}
                   onChange={(e) => setTestTo(e.target.value)}
                   placeholder="you@example.com"
-                  className="flex-1 min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                  className="flex-1 min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                 />
                 <Button onClick={sendTest} variant="outline" size="lg" disabled={!!running} className="w-full sm:w-auto shrink-0">
                   {running === 'test' ? (
@@ -349,17 +349,17 @@ export default function AdminRetentionPage() {
                   ) : 'Send test emails'}
                 </Button>
               </div>
-              <p className="text-xs text-[#8b938b] mt-2">
+              <p className="text-xs text-[#8E806C] mt-2">
                 Goes only to this address, subject prefixed [TEST]. No customer is contacted
                 and nothing is recorded.
               </p>
 
               {testResult && (
-                <div className="mt-4 rounded-xl border border-[#c3d5c0] bg-[#dce6d7]/50 p-4">
-                  <p className="text-sm font-semibold text-[#3f5a46] mb-2">
+                <div className="mt-4 rounded-xl border border-[#E2D3B3] bg-[#EFE6D3]/50 p-4">
+                  <p className="text-sm font-semibold text-[#5A4030] mb-2">
                     {testResult.sent.some(x => !x.ok) ? 'Test send has failures' : 'Accepted by Brevo'} — {testResult.testEmail}
                   </p>
-                  <ul className="text-xs text-[#4a5a4d] space-y-1">
+                  <ul className="text-xs text-[#5A4636] space-y-1">
                     {testResult.sent.map((x) => (
                       <li key={x.key}>
                         {x.ok ? '✓' : '✗'} {x.subject}
@@ -368,13 +368,13 @@ export default function AdminRetentionPage() {
                     ))}
                   </ul>
                   {testResult.reviewLink && (
-                    <p className="text-xs text-[#4a5a4d] mt-3 break-all">
+                    <p className="text-xs text-[#5A4636] mt-3 break-all">
                       The review email links to{' '}
                       <a
                         href={testResult.reviewLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="underline text-[#3f5a46]"
+                        className="underline text-[#5A4030]"
                       >
                         {testResult.reviewLink}
                       </a>{' '}
@@ -395,10 +395,10 @@ export default function AdminRetentionPage() {
 
           <div className="brand-card p-5 sm:p-6">
             <h2 className="font-semibold text-lg mb-2 flex items-center gap-2">
-              <Mail className="w-5 h-5 text-[#6f8a74]" />
+              <Mail className="w-5 h-5 text-[#8A6A2E]" />
               Run the sequence now
             </h2>
-            <p className="text-sm text-[#59615b] mb-5">
+            <p className="text-sm text-[#5A4A3D] mb-5">
               This runs the same job the daily cron runs, for anyone due a message.
               One email per person per run, cancelled orders excluded, and nobody is
               emailed twice.
@@ -414,7 +414,7 @@ export default function AdminRetentionPage() {
                     onChange={() => toggleType(t.key)}
                     className="w-4 h-4 shrink-0"
                   />
-                  <span className="text-[#464c49]">{t.label}</span>
+                  <span className="text-[#4A3D33]">{t.label}</span>
                 </label>
               ))}
             </div>
@@ -428,9 +428,9 @@ export default function AdminRetentionPage() {
               max="400"
               value={reviewMaxAge}
               onChange={(e) => setReviewMaxAge(e.target.value)}
-              className="w-full min-w-0 sm:w-48 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+              className="w-full min-w-0 sm:w-48 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
             />
-            <p className="text-xs text-[#8b938b] mt-2 mb-5">
+            <p className="text-xs text-[#8E806C] mt-2 mb-5">
               Automatic messages run daily after delivery, on days 3, 7 and 25 from shipping.
               If no shipping date was recorded, the delivery date is used. Missed sends retry
               automatically. Use ~200 to preview older delivered customers from before
@@ -475,14 +475,14 @@ export default function AdminRetentionPage() {
                   {(result.summary.failures || []).map((f, i) => <p key={i}>{f.count} failed: {f.detail} ({f.reason})</p>)}
                 </div>
               )}
-              <p className="text-sm text-[#59615b] mb-4">
+              <p className="text-sm text-[#5A4A3D] mb-4">
                 Window: delivered customers shipped up to {result.summary.reviewMaxAge} days ago
               </p>
 
               {result.summary.dryRun ? (
                 <>
-                  <p className="text-3xl font-bold text-[#3f5a46] mb-1">{total}</p>
-                  <p className="text-sm text-[#59615b] mb-5">
+                  <p className="text-3xl font-bold text-[#5A4030] mb-1">{total}</p>
+                  <p className="text-sm text-[#5A4A3D] mb-5">
                     email{total === 1 ? '' : 's'} would be sent
                   </p>
                   {['reviewRequests', 'usage', 'replenishment'].map((k) => (
@@ -492,14 +492,14 @@ export default function AdminRetentionPage() {
                           {k === 'reviewRequests' ? 'Review request + ₹20' : k === 'usage' ? 'How to use it (day 3)' : 'Replenishment (day 25)'}
                           {' '}— {w[k].length}
                         </p>
-                        <ul className="text-xs text-[#59615b] space-y-1 max-h-52 overflow-y-auto">
+                        <ul className="text-xs text-[#5A4A3D] space-y-1 max-h-52 overflow-y-auto">
                           {w[k].map((x) => <li key={x.orderId}>{x.email}</li>)}
                         </ul>
                       </div>
                     )
                   ))}
                   {total === 0 && (
-                    <p className="text-sm text-[#59615b]">
+                    <p className="text-sm text-[#5A4A3D]">
                       Nobody is due an email right now. Try a larger number of days above.
                     </p>
                   )}
@@ -507,23 +507,23 @@ export default function AdminRetentionPage() {
               ) : (
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <p className="text-2xl font-bold text-[#3f5a46]">{result.summary.reviewRequests}</p>
-                    <p className="text-sm text-[#59615b]">Review requests sent</p>
+                    <p className="text-2xl font-bold text-[#5A4030]">{result.summary.reviewRequests}</p>
+                    <p className="text-sm text-[#5A4A3D]">Review requests sent</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-[#3f5a46]">{result.summary.usage}</p>
-                    <p className="text-sm text-[#59615b]">Usage tips sent</p>
+                    <p className="text-2xl font-bold text-[#5A4030]">{result.summary.usage}</p>
+                    <p className="text-sm text-[#5A4A3D]">Usage tips sent</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-[#3f5a46]">{result.summary.replenishment}</p>
-                    <p className="text-sm text-[#59615b]">Reminders sent</p>
+                    <p className="text-2xl font-bold text-[#5A4030]">{result.summary.replenishment}</p>
+                    <p className="text-sm text-[#5A4A3D]">Reminders sent</p>
                   </div>
                 </div>
               )}
             </div>
           )}
 
-          <p className="text-xs text-[#8b938b]">
+          <p className="text-xs text-[#8E806C]">
             Brevo's free plan allows 300 emails a day. Review codes appear under
             Admin → Coupons as they are claimed.
           </p>

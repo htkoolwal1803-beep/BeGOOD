@@ -1,6 +1,6 @@
 import { SITE_URL, organizationSchema } from '@/lib/seo'
 import StructuredData from '@/components/StructuredData'
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Inter, Archivo, Fraunces } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -9,12 +9,13 @@ import { AuthProvider } from '@/lib/AuthContext'
 import Script from 'next/script'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' })
+const archivo = Archivo({ subsets: ['latin'], variable: '--font-display', axes: ['wdth'] })
+const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-serif', style: ['normal', 'italic'] })
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'BeGood | A-Bar Functional Chocolate',
-  description: 'Discover BeGood A-Bar functional chocolate with L-Theanine, magnesium glycinate and chicory root. Explore ingredients and shop bars and bundles.',
+  description: 'BeGood A-Bar: a 40 g functional chocolate bar made with natural ingredients, L-Theanine and magnesium glycinate. Calm mind. Sharp focus.',
   verification: { google: 'H0iZwFX5FeTVI0TST6S9N6Ef-rUefSS9biYBMVhIwto' },
 }
 
@@ -73,7 +74,7 @@ export default function RootLayout({ children }) {
           strategy="lazyOnload"
         />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} antialiased`}>
+      <body className={`${inter.variable} ${archivo.variable} ${fraunces.variable} antialiased`}>
         <StructuredData data={{
           '@context': 'https://schema.org',
           '@graph': [

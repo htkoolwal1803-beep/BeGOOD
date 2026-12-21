@@ -24,15 +24,15 @@ export default function FirstOrderBanner({ className = '' }) {
   if (!show) return null
 
   return (
-    <div className={`rounded-2xl border border-[#c3d5c0] bg-[#dce6d7]/60 px-4 py-3 ${className}`}>
-      <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-[#3f5a46]">
+    <div className={`rounded-2xl border border-[#E2C27E]/30 bg-[#E2C27E]/10 px-4 py-3 ${className}`}>
+      <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-[#E6DCCB]">
         <Truck className="h-4 w-4 shrink-0" />
         <span>
           <strong>First order?</strong> Free delivery over ₹
           {SHIPPING_CONFIG.FIRST_ORDER_FREE_SHIPPING_THRESHOLD}.
         </span>
-        <Link href="/product/begood-abar-2pack" className="font-semibold underline">
-          Start with the Duo &rarr;
+        <Link href="/product/begood-abar-5pack" className="font-semibold text-[#E2C27E] underline">
+          Two bars or the Five Pack qualify &rarr;
         </Link>
       </p>
     </div>

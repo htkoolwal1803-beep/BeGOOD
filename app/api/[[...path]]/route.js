@@ -1114,7 +1114,7 @@ export async function POST(request) {
             heading: 'Thank you for the honest review',
             body: `<p>It genuinely helps other people decide whether A-Bar is for them.</p>
                    <p>Here's ₹20 off your next order, as promised:</p>
-                   <p style="font-size:22px;font-weight:700;letter-spacing:2px;color:#3f5a46;background:#dce6d7;padding:12px 16px;border-radius:10px;display:inline-block;">${code}</p>`,
+                   <p style="font-size:22px;font-weight:700;letter-spacing:2px;color:#5A4030;background:#EFE6D3;padding:12px 16px;border-radius:10px;display:inline-block;">${code}</p>`,
             ctaLabel: 'Use it now',
             ctaUrl: siteLink('shop'),
             footnote: `Valid for 90 days, one use.`,
@@ -1677,7 +1677,7 @@ export async function POST(request) {
       
       const notification = {
         email: body.email,
-        product: body.product || 'P-Bar',
+        product: body.product || 'P-Powder',
         createdAt: new Date().toISOString()
       }
       

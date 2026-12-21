@@ -231,11 +231,11 @@ export default function AdminCouponsPage() {
       <div className="brand-page min-h-screen flex items-center justify-center">
         <div className="brand-panel p-8 w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-[#6f8a74]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Tag className="w-8 h-8 text-[#6f8a74]" />
+            <div className="w-16 h-16 bg-[#8A6A2E]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Tag className="w-8 h-8 text-[#8A6A2E]" />
             </div>
             <h1 className="font-playfair text-3xl font-bold mb-2">Coupon Management</h1>
-            <p className="text-[#59615b]">Enter admin password to continue</p>
+            <p className="text-[#5A4A3D]">Enter admin password to continue</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -245,7 +245,7 @@ export default function AdminCouponsPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                 placeholder="Enter admin password"
                 required
               />
@@ -269,14 +269,14 @@ export default function AdminCouponsPage() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="mb-8">
-          <Link href="/admin" className="inline-flex items-center text-[#59615b] hover:text-[#6f8a74] mb-4">
+          <Link href="/admin" className="inline-flex items-center text-[#5A4A3D] hover:text-[#8A6A2E] mb-4">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Dashboard
           </Link>
           <div className="flex items-center justify-between">
             <div>
               <h1 className="font-playfair text-4xl font-bold mb-2">Coupon Management</h1>
-              <p className="text-[#59615b]">Create and manage discount coupons for content creators</p>
+              <p className="text-[#5A4A3D]">Create and manage discount coupons for content creators</p>
             </div>
             <Button onClick={() => setShowForm(true)} disabled={showForm}>
               <Plus className="w-4 h-4 mr-2" />
@@ -300,11 +300,11 @@ export default function AdminCouponsPage() {
                     value={formData.code}
                     onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
                     placeholder="e.g., RAHUL20"
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                     required
                     disabled={editingCoupon}
                   />
-                  <p className="text-xs text-[#6b736d] mt-1">Unique code for the content creator</p>
+                  <p className="text-xs text-[#6B5D50] mt-1">Unique code for the content creator</p>
                 </div>
 
                 <div>
@@ -312,7 +312,7 @@ export default function AdminCouponsPage() {
                   <select
                     value={formData.discountType}
                     onChange={(e) => setFormData({ ...formData, discountType: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                     required
                   >
                     <option value="percentage">Percentage (%)</option>
@@ -331,7 +331,7 @@ export default function AdminCouponsPage() {
                     placeholder={formData.discountType === 'percentage' ? 'e.g., 10' : 'e.g., 50'}
                     min="1"
                     max={formData.discountType === 'percentage' ? '100' : undefined}
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                     required
                   />
                 </div>
@@ -344,7 +344,7 @@ export default function AdminCouponsPage() {
                     onChange={(e) => setFormData({ ...formData, maxUses: e.target.value })}
                     placeholder="Leave empty for unlimited"
                     min="1"
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                   />
                 </div>
 
@@ -355,9 +355,9 @@ export default function AdminCouponsPage() {
                     value={formData.expiryDate}
                     onChange={(e) => setFormData({ ...formData, expiryDate: e.target.value })}
                     min={new Date().toISOString().split('T')[0]}
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                   />
-                  <p className="text-xs text-[#6b736d] mt-1">Leave empty for no expiry</p>
+                  <p className="text-xs text-[#6B5D50] mt-1">Leave empty for no expiry</p>
                 </div>
               </div>
 
@@ -375,7 +375,7 @@ export default function AdminCouponsPage() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-4 py-2 border border-[#d9cbb5] rounded-lg hover:bg-[#eef3ea]"
+                  className="px-4 py-2 border border-[#d9cbb5] rounded-lg hover:bg-[#F4EEE2]"
                 >
                   Cancel
                 </button>
@@ -391,7 +391,7 @@ export default function AdminCouponsPage() {
           {coupons.length === 0 ? (
             <div className="text-center py-12">
               <Tag className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <p className="text-[#59615b] mb-4">No coupons created yet</p>
+              <p className="text-[#5A4A3D] mb-4">No coupons created yet</p>
               <Button onClick={() => setShowForm(true)}>Create Your First Coupon</Button>
             </div>
           ) : (
@@ -410,10 +410,10 @@ export default function AdminCouponsPage() {
                 <tbody>
                   {coupons.map(coupon => (
                     <>
-                      <tr key={coupon.id} className={`border-b border-gray-100 hover:bg-[#eef3ea] ${expandedCouponId === coupon.id ? 'bg-[#eef3ea]' : ''}`}>
+                      <tr key={coupon.id} className={`border-b border-gray-100 hover:bg-[#F4EEE2] ${expandedCouponId === coupon.id ? 'bg-[#F4EEE2]' : ''}`}>
                         <td className="py-4 px-4">
                           <div className="flex items-center">
-                            <Tag className="w-4 h-4 mr-2 text-[#6f8a74]" />
+                            <Tag className="w-4 h-4 mr-2 text-[#8A6A2E]" />
                             <span className="font-mono font-bold">{coupon.code}</span>
                           </div>
                         </td>
@@ -436,14 +436,14 @@ export default function AdminCouponsPage() {
                           <div className="flex items-center">
                             <Users className="w-4 h-4 mr-1 text-blue-600" />
                             <span className="font-semibold">{coupon.usedCount}</span>
-                            <span className="text-[#6b736d] ml-1">
+                            <span className="text-[#6B5D50] ml-1">
                               / {coupon.maxUses || '∞'}
                             </span>
                           </div>
                         </td>
                         <td className="py-4 px-4">
                           <div className="flex items-center">
-                            <Calendar className="w-4 h-4 mr-1 text-[#6b736d]" />
+                            <Calendar className="w-4 h-4 mr-1 text-[#6B5D50]" />
                             <span className={coupon.expiryDate && new Date(coupon.expiryDate) < new Date() ? 'text-red-500' : ''}>
                               {formatDate(coupon.expiryDate)}
                             </span>
@@ -476,14 +476,14 @@ export default function AdminCouponsPage() {
                             </button>
                             <button
                               onClick={() => startEdit(coupon)}
-                              className="p-2 text-[#6b736d] hover:text-[#6f8a74] hover:bg-[#dce6d7] rounded"
+                              className="p-2 text-[#6B5D50] hover:text-[#8A6A2E] hover:bg-[#EFE6D3] rounded"
                               title="Edit"
                             >
                               <Edit2 className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => handleDeleteCoupon(coupon.id)}
-                              className="p-2 text-[#6b736d] hover:text-red-500 hover:bg-[#dce6d7] rounded"
+                              className="p-2 text-[#6B5D50] hover:text-red-500 hover:bg-[#EFE6D3] rounded"
                               title="Delete"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -493,19 +493,19 @@ export default function AdminCouponsPage() {
                       </tr>
                       {/* Expanded Usage Details */}
                       {expandedCouponId === coupon.id && (
-                        <tr key={`${coupon.id}-usage`} className="bg-[#eef3ea]">
+                        <tr key={`${coupon.id}-usage`} className="bg-[#F4EEE2]">
                           <td colSpan="6" className="py-4 px-4">
-                            <div className="bg-[#fbf7ed] rounded-lg p-4 border border-[#d9cbb5]">
+                            <div className="bg-[#F6F1E7] rounded-lg p-4 border border-[#d9cbb5]">
                               <h4 className="font-semibold mb-3 flex items-center">
-                                <Users className="w-4 h-4 mr-2 text-[#6f8a74]" />
+                                <Users className="w-4 h-4 mr-2 text-[#8A6A2E]" />
                                 Usage Details - {coupon.usedCount} Referrals
                               </h4>
                               {!couponUsage[coupon.id] ? (
                                 <div className="flex items-center justify-center py-4">
-                                  <Loader2 className="w-5 h-5 animate-spin text-[#6f8a74]" />
+                                  <Loader2 className="w-5 h-5 animate-spin text-[#8A6A2E]" />
                                 </div>
                               ) : couponUsage[coupon.id].length === 0 ? (
-                                <p className="text-[#6b736d] text-sm">No usage records yet</p>
+                                <p className="text-[#6B5D50] text-sm">No usage records yet</p>
                               ) : (
                                 <div className="overflow-x-auto">
                                   <table className="w-full text-sm">

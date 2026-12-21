@@ -313,7 +313,7 @@ export default function CheckoutPage() {
         <div className="brand-panel max-w-md p-10 text-center">
           <Package className="w-24 h-24 text-gray-300 mx-auto mb-6" />
           <h1 className="font-playfair text-3xl font-bold mb-4">No Items in Cart</h1>
-          <p className="text-[#59615b] mb-8">Add items to your cart before checking out</p>
+          <p className="text-[#5A4A3D] mb-8">Add items to your cart before checking out</p>
           <Link href="/shop">
             <Button size="lg">Shop Now</Button>
           </Link>
@@ -783,7 +783,7 @@ Please prepare this order for shipment.
           contact: user?.phoneNumber?.replace('+91', '') || phone
         },
         theme: {
-          color: '#6f8a74'
+          color: '#8A6A2E'
         },
         handler: async function (response) {
           try {
@@ -878,8 +878,8 @@ Please prepare this order for shipment.
     return (
       <div className="brand-page min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-[#6f8a74] mx-auto mb-4" />
-          <p className="text-[#59615b]">Loading checkout...</p>
+          <Loader2 className="w-12 h-12 animate-spin text-[#8A6A2E] mx-auto mb-4" />
+          <p className="text-[#5A4A3D]">Loading checkout...</p>
         </div>
       </div>
     )
@@ -902,12 +902,12 @@ Please prepare this order for shipment.
                 <div key={s.id} className="flex flex-col items-center">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
                     isComplete ? 'bg-green-500 text-white' :
-                    isActive ? 'bg-[#6f8a74] text-white' :
-                    'bg-gray-200 text-[#6b736d]'
+                    isActive ? 'bg-[#8A6A2E] text-white' :
+                    'bg-gray-200 text-[#6B5D50]'
                   }`}>
                     {isComplete ? <Check className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
                   </div>
-                  <span className={`text-xs mt-2 ${isActive ? 'text-[#6f8a74] font-medium' : 'text-[#6b736d]'}`}>
+                  <span className={`text-xs mt-2 ${isActive ? 'text-[#8A6A2E] font-medium' : 'text-[#6B5D50]'}`}>
                     {s.label}
                   </span>
                 </div>
@@ -917,7 +917,7 @@ Please prepare this order for shipment.
           <div className="relative mt-2">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gray-200 rounded">
               <div 
-                className="h-full bg-[#6f8a74] rounded transition-all duration-300"
+                className="h-full bg-[#8A6A2E] rounded transition-all duration-300"
                 style={{ width: `${(currentStepIndex / (steps.length - 1)) * 100}%` }}
               />
             </div>
@@ -936,16 +936,16 @@ Please prepare this order for shipment.
               {step === 'auth' && (
                 <>
                   <div className="flex items-center space-x-2 mb-3">
-                    <Phone className="w-5 h-5 text-[#6f8a74]" />
+                    <Phone className="w-5 h-5 text-[#8A6A2E]" />
                     <h2 className="font-playfair text-2xl font-bold">Where should we send your order?</h2>
                   </div>
                   {/* Justified friction is tolerated friction. Saying why we
                       need the number converts better than "Login to Continue",
                       which reads as a wall in front of the product. */}
-                  <p className="text-[#59615b] mb-2">
+                  <p className="text-[#5A4A3D] mb-2">
                     We use your number to confirm the order and send delivery updates. It takes a few seconds.
                   </p>
-                  <p className="text-xs text-[#6b736d] mb-6">
+                  <p className="text-xs text-[#6B5D50] mb-6">
                     No password, no account to remember &middot; we never share your number
                   </p>
 
@@ -953,7 +953,7 @@ Please prepare this order for shipment.
                     <div>
                       <label className="block text-sm font-semibold mb-2">Mobile Number *</label>
                       <div className="flex">
-                        <span className="inline-flex items-center px-4 bg-[#dce6d7] border border-r-0 border-[#d9cbb5] rounded-l-lg text-[#59615b]">
+                        <span className="inline-flex items-center px-4 bg-[#EFE6D3] border border-r-0 border-[#d9cbb5] rounded-l-lg text-[#5A4A3D]">
                           +91
                         </span>
                         <input
@@ -961,7 +961,7 @@ Please prepare this order for shipment.
                           value={phone}
                           onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                           placeholder="Enter 10-digit number"
-                          className="flex-1 min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-r-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                          className="flex-1 min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-r-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                           required
                         />
                       </div>
@@ -985,10 +985,10 @@ Please prepare this order for shipment.
               {step === 'otp' && (
                 <>
                   <div className="flex items-center space-x-2 mb-6">
-                    <Shield className="w-5 h-5 text-[#6f8a74]" />
+                    <Shield className="w-5 h-5 text-[#8A6A2E]" />
                     <h2 className="font-playfair text-2xl font-bold">Verify OTP</h2>
                   </div>
-                  <p className="text-[#59615b] mb-6">Enter the 6-digit code sent to +91 {phone}</p>
+                  <p className="text-[#5A4A3D] mb-6">Enter the 6-digit code sent to +91 {phone}</p>
 
                   <form onSubmit={handleVerifyOTP} className="space-y-4">
                     <div>
@@ -998,7 +998,7 @@ Please prepare this order for shipment.
                         value={otp}
                         onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder="Enter 6-digit OTP"
-                        className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] text-center text-2xl tracking-widest"
+                        className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] text-center text-2xl tracking-widest"
                         required
                         autoFocus
                       />
@@ -1018,7 +1018,7 @@ Please prepare this order for shipment.
                     <button
                       type="button"
                       onClick={() => { setStep('auth'); setOtp(''); setAuthError('') }}
-                      className="w-full text-center text-[#6b736d] hover:text-[#464c49] text-sm"
+                      className="w-full text-center text-[#6B5D50] hover:text-[#4A3D33] text-sm"
                     >
                       Change phone number
                     </button>
@@ -1030,7 +1030,7 @@ Please prepare this order for shipment.
               {step === 'profile' && (
                 <>
                   <div className="flex items-center space-x-2 mb-6">
-                    <User className="w-5 h-5 text-[#6f8a74]" />
+                    <User className="w-5 h-5 text-[#8A6A2E]" />
                     <h2 className="font-playfair text-2xl font-bold">Your Details</h2>
                   </div>
 
@@ -1042,7 +1042,7 @@ Please prepare this order for shipment.
                         value={profileData.name}
                         onChange={(e) => setProfileData({...profileData, name: e.target.value})}
                         placeholder="Enter your full name"
-                        className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                        className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                         required
                       />
                     </div>
@@ -1054,7 +1054,7 @@ Please prepare this order for shipment.
                         value={profileData.email}
                         onChange={(e) => setProfileData({...profileData, email: e.target.value})}
                         placeholder="your@email.com"
-                        className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                        className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                         required
                       />
                     </div>
@@ -1068,7 +1068,7 @@ Please prepare this order for shipment.
                         placeholder="Your age"
                         min="1"
                         max="120"
-                        className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                        className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                       />
                     </div>
 
@@ -1090,17 +1090,17 @@ Please prepare this order for shipment.
               {step === 'address' && (
                 <>
                   <div className="flex items-center space-x-2 mb-6">
-                    <MapPin className="w-5 h-5 text-[#6f8a74]" />
+                    <MapPin className="w-5 h-5 text-[#8A6A2E]" />
                     <h2 className="font-playfair text-2xl font-bold">{isPickup ? 'Pickup Details' : 'Shipping Address'}</h2>
                   </div>
 
                   {isPickup ? (
                     <div className="space-y-4">
-                      <div className="p-4 border border-[#d9cbb5] rounded-lg bg-[#eef3ea]">
+                      <div className="p-4 border border-[#d9cbb5] rounded-lg bg-[#F4EEE2]">
                         <p className="font-semibold mb-1">Self Pickup — Free</p>
-                        <p className="text-sm text-[#59615b]">Collect your order from:</p>
-                        <p className="text-sm text-[#464c49] mt-1">BeGood, B39, Jagdamba Colony, Naya Khera, Ambabari, Jaipur - 302039, Rajasthan</p>
-                        <p className="text-sm text-[#59615b] mt-2">We&apos;ll call you on your registered number once it&apos;s ready for pickup.</p>
+                        <p className="text-sm text-[#5A4A3D]">Collect your order from:</p>
+                        <p className="text-sm text-[#4A3D33] mt-1">BeGood, B39, Jagdamba Colony, Naya Khera, Ambabari, Jaipur - 302039, Rajasthan</p>
+                        <p className="text-sm text-[#5A4A3D] mt-2">We&apos;ll call you on your registered number once it&apos;s ready for pickup.</p>
                       </div>
                       <Button onClick={() => setStep('payment')} size="lg" className="w-full">
                         Continue to Payment
@@ -1113,7 +1113,7 @@ Please prepare this order for shipment.
                           <label
                             key={addr.id}
                             className={`block p-4 border rounded-lg cursor-pointer transition-colors ${
-                              selectedAddressId === addr.id ? 'border-[#6f8a74] bg-[#6f8a74]/5' : 'border-[#d9cbb5] hover:border-[#d9cbb5]'
+                              selectedAddressId === addr.id ? 'border-[#8A6A2E] bg-[#8A6A2E]/5' : 'border-[#d9cbb5] hover:border-[#d9cbb5]'
                             }`}
                           >
                             <div className="flex items-start">
@@ -1127,8 +1127,8 @@ Please prepare this order for shipment.
                               />
                               <div>
                                 <p className="font-semibold">{addr.label}</p>
-                                <p className="text-sm text-[#59615b]">{addr.fullAddress}</p>
-                                <p className="text-sm text-[#59615b]">{[addr.city, addr.state, addr.pincode].filter(Boolean).join(', ')}</p>
+                                <p className="text-sm text-[#5A4A3D]">{addr.fullAddress}</p>
+                                <p className="text-sm text-[#5A4A3D]">{[addr.city, addr.state, addr.pincode].filter(Boolean).join(', ')}</p>
                               </div>
                             </div>
                           </label>
@@ -1137,7 +1137,7 @@ Please prepare this order for shipment.
                       
                       <button
                         onClick={() => setUseNewAddress(true)}
-                        className="text-[#6f8a74] hover:underline text-sm"
+                        className="text-[#8A6A2E] hover:underline text-sm"
                       >
                         + Add new address
                       </button>
@@ -1160,7 +1160,7 @@ Please prepare this order for shipment.
                           onChange={(e) => setFormData({...formData, address: e.target.value})}
                           placeholder="House no., Street, Locality"
                           rows={3}
-                          className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                          className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                           required
                         />
                       </div>
@@ -1174,14 +1174,14 @@ Please prepare this order for shipment.
                               value={formData.pincode}
                               onChange={handlePincodeChange}
                               placeholder="6-digit pincode"
-                              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] ${
+                              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] ${
                                 pincodeError ? 'border-red-500' : pincodeValidated ? 'border-green-500' : 'border-[#d9cbb5]'
                               }`}
                               required
                             />
                             {pincodeLoading && (
                               <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                                <Loader2 className="w-5 h-5 animate-spin text-[#6f8a74]" />
+                                <Loader2 className="w-5 h-5 animate-spin text-[#8A6A2E]" />
                               </div>
                             )}
                             {pincodeValidated && !pincodeLoading && (
@@ -1200,7 +1200,7 @@ Please prepare this order for shipment.
                             value={formData.city}
                             readOnly
                             placeholder="Auto-filled from pincode"
-                            className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg bg-[#eef3ea] text-[#59615b]"
+                            className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg bg-[#F4EEE2] text-[#5A4A3D]"
                           />
                         </div>
                       </div>
@@ -1212,7 +1212,7 @@ Please prepare this order for shipment.
                           value={formData.state}
                           readOnly
                           placeholder="Auto-filled from pincode"
-                          className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg bg-[#eef3ea] text-[#59615b]"
+                          className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg bg-[#F4EEE2] text-[#5A4A3D]"
                         />
                       </div>
 
@@ -1222,7 +1222,7 @@ Please prepare this order for shipment.
                         <button
                           type="button"
                           onClick={() => setUseNewAddress(false)}
-                          className="text-[#6b736d] hover:text-[#464c49] text-sm"
+                          className="text-[#6B5D50] hover:text-[#4A3D33] text-sm"
                         >
                           Use saved address instead
                         </button>
@@ -1245,24 +1245,24 @@ Please prepare this order for shipment.
               {step === 'payment' && (
                 <>
                   <div className="flex items-center space-x-2 mb-6">
-                    <Lock className="w-5 h-5 text-[#6f8a74]" />
+                    <Lock className="w-5 h-5 text-[#8A6A2E]" />
                     <h2 className="font-playfair text-2xl font-bold">Payment</h2>
                   </div>
 
                   {/* Order Summary */}
-                  <div className="mb-6 p-4 bg-[#eef3ea] rounded-lg">
+                  <div className="mb-6 p-4 bg-[#F4EEE2] rounded-lg">
                     <h3 className="font-semibold mb-3">Order Summary</h3>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-[#59615b]">Delivering to:</span>
+                        <span className="text-[#5A4A3D]">Delivering to:</span>
                         <span className="font-medium">{profileData.name}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#59615b]">Phone:</span>
+                        <span className="text-[#5A4A3D]">Phone:</span>
                         <span>{user?.phoneNumber || `+91${phone}`}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#59615b]">Address:</span>
+                        <span className="text-[#5A4A3D]">Address:</span>
                         <span className="text-right max-w-[200px]">
                           {isPickup ? 'Self Pickup — Ambabari, Jaipur (302039)' : (savedAddresses.find(a => a.id === selectedAddressId)?.fullAddress || formData.address)}
                         </span>
@@ -1270,7 +1270,7 @@ Please prepare this order for shipment.
                     </div>
                     <button
                       onClick={() => setStep('address')}
-                      className="text-[#6f8a74] hover:underline text-sm mt-2"
+                      className="text-[#8A6A2E] hover:underline text-sm mt-2"
                     >
                       Change address
                     </button>
@@ -1283,7 +1283,7 @@ Please prepare this order for shipment.
                       onChange={(e) => setWhatsappOptIn(e.target.checked)}
                       className="w-4 h-4 mt-0.5 shrink-0"
                     />
-                    <span className="text-[#59615b]">
+                    <span className="text-[#5A4A3D]">
                       Send my order updates and occasional offers on WhatsApp
                     </span>
                   </label>
@@ -1302,7 +1302,7 @@ Please prepare this order for shipment.
                     ) : paymentMethod === 'cod' && !hasHamper ? `Place COD Order (₹${orderTotal})` : `Pay ₹${orderTotal} with Razorpay`}
                   </Button>
 
-                  <p className="text-xs text-[#6b736d] text-center mt-3">
+                  <p className="text-xs text-[#6B5D50] text-center mt-3">
                     {paymentMethod === 'cod' && !hasHamper
                       ? 'Pay ₹' + orderTotal + ' when your order is delivered. By placing this order, you agree to our Terms & Conditions and No Return Policy.'
                       : 'Secure payment powered by Razorpay. By placing this order, you agree to our Terms & Conditions and No Return Policy.'}
@@ -1332,8 +1332,8 @@ Please prepare this order for shipment.
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm break-words">{item.name}</p>
-                      <p className="text-xs text-[#59615b] break-words">{item.variant.size}</p>
-                      <p className="text-xs text-[#59615b]">Qty: {item.quantity}</p>
+                      <p className="text-xs text-[#5A4A3D] break-words">{item.variant.size}</p>
+                      <p className="text-xs text-[#5A4A3D]">Qty: {item.quantity}</p>
                     </div>
                     <div className="text-right shrink-0 whitespace-nowrap">
                       <p className="font-semibold">₹{item.variant.price * item.quantity}</p>
@@ -1345,11 +1345,11 @@ Please prepare this order for shipment.
               {/* Pricing */}
               <div className="border-t border-[#d9cbb5] pt-4 space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-[#59615b]">Subtotal</span>
+                  <span className="text-[#5A4A3D]">Subtotal</span>
                   <span className="font-semibold">₹{cartTotal}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#59615b]">Delivery</span>
+                  <span className="text-[#5A4A3D]">Delivery</span>
                   {shippingFee === 0 ? (
                     <span className="font-semibold text-green-600">FREE</span>
                   ) : (
@@ -1387,12 +1387,12 @@ Please prepare this order for shipment.
                         value={couponCode}
                         onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                         placeholder="Enter code"
-                        className="flex-1 min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] text-sm"
+                        className="flex-1 min-w-0 px-3 py-2 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] text-sm"
                       />
                       <button
                         onClick={handleApplyCoupon}
                         disabled={couponLoading || !couponCode.trim()}
-                        className="shrink-0 px-4 py-2 bg-[#6f8a74] text-white rounded-lg hover:bg-[#536a58] disabled:opacity-50 text-sm font-medium"
+                        className="shrink-0 px-4 py-2 bg-[#8A6A2E] text-white rounded-lg hover:bg-[#6B5240] disabled:opacity-50 text-sm font-medium"
                       >
                         {couponLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
                       </button>
@@ -1413,7 +1413,7 @@ Please prepare this order for shipment.
                 <div className="border-t border-[#d9cbb5] pt-3">
                   <label className="block text-sm font-semibold mb-3">Delivery</label>
                   <div className="space-y-2">
-                    <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${!isPickup ? 'border-[#6f8a74] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
+                    <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${!isPickup ? 'border-[#8A6A2E] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
                       <div className="flex items-center">
                         <input
                           type="radio"
@@ -1421,17 +1421,17 @@ Please prepare this order for shipment.
                           value="deliver"
                           checked={!isPickup}
                           onChange={() => setFulfilment('deliver')}
-                          className="w-4 h-4 text-[#6f8a74] focus:ring-[#6f8a74]"
+                          className="w-4 h-4 text-[#8A6A2E] focus:ring-[#8A6A2E]"
                         />
                         <span className="ml-3 text-sm font-medium">Home Delivery</span>
                       </div>
                       {!isPickup && deliveryEstimate ? (
-                        <span className={`text-xs font-semibold ${shippingFee === 0 ? 'text-green-600' : 'text-[#6b736d]'}`}>{shippingFee === 0 ? 'FREE' : `+₹${shippingFee}`}</span>
+                        <span className={`text-xs font-semibold ${shippingFee === 0 ? 'text-green-600' : 'text-[#6B5D50]'}`}>{shippingFee === 0 ? 'FREE' : `+₹${shippingFee}`}</span>
                       ) : (
-                        <span className="text-xs text-[#6b736d]">From pincode</span>
+                        <span className="text-xs text-[#6B5D50]">From pincode</span>
                       )}
                     </label>
-                    <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${isPickup ? 'border-[#6f8a74] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
+                    <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${isPickup ? 'border-[#8A6A2E] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
                       <div className="flex items-center">
                         <input
                           type="radio"
@@ -1439,7 +1439,7 @@ Please prepare this order for shipment.
                           value="pickup"
                           checked={isPickup}
                           onChange={() => setFulfilment('pickup')}
-                          className="w-4 h-4 text-[#6f8a74] focus:ring-[#6f8a74]"
+                          className="w-4 h-4 text-[#8A6A2E] focus:ring-[#8A6A2E]"
                         />
                         <span className="ml-3 text-sm font-medium">Self Pickup</span>
                       </div>
@@ -1447,13 +1447,13 @@ Please prepare this order for shipment.
                     </label>
                   </div>
                   {!isPickup && deliveryEstimate && deliveryEstimate.known && (
-                    <p className="text-xs text-[#6f8a74] mt-2">Delivery auto-calculated from your pincode: {getDeliveryLabel(deliveryMethod)} (~{deliveryEstimate.distanceKm} km from our store).</p>
+                    <p className="text-xs text-[#8A6A2E] mt-2">Delivery auto-calculated from your pincode: {getDeliveryLabel(deliveryMethod)} (~{deliveryEstimate.distanceKm} km from our store).</p>
                   )}
                   {!isPickup && deliveryEstimate && !deliveryEstimate.known && (
                     <p className="text-xs text-[#b4472e] mt-2">Your pincode is outside our local delivery zone (charged as beyond 8 km). Choose Self Pickup if you prefer.</p>
                   )}
                   {!isPickup && !deliveryEstimate && (
-                    <p className="text-xs text-[#6b736d] mt-2">Delivery charge is calculated automatically from your pincode.</p>
+                    <p className="text-xs text-[#6B5D50] mt-2">Delivery charge is calculated automatically from your pincode.</p>
                   )}
                 </div>
 
@@ -1461,7 +1461,7 @@ Please prepare this order for shipment.
                 <div className="border-t border-[#d9cbb5] pt-3">
                   <label className="block text-sm font-semibold mb-3">Payment Method</label>
                   <div className="space-y-2">
-                    <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${paymentMethod === 'online' ? 'border-[#6f8a74] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
+                    <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${paymentMethod === 'online' ? 'border-[#8A6A2E] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
                       <div className="flex items-center">
                         <input
                           type="radio"
@@ -1469,7 +1469,7 @@ Please prepare this order for shipment.
                           value="online"
                           checked={paymentMethod === 'online'}
                           onChange={(e) => setPaymentMethod(e.target.value)}
-                          className="w-4 h-4 text-[#6f8a74] focus:ring-[#6f8a74]"
+                          className="w-4 h-4 text-[#8A6A2E] focus:ring-[#8A6A2E]"
                         />
                         <span className="ml-3 text-sm font-medium">Pay Online (UPI/Card/Netbanking)</span>
                       </div>
@@ -1487,12 +1487,12 @@ Please prepare this order for shipment.
                             readOnly
                             className="w-4 h-4"
                           />
-                          <span className="ml-3 text-sm font-medium text-[#6b736d] line-through">Cash on Delivery</span>
+                          <span className="ml-3 text-sm font-medium text-[#6B5D50] line-through">Cash on Delivery</span>
                         </div>
-                        <span className="text-xs text-[#6b736d]">Not available</span>
+                        <span className="text-xs text-[#6B5D50]">Not available</span>
                       </div>
                     ) : (
-                      <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${paymentMethod === 'cod' ? 'border-[#6f8a74] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
+                      <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${paymentMethod === 'cod' ? 'border-[#8A6A2E] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
                         <div className="flex items-center">
                           <input
                             type="radio"
@@ -1500,22 +1500,22 @@ Please prepare this order for shipment.
                             value="cod"
                             checked={paymentMethod === 'cod'}
                             onChange={(e) => setPaymentMethod(e.target.value)}
-                            className="w-4 h-4 text-[#6f8a74] focus:ring-[#6f8a74]"
+                            className="w-4 h-4 text-[#8A6A2E] focus:ring-[#8A6A2E]"
                           />
                           <span className="ml-3 text-sm font-medium">Cash on Delivery</span>
                         </div>
-                        <span className="text-xs text-[#6b736d]">+₹{COD_CONFIG.FEE}</span>
+                        <span className="text-xs text-[#6B5D50]">+₹{COD_CONFIG.FEE}</span>
                       </label>
                     )}
                     {hasHamper && (
-                      <p className="text-xs text-[#6b736d] mt-1">Hampers are prepaid only. Please pay online to place this order.</p>
+                      <p className="text-xs text-[#6B5D50] mt-1">Hampers are prepaid only. Please pay online to place this order.</p>
                     )}
                   </div>
                 </div>
 
                 {/* COD Fee if selected */}
                 {paymentMethod === 'cod' && !hasHamper && (
-                  <div className="flex justify-between text-[#59615b]">
+                  <div className="flex justify-between text-[#5A4A3D]">
                     <span>COD Charges</span>
                     <span className="font-semibold">₹{COD_CONFIG.FEE}</span>
                   </div>
@@ -1523,14 +1523,14 @@ Please prepare this order for shipment.
 
                 <div className="border-t border-[#d9cbb5] pt-3 flex justify-between">
                   <span className="font-bold text-lg">Total</span>
-                  <span className="font-bold text-2xl text-[#6f8a74]">₹{orderTotal}</span>
+                  <span className="font-bold text-2xl text-[#8A6A2E]">₹{orderTotal}</span>
                 </div>
               </div>
 
               {/* Quality promise - same policy, reassurance rather than a red
                   warning at the moment of maximum hesitation. */}
-              <div className="mt-4 p-3 bg-[#dce6d7]/50 border border-[#c3d5c0] rounded-lg">
-                <p className="text-sm text-[#3f5a46] flex items-start">
+              <div className="mt-4 p-3 bg-[#EFE6D3]/50 border border-[#E2D3B3] rounded-lg">
+                <p className="text-sm text-[#5A4030] flex items-start">
                   <Shield className="w-4 h-4 mr-2 mt-0.5 shrink-0" />
                   <span>
                     <strong>Our quality promise:</strong> incorrect, incomplete or
@@ -1542,7 +1542,7 @@ Please prepare this order for shipment.
               </div>
 
               {/* Trust Indicators */}
-              <div className="mt-6 pt-6 border-t border-[#d9cbb5] space-y-2 text-sm text-[#59615b]">
+              <div className="mt-6 pt-6 border-t border-[#d9cbb5] space-y-2 text-sm text-[#5A4A3D]">
                 <p className="flex items-center">
                   <Lock className="w-4 h-4 mr-2 text-green-600" />
                   Secure Payment via Razorpay

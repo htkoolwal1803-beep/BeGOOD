@@ -26,12 +26,12 @@ export default function HamperCTA({ variant = 'hero' }) {
           {added ? 'Added to Cart!' : 'Order Now'} <ArrowRight className="ml-2 w-5 h-5" />
         </Button>
         <Link href="/cart">
-          <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#536a58]">
+          <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#6B5240]">
             View Cart
           </Button>
         </Link>
         <Link href="/contact">
-          <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#536a58]">
+          <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#6B5240]">
             For Details & Customization
           </Button>
         </Link>

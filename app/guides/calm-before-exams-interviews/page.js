@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     question: 'What is BeGood A-Bar?',
-    answer: 'A-Bar is a 40 g functional chocolate bar from BeGood, a Jaipur-based brand. It contains L-Theanine, magnesium glycinate and chicory root, is sweetened with dates and honey, and is made as a calm-focus ritual before exams, interviews and presentations. It is a food, not a medicine, and it is not a treatment for anxiety.',
+    answer: 'A-Bar is a 40 g functional chocolate bar from BeGood, a Jaipur-based brand. It contains L-Theanine, magnesium glycinate and chicory root, is made with natural ingredients, is sweetened with dates, and is made as a calm-focus ritual before exams, interviews and presentations. It is a food, not a medicine, and it is not a treatment for anxiety.',
   },
   {
     question: 'When should I get professional help for anxiety?',
@@ -75,8 +75,8 @@ export default function CalmGuidePage() {
       <header>
         <p className="brand-pill">BeGood guide</p>
         <h1 className="mt-5 font-playfair text-4xl font-bold sm:text-5xl">{TITLE}</h1>
-        <p className="mt-5 text-lg leading-8 text-[#59615b]">Nerves before an exam, job interview, viva or presentation are normal. They are your body getting ready. The aim is not to feel nothing; it is to keep the nerves from taking over. This guide covers practical things you can do the night before, the morning of, and in the last ten minutes.</p>
-        <p className="mt-3 text-sm text-[#59615b]">Prepared by BeGood, Jaipur · Published 21 December 2026</p>
+        <p className="mt-5 text-lg leading-8 text-[#5A4A3D]">Nerves before an exam, job interview, viva or presentation are normal. They are your body getting ready. The aim is not to feel nothing; it is to keep the nerves from taking over. This guide covers practical things you can do the night before, the morning of, and in the last ten minutes.</p>
+        <p className="mt-3 text-sm text-[#5A4A3D]">Prepared by BeGood, Jaipur · Published 21 December 2026</p>
       </header>
 
       <section className="brand-panel p-6 sm:p-8">
@@ -93,8 +93,8 @@ export default function CalmGuidePage() {
 
       <section className="brand-card p-6 sm:p-8">
         <h2 className="font-playfair text-3xl font-bold">Where A-Bar fits, and where it doesn&rsquo;t</h2>
-        <p className="mt-4 leading-7">We make <Link href="/product/begood-abar-001" className="font-semibold underline text-[#1f4b3c]">A-Bar</Link>, a 40 g functional chocolate bar with L-Theanine, magnesium glycinate and chicory root, sweetened with dates and honey. Many people eat one shortly before an exam, interview or presentation as part of a pre-moment ritual. L-Theanine is studied for relaxed alertness, and magnesium supports normal nervous-system function.</p>
-        <p className="mt-4 leading-7">To be clear about the limits: A-Bar is a food, not a medicine. Ingredient research does not establish the effects of the finished bar, a specific onset time has not been established, and individual experiences vary. A-Bar also contains coffee, cocoa and dark chocolate, so it is not caffeine-free. It does not replace the steps above, and it is not a treatment for anxiety. You can read the individual studies and their limits on our <Link href="/research" className="font-semibold underline text-[#1f4b3c]">research and nutrition page</Link>.</p>
+        <p className="mt-4 leading-7">We make <Link href="/product/begood-abar-001" className="font-semibold underline text-[#3D2518]">A-Bar</Link>, a 40 g functional chocolate bar with L-Theanine, magnesium glycinate and chicory root, made with natural ingredients and sweetened with dates. Many people eat one shortly before an exam, interview or presentation as part of a pre-moment ritual. L-Theanine is studied for relaxed alertness, and magnesium supports normal nervous-system function.</p>
+        <p className="mt-4 leading-7">To be clear about the limits: A-Bar is a food, not a medicine. Ingredient research does not establish the effects of the finished bar, a specific onset time has not been established, and individual experiences vary. A-Bar also contains coffee and cocoa, so it is not caffeine-free. It does not replace the steps above, and it is not a treatment for anxiety. You can read the individual studies and their limits on our <Link href="/research" className="font-semibold underline text-[#3D2518]">research and nutrition page</Link>.</p>
       </section>
 
       <section className="brand-panel p-6 sm:p-8">
@@ -106,11 +106,11 @@ export default function CalmGuidePage() {
         <h2 className="font-playfair text-3xl font-bold">Common questions</h2>
         {faqs.map(faq => <div key={faq.question} className="brand-card p-6">
           <h3 className="text-xl font-semibold">{faq.question}</h3>
-          <p className="mt-2 leading-7 text-[#59615b]">{faq.answer}</p>
+          <p className="mt-2 leading-7 text-[#5A4A3D]">{faq.answer}</p>
         </div>)}
       </section>
 
-      <p className="leading-7"><Link href="/shop" className="font-semibold underline text-[#1f4b3c]">Shop A-Bar</Link> · <Link href="/faq" className="underline">A-Bar FAQs</Link> · <Link href="/contact" className="underline">Contact BeGood</Link></p>
+      <p className="leading-7"><Link href="/shop" className="font-semibold underline text-[#3D2518]">Shop A-Bar</Link> · <Link href="/faq" className="underline">A-Bar FAQs</Link> · <Link href="/contact" className="underline">Contact BeGood</Link></p>
     </article>
   </div>
 }

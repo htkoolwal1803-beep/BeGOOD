@@ -49,11 +49,11 @@ export default function AffiliateLoginPage() {
     <div className="brand-page min-h-screen flex items-center justify-center p-4">
       <div className="brand-panel p-5 sm:p-8 max-w-md w-full">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-[#6f8a74] rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-[#8A6A2E] rounded-full flex items-center justify-center mx-auto mb-4">
             <Users className="w-8 h-8 text-white" />
           </div>
           <h1 className="font-playfair text-3xl font-bold">Affiliate Portal</h1>
-          <p className="text-[#59615b] mt-2">Login to view your performance dashboard</p>
+          <p className="text-[#5A4A3D] mt-2">Login to view your performance dashboard</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
@@ -64,7 +64,7 @@ export default function AffiliateLoginPage() {
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               placeholder="Enter your affiliate code"
-              className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] uppercase"
+              className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] uppercase"
               required
             />
           </div>
@@ -75,7 +75,7 @@ export default function AffiliateLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+              className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
               required
             />
           </div>
@@ -97,13 +97,13 @@ export default function AffiliateLoginPage() {
         </form>
 
         <div className="mt-8 pt-6 border-t text-center">
-          <p className="text-[#6b736d] text-sm">
-            Need help? Contact us at <a href="mailto:healhat25@gmail.com" className="text-[#6f8a74] hover:underline">healhat25@gmail.com</a>
+          <p className="text-[#6B5D50] text-sm">
+            Need help? Contact us at <a href="mailto:support@begoodshop.in" className="text-[#8A6A2E] hover:underline">support@begoodshop.in</a>
           </p>
         </div>
 
         <div className="mt-4 text-center">
-          <Link href="/" className="text-[#6b736d] hover:text-[#464c49] text-sm">
+          <Link href="/" className="text-[#6B5D50] hover:text-[#4A3D33] text-sm">
             ← Back to Website
           </Link>
         </div>

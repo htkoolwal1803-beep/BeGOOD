@@ -1,118 +1,68 @@
 'use client'
 
-import HeroPack from '@/components/HeroPack'
 import Link from 'next/link'
-import Button from '@/components/Button'
-import ProductCard from '@/components/ProductCard'
-import { getFeaturedProducts } from '@/lib/products'
-import {
-  ArrowRight,
-  Brain,
-  BriefcaseBusiness,
-  Check,
-  ChevronRight,
-  Clock3,
-  Coffee,
-  GraduationCap,
-  Leaf,
-  MessageSquareText,
-  Moon,
-  Presentation,
-  ShieldCheck,
-  Sparkles,
-  Star
-} from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { ArrowRight, Check, Clock3, Leaf } from 'lucide-react'
+import { useCart } from '@/lib/CartContext'
+import { getProductById } from '@/lib/products'
+import { ABAR_HERO_SRC } from '@/components/HeroPack'
 
-const sciencePoints = [
-  {
-    title: 'L-Theanine',
-    detail: 'Studied for supporting relaxed alertness without the heavy feeling.',
-    icon: Brain
-  },
-  {
-    title: 'Magnesium Glycinate',
-    detail: 'Supports normal nervous-system function in a highly usable chelated form.',
-    icon: Sparkles
-  },
-  {
-    title: 'Chicory Root Extract',
-    detail: 'Chicory root is a source of fibre included in the formulation.',
-    icon: Leaf
-  }
-]
+const PACK_CLIP = { clipPath: 'polygon(0 0, 88% 0, 100% 11%, 100% 100%, 0 100%)' }
 
+// The three moments printed on the side panels of the A-Bar box.
 const moments = [
-  {
-    title: 'Before the exam starts',
-    detail: 'Settle the noise and walk in with a clearer head.',
-    label: 'Students',
-    icon: GraduationCap
-  },
-  {
-    title: 'Before you enter the room',
-    detail: 'Bring composed energy to interviews and important conversations.',
-    label: 'Interviews',
-    icon: BriefcaseBusiness
-  },
-  {
-    title: 'Before all eyes are on you',
-    detail: 'Find your pace before pitches, presentations and performances.',
-    label: 'Presentations',
-    icon: Presentation
-  }
+  { num: '01', title: 'Deadline', line: 'For the final push before it’s due.' },
+  { num: '02', title: 'Interview / Meetings', line: 'For the wait outside the room.' },
+  { num: '03', title: 'First date', line: 'For the nerves before you meet.' }
 ]
 
-const testimonials = [
-  {
-    quote: 'Within about 20 minutes I felt more relaxed and could focus again. It tastes genuinely good too.',
-    name: 'Siddhant',
-    role: 'Student'
-  },
-  {
-    quote: 'I was extremely nervous before an interview. A-Bar helped me feel composed enough to answer clearly.',
-    name: 'Saksham Jain',
-    role: 'Working professional'
-  },
-  {
-    quote: 'It helped me stop spiralling over one thought and return to what I actually needed to do.',
-    name: 'Shubhe Aditya',
-    role: 'Student'
-  }
+const ingredients = [
+  { num: '01', name: 'L-Theanine', text: 'An amino acid found in tea, studied for relaxed alertness without drowsiness.' },
+  { num: '02', name: 'Magnesium glycinate', text: 'A well-absorbed form of magnesium that supports normal nervous-system function.' },
+  { num: '03', name: 'Whole-food base', text: 'Oats, almond butter, walnuts, pumpkin seeds, cocoa and dates, in a 40 g bar you can eat anywhere.' }
 ]
+
+// Customer words as given; "…" marks a cut.
+const reviews = [
+  { text: 'I had an interview and I was not fully prepared and so was very nervous, but after eating it I gave answers very calmly and luckily cracked it too. Worth every rupee!', name: 'Saksham Jain', role: 'Working professional' },
+  { text: 'I was not able to concentrate due to overthinking. After eating the bar … it felt so relaxed and calm. Plus it tastes amazing!', name: 'Siddhant', role: 'Student' },
+  { text: 'I was thinking so much about it. I wasted an hour thinking about it and then I ate it and it just all felt so normal and relaxing.', name: 'Shubhe Aditya', role: 'Customer' }
+]
+
+function AddButton({ product, className }) {
+  const { addToCart } = useCart()
+  const [added, setAdded] = useState(false)
+  if (!product) return null
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        addToCart(product, { size: product.weight, price: product.price }, 1)
+        setAdded(true)
+        setTimeout(() => setAdded(false), 1800)
+      }}
+      className={className}
+    >
+      {added ? <><Check className="mr-2 h-4 w-4" /> Added to cart</> : 'Add to cart'}
+    </button>
+  )
+}
 
 export default function Home() {
-  const products = getFeaturedProducts()
+  const single = getProductById('begood-abar-001')
+  const fivePack = getProductById('begood-abar-5pack')
+  const saving = single && fivePack ? single.price * 5 - fivePack.price : 0
   const [notifyEmail, setNotifyEmail] = useState('')
   const [notifyStatus, setNotifyStatus] = useState('')
 
   useEffect(() => {
-    const refCode = new URLSearchParams(window.location.search).get('ref')
-    if (refCode) {
-      localStorage.setItem('affiliateCode', refCode.toUpperCase())
-      fetch('/api/affiliate/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: refCode })
-      }).catch(() => {})
-    }
-
     if (window.gtag) {
-      window.gtag('event', 'page_view', {
-        page_title: 'Home',
-        page_location: window.location.href,
-        page_path: '/'
-      })
+      window.gtag('event', 'page_view', { page_title: 'Home', page_location: window.location.href, page_path: '/' })
     }
     fetch('/api/analytics/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        event: 'page_view',
-        params: { page: 'home' },
-        timestamp: new Date().toISOString(),
-        userAgent: navigator.userAgent
-      })
+      body: JSON.stringify({ event: 'page_view', params: { page: 'home' }, timestamp: new Date().toISOString(), userAgent: navigator.userAgent })
     }).catch(() => {})
   }, [])
 
@@ -123,7 +73,7 @@ export default function Home() {
       const response = await fetch('/api/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: notifyEmail, product: 'P-Bar' })
+        body: JSON.stringify({ email: notifyEmail, product: 'P-Powder' })
       })
       const data = await response.json()
       if (!data.success) throw new Error(data.message)
@@ -134,245 +84,181 @@ export default function Home() {
     }
   }
 
+  const darkCta = 'inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#241812] px-7 font-bold text-[#F3EBDD] transition-all hover:-translate-y-0.5 hover:bg-[#1A110C]'
+
   return (
-    <div className="premium-page overflow-hidden">
-      <section className="relative">
-        <div className="absolute inset-0 premium-hero-wash" />
-        <div className="brand-container relative grid min-h-[calc(100svh-112px)] items-center gap-6 pb-14 pt-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:pb-20 lg:pt-14">
-          <div className="order-2 max-w-2xl text-center lg:order-1 lg:text-left">
-            <p className="eyebrow justify-center lg:justify-start">
-              <Sparkles className="h-3.5 w-3.5" /> Functional chocolate for calm focus
-            </p>
-            <h1 className="mt-5 text-balance font-playfair text-[2.85rem] font-semibold leading-[0.98] tracking-[-0.04em] text-[#2d2019] sm:text-6xl lg:text-[5.25rem]">
-              Calm your mind.
-              <span className="block text-[#1f4b3c]">Own the moment.</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-[#62574f] sm:text-lg lg:mx-0 lg:mt-7">
-              A-Bar turns science-led calm support into premium chocolate—made for the minutes before an exam, interview or presentation.
-            </p>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Link href="/product/begood-abar-2pack">
-                <Button size="lg" className="w-full sm:w-auto">
-                  Try the A-Bar Duo <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/how-it-works">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                  Explore the science
-                </Button>
-              </Link>
-            </div>
-
-            <div className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-semibold text-[#544941] lg:justify-start sm:text-sm">
-              {['100% natural', 'Sweetened with dates and honey', 'No pills or powders'].map((item) => (
-                <span key={item} className="inline-flex items-center gap-1.5">
-                  <Check className="h-4 w-4 text-[#1f4b3c]" /> {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative order-1 mx-auto w-full max-w-[560px] lg:order-2 lg:max-w-none">
-            <div className="relative mx-auto aspect-[1.08/1] max-w-[390px] sm:max-w-[510px] lg:max-w-[650px]">
-              <div className="absolute inset-[10%] rounded-full bg-[#d9cfe8] opacity-75 blur-[1px]" />
-              <div className="absolute inset-[4%] rounded-full border border-[#8a79a8]/25" />
-              <div className="absolute inset-[18%] rounded-full border border-dashed border-[#1f4b3c]/20" />
-              <HeroPack />
-
-              <div className="science-float left-0 top-[17%]">
-                <Brain className="h-4 w-4 text-[#8a79a8]" />
-                <span><strong>L-Theanine</strong><small>Relaxed alertness</small></span>
-              </div>
-              <div className="science-float bottom-[11%] right-0">
-                <Clock3 className="h-4 w-4 text-[#1f4b3c]" />
-                <span><strong>40 g</strong><small>Per A-Bar</small></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-[#2d2019]/10 bg-[#fffaf1]">
-        <div className="brand-container grid grid-cols-2 divide-x divide-y divide-[#2d2019]/10 sm:grid-cols-4 sm:divide-y-0">
-          {[
-            ['100%', 'natural ingredients'],
-            ['Dates + honey', 'sweetened with'],
-            ['40 g', 'per A-Bar'],
-            ['Ingredients', 'clearly listed']
-          ].map(([number, label]) => (
-            <div key={label} className="px-3 py-6 text-center sm:py-8">
-              <p className="font-playfair text-2xl font-semibold text-[#1f4b3c] sm:text-3xl">{number}</p>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#6e625a]">{label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="ingredients" className="brand-section bg-[#1b4034] text-[#fffaf1]">
-        <div className="brand-container">
-          <div className="grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
-            <div className="lg:sticky lg:top-36">
-              <p className="eyebrow eyebrow-light"><Brain className="h-3.5 w-3.5" /> Science-led, food-first</p>
-              <h2 className="mt-5 text-balance font-playfair text-4xl font-semibold leading-[1.04] sm:text-5xl lg:text-6xl">
-                Calm focus, without turning wellness into homework.
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-7 text-[#d9e2dc] sm:text-lg">
-                We pair a researched calm-focus ingredient with familiar whole foods and a premium chocolate experience. Easy to carry. Easy to enjoy. Designed to support clarity without drowsiness.
-              </p>
-              <Link href="/how-it-works" className="mt-7 inline-flex items-center gap-2 border-b border-[#c9badf] pb-1 text-sm font-bold text-[#e6dcf2]">
-                Explore ingredients and evidence <ChevronRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="grid gap-4">
-              {sciencePoints.map((point, index) => (
-                <article key={point.title} className="science-row">
-                  <span className="text-xs font-bold tracking-[0.18em] text-[#c9badf]">0{index + 1}</span>
-                  <div className="science-row-icon"><point.icon className="h-6 w-6" /></div>
-                  <div>
-                    <h3 className="font-playfair text-2xl font-semibold">{point.title}</h3>
-                    <p className="mt-2 leading-7 text-[#d9e2dc]">{point.detail}</p>
-                  </div>
-                </article>
-              ))}
-
-              <div className="mt-3 grid grid-cols-3 overflow-hidden rounded-3xl border border-white/15 bg-white/[0.06]">
-                {[
-                  ['01', 'Enjoy', 'Like premium chocolate'],
-                  ['02', 'Prepare', 'Take a moment for yourself'],
-                  ['03', 'Step in', 'Calmer, clearer, composed']
-                ].map(([number, title, detail]) => (
-                  <div key={title} className="border-r border-white/10 p-4 last:border-r-0 sm:p-6">
-                    <p className="text-xs font-bold text-[#c9badf]">{number}</p>
-                    <p className="mt-5 font-playfair text-lg font-semibold sm:text-xl">{title}</p>
-                    <p className="mt-2 text-[11px] leading-5 text-[#d9e2dc] sm:text-sm">{detail}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="brand-section">
-        <div className="brand-container">
-          <div className="max-w-2xl">
-            <p className="eyebrow"><Moon className="h-3.5 w-3.5" /> Made for real life</p>
-            <h2 className="mt-5 text-balance font-playfair text-4xl font-semibold leading-tight text-[#2d2019] sm:text-5xl">
-              The moment matters. How you enter it matters more.
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
-            {moments.map((moment, index) => (
-              <article key={moment.title} className={`moment-card moment-card-${index + 1}`}>
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full border border-current/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]">{moment.label}</span>
-                  <moment.icon className="h-6 w-6" />
-                </div>
-                <div className="mt-20 sm:mt-28">
-                  <h3 className="max-w-xs font-playfair text-3xl font-semibold leading-tight">{moment.title}</h3>
-                  <p className="mt-3 max-w-sm leading-7 opacity-75">{moment.detail}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="brand-section border-y border-[#2d2019]/10 bg-[#f4efe6]">
-        <div className="brand-container">
-          <div className="flex items-end justify-between gap-5">
-            <div>
-              <p className="eyebrow"><ShieldCheck className="h-3.5 w-3.5" /> Choose your ritual</p>
-              <h2 className="mt-5 font-playfair text-4xl font-semibold text-[#2d2019] sm:text-5xl">Start with A-Bar</h2>
-            </div>
-            <Link href="/shop" className="hidden items-center gap-2 text-sm font-bold text-[#1f4b3c] sm:flex">
-              View all products <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="product-scroll mt-10">
-            {products.map((product) => (
-              <div key={product.id} className="product-scroll-item">
-                <ProductCard product={product} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="brand-section bg-[#fffaf1]">
-        <div className="brand-container grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <div className="abar-world overflow-hidden">
+      {/* Hero */}
+      <section id="a-bar" className="bg-[radial-gradient(ellipse_at_75%_30%,#3A271C_0%,#1A110C_60%)] py-16 sm:py-24">
+        <div className="brand-container grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
-            <p className="eyebrow"><MessageSquareText className="h-3.5 w-3.5" /> Felt in real moments</p>
-            <h2 className="mt-5 font-playfair text-4xl font-semibold leading-tight text-[#2d2019] sm:text-5xl">People don’t need more noise. They need their mind back.</h2>
-            <div className="mt-6 flex items-center gap-2 text-[#1f4b3c]">
-              {[0, 1, 2, 3, 4].map((star) => <Star key={star} className="h-5 w-5 fill-current" />)}
-              <span className="ml-2 text-sm font-bold">Loved by early customers</span>
+            <p className="kicker">A-Bar · Functional chocolate</p>
+            <h1 className="mt-5 font-display text-[3.4rem] font-extrabold leading-[0.95] tracking-[-0.035em] text-[#F3EBDD] [font-stretch:88%] sm:text-7xl lg:text-[5.5rem]">
+              Calm mind.<br />Sharp focus.
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-8 text-[#CFC2AE]">
+              A 40&nbsp;g functional chocolate bar with L-Theanine and magnesium glycinate, made for the moments you have to perform: the deadline, the interview, the room where everyone is watching.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3.5">
+              <Link href="/product/begood-abar-001" className="cta-brass">Get A-Bar · ₹{single?.price}</Link>
+              <Link href="/product/begood-abar-5pack" className="cta-ghost">Five Pack · ₹{fivePack?.price}</Link>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-7 text-sm text-[#B9AA93]">
+              <span className="inline-flex items-center gap-2"><Leaf className="h-[18px] w-[18px] text-[#E2C27E]" /> Made with natural ingredients</span>
+              <span className="inline-flex items-center gap-2"><Clock3 className="h-[18px] w-[18px] text-[#E2C27E]" /> One bar before the moment</span>
             </div>
           </div>
+          <div className="relative">
+            <div aria-hidden="true" className="absolute inset-[8%_6%_-4%_6%] bg-[radial-gradient(closest-side,rgba(226,194,126,0.28),rgba(226,194,126,0))] blur-[10px]" />
+            <img
+              src={ABAR_HERO_SRC}
+              alt="BeGood A-Bar box: a brass axe in a chopping block, with the line Calm mind. Sharp focus."
+              width="795"
+              height="640"
+              fetchPriority="high"
+              style={PACK_CLIP}
+              className="relative block h-auto w-full shadow-[0_40px_80px_rgba(0,0,0,0.55)]"
+            />
+          </div>
+        </div>
+      </section>
 
-          <div className="grid gap-4">
-            {testimonials.map((item, index) => (
-              <blockquote key={item.name} className="testimonial-row">
-                <span className="font-playfair text-4xl text-[#8a79a8]">“</span>
+      {/* Moments */}
+      <section className="bg-[#E9E6DE] py-20 text-[#241812] sm:py-24">
+        <div className="brand-container">
+          <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#8A6A2E]">Built for the moment that counts</p>
+          <h2 className="mt-3.5 max-w-3xl font-display text-4xl font-extrabold leading-none tracking-[-0.03em] [font-stretch:90%] sm:text-[3.25rem]">
+            Pressure is part of performing. Your head doesn’t have to be.
+          </h2>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {moments.map((m) => (
+              <div key={m.num} className="flex min-h-[220px] flex-col justify-between rounded-[20px] bg-[#241812] p-8 text-[#F3EBDD]">
+                <span className="font-display text-sm font-bold tracking-[0.12em] text-[#E2C27E]">{m.num}</span>
                 <div>
-                  <p className="text-base leading-7 text-[#463b34] sm:text-lg">{item.quote}</p>
-                  <footer className="mt-4 text-sm font-bold text-[#1f4b3c]">
-                    {item.name} <span className="font-normal text-[#756961]">· {item.role}</span>
-                  </footer>
+                  <h3 className="font-display text-[2.5rem] font-black uppercase leading-none tracking-[-0.01em] [font-stretch:80%]">{m.title}</h3>
+                  <p className="mt-2.5 text-base text-[#CFC2AE]">{m.line}</p>
                 </div>
-                <span className="hidden font-playfair text-5xl font-semibold text-[#d8cde7] sm:block">0{index + 1}</span>
-              </blockquote>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="brand-section">
-        <div className="brand-container">
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#8a79a8] px-6 py-12 text-center text-white sm:px-10 sm:py-16 lg:px-20">
-            <div className="absolute -left-20 -top-24 h-64 w-64 rounded-full border border-white/20" />
-            <div className="absolute -bottom-28 -right-16 h-72 w-72 rounded-full border border-white/20" />
-            <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-[#f1eafa]">The next functional ritual</p>
-            <h2 className="relative mx-auto mt-4 max-w-3xl font-playfair text-4xl font-semibold sm:text-5xl">P-Bar is coming next.</h2>
-            <p className="relative mx-auto mt-4 max-w-xl leading-7 text-[#f3edf9]">
-              Join the early list for our functional chocolate designed around menstrual comfort.
+      {/* What's inside */}
+      <section id="ingredients" className="py-20 sm:py-28">
+        <div className="brand-container grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div>
+            <p className="kicker">What’s inside</p>
+            <h2 className="mt-3.5 font-display text-4xl font-extrabold leading-none tracking-[-0.03em] [font-stretch:90%] sm:text-[3.25rem]">Made with natural ingredients. Nothing to hide.</h2>
+            <p className="mt-6 text-[17px] leading-[1.7] text-[#CFC2AE]">
+              Rolled oats, almond butter, dates, walnuts, chicory, pumpkin seeds, cocoa and coffee, with L-Theanine and magnesium glycinate. Sweetened with dates. Every ingredient is printed on the box.
             </p>
-            <form onSubmit={handleNotify} className="relative mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
-              <input
-                type="email"
-                required
-                value={notifyEmail}
-                onChange={(event) => setNotifyEmail(event.target.value)}
-                placeholder="Your email address"
-                className="min-h-13 flex-1 rounded-full border-white/20 bg-white px-5 py-3.5 text-[#2d2019]"
-              />
-              <button disabled={notifyStatus === 'loading'} className="rounded-full bg-[#1f4b3c] px-7 py-3.5 font-bold text-white transition-colors hover:bg-[#173c30] disabled:opacity-60">
-                {notifyStatus === 'loading' ? 'Joining…' : 'Join the list'}
-              </button>
-            </form>
-            {notifyStatus === 'success' && <p className="relative mt-4 text-sm font-bold">You’re on the list.</p>}
-            {notifyStatus === 'error' && <p className="relative mt-4 text-sm text-red-100">Please try again in a moment.</p>}
+            <Link href="/research" className="mt-6 inline-flex items-center gap-2 font-bold text-[#E2C27E] hover:text-[#F2D89E]">See the research and its limits <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="flex flex-col gap-4">
+            {ingredients.map((i) => (
+              <div key={i.num} className="grid grid-cols-[64px_minmax(0,1fr)] items-start gap-5 rounded-[20px] border border-[#E2C27E]/20 bg-white/[0.02] p-7">
+                <span className="font-display text-[2.5rem] font-extrabold leading-none text-[#E2C27E]">{i.num}</span>
+                <div>
+                  <h3 className="text-xl font-bold text-[#F3EBDD]">{i.name}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-[#CFC2AE]">{i.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="pb-20 pt-4 sm:pb-28">
-        <div className="brand-container text-center">
-          <Sparkles className="mx-auto h-7 w-7 text-[#8a79a8]" />
-          <h2 className="mx-auto mt-5 max-w-3xl text-balance font-playfair text-4xl font-semibold leading-tight text-[#2d2019] sm:text-6xl">
-            Be ready for the moment that matters.
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl leading-7 text-[#6a5f57]">Keep calm focus within reach—in your bag, at your desk, or ready before the room.</p>
-          <Link href="/product/begood-abar-2pack" className="mt-8 inline-flex">
-            <Button size="lg">Try A-Bar <ArrowRight className="ml-2 h-4 w-4" /></Button>
-          </Link>
+      {/* Pricing */}
+      <section id="shop" className="bg-gradient-to-b from-[#241812] to-[#1A110C] py-20 sm:py-28">
+        <div className="brand-container">
+          <h2 className="text-center font-display text-4xl font-extrabold tracking-[-0.03em] [font-stretch:90%] sm:text-[3.25rem]">Pick your stack</h2>
+          <div className="mx-auto mt-12 grid max-w-[920px] gap-6 md:grid-cols-2">
+            <div className="flex flex-col gap-4 rounded-3xl bg-[#E9E6DE] p-7 text-[#241812]">
+              <Link href="/product/begood-abar-001" className="block">
+                <img src="/images/a-bar-box-angled.webp" alt="A-Bar box, angled view" width="945" height="780" className="aspect-[4/3] w-full rounded-[14px] object-contain" />
+              </Link>
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="font-display text-[1.75rem] font-extrabold">A-Bar</h3>
+                <span className="font-display text-[2rem] font-extrabold">₹{single?.price}</span>
+              </div>
+              <p className="text-[15px] text-[#5A4A3D]">One 40&nbsp;g bar for the next moment that matters.</p>
+              <AddButton product={single} className={darkCta} />
+            </div>
+            <div className="relative flex flex-col gap-4 rounded-3xl bg-[#E2C27E] p-7 text-[#241812]">
+              {saving > 0 && <span className="absolute right-5 top-5 z-10 rounded-full bg-[#241812] px-3 py-1.5 text-[13px] font-bold text-[#E2C27E]">Save ₹{saving}</span>}
+              <Link href="/product/begood-abar-5pack" className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 rounded-[14px] bg-[#241812]">
+                <span className="font-display text-8xl font-black leading-none text-[#E2C27E] [font-stretch:80%]">×5</span>
+                <span className="text-sm font-bold uppercase tracking-[0.12em] text-[#CFC2AE]">A-Bars</span>
+              </Link>
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="font-display text-[1.75rem] font-extrabold">Five Pack</h3>
+                <span className="font-display text-[2rem] font-extrabold">₹{fivePack?.price}</span>
+              </div>
+              <p className="text-[15px] text-[#4A3A20]">For exam season, interview rounds and every deadline in between.</p>
+              <AddButton product={fivePack} className={darkCta} />
+            </div>
+          </div>
+          <p className="mx-auto mt-14 max-w-3xl text-center font-display text-2xl font-bold leading-tight tracking-[-0.01em] text-[#F3EBDD] [font-stretch:90%] sm:text-[1.9rem]">
+            “Remember, your results matter more than the price you are paying here.”
+          </p>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section className="border-t border-[#E2C27E]/10 py-20 sm:py-24">
+        <div className="brand-container">
+          <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] [font-stretch:90%] sm:text-[2.5rem]">From people who’ve had their moment</h2>
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {reviews.map((r) => (
+              <figure key={r.name} className="flex flex-col justify-between gap-5 rounded-[20px] bg-[#241812] p-7">
+                <blockquote className="text-base leading-[1.65] text-[#E6DCCB]">{r.text}</blockquote>
+                <figcaption className="text-sm text-[#B9AA93]"><strong className="text-[#E2C27E]">{r.name}</strong> · {r.role}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-6 text-xs leading-5 text-[#9C8E7A]">Individual experiences vary. A-Bar is a food, not a medicine.</p>
+        </div>
+      </section>
+
+      {/* P-Powder: a different world */}
+      <section id="p-powder" className="relative overflow-hidden bg-[linear-gradient(180deg,#1A110C_0%,#3B1D36_22%,#4A2443_100%)] pb-28 pt-32 text-[#FBEDEA] sm:pb-32 sm:pt-36">
+        <div aria-hidden="true" className="absolute -bottom-40 -left-32 h-[560px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(244,191,184,0.35),rgba(244,191,184,0))]" />
+        <div className="brand-container relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <p className="inline-block rounded-full bg-[#F4D3CF] px-3.5 py-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#4A2443]">Coming soon</p>
+            <h2 className="mt-6 font-serif text-6xl font-medium leading-none tracking-[-0.02em] sm:text-[5rem]">P-Powder<span className="italic text-[#F4BFB8]">.</span></h2>
+            <p className="mt-4 font-serif text-[1.9rem] italic leading-tight text-[#F4D3CF]">For period-day comfort.</p>
+            {/* TODO: replace with the P-Powder description from BeGood */}
+            <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-[#E9CFD6]">A new product from BeGood is on its way. Join the waitlist and we’ll let you know the day it launches.</p>
+            <p className="mt-8 text-sm tracking-[0.04em] text-[#D9B3C4]">A new world from BeGood · Same promise: made with natural ingredients</p>
+          </div>
+          <form onSubmit={handleNotify} className="flex flex-col gap-4 rounded-[28px] bg-[#FBEDEA] p-9 text-[#3B1D36]">
+            <h3 className="font-serif text-3xl font-semibold tracking-normal">Be first to know</h3>
+            <p className="text-[15px] leading-relaxed text-[#6E4A64]">Join the waitlist and we’ll email you the day P-Powder launches.</p>
+            {notifyStatus === 'success' ? (
+              <p role="status" className="rounded-[14px] bg-[#F4D3CF] p-4 font-semibold">You’re on the list. We’ll be in touch.</p>
+            ) : (
+              <>
+                <label htmlFor="ppowder-email" className="text-sm font-semibold">Email</label>
+                <input
+                  id="ppowder-email"
+                  type="email"
+                  required
+                  value={notifyEmail}
+                  onChange={(e) => setNotifyEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="min-h-[52px] rounded-[14px] border-[1.5px] border-[#D9B3C4] bg-white px-4 text-[#3B1D36] placeholder:text-[#9C7B90] focus:border-[#4A2443] focus:ring-[#4A2443]/20"
+                />
+                <button type="submit" disabled={notifyStatus === 'loading'} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#4A2443] px-7 font-bold text-[#FBEDEA] transition-all hover:-translate-y-0.5 hover:bg-[#3B1D36] disabled:opacity-60">
+                  {notifyStatus === 'loading' ? 'Joining…' : 'Join the waitlist'}
+                </button>
+                {notifyStatus === 'error' && <p role="alert" className="text-sm text-[#9B2C2C]">That didn’t work. Please check your email and try again.</p>}
+              </>
+            )}
+          </form>
         </div>
       </section>
     </div>
   )
 }
-

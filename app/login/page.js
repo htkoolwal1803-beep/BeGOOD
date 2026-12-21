@@ -168,7 +168,7 @@ function LoginContent() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#6f8a74]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6A2E]" />
       </div>
     )
   }
@@ -190,7 +190,7 @@ function LoginContent() {
                     // Can't go back from profile after verification
                   }
                 }}
-                className="flex items-center text-[#59615b] hover:text-[#1f2229] mb-6"
+                className="flex items-center text-[#5A4A3D] hover:text-[#1f2229] mb-6"
                 disabled={step === 'profile'}
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -202,18 +202,18 @@ function LoginContent() {
             {step === 'phone' && (
               <>
                 <div className="text-center mb-8">
-                  <div className="w-16 h-16 bg-[#6f8a74]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Phone className="w-8 h-8 text-[#6f8a74]" />
+                  <div className="w-16 h-16 bg-[#8A6A2E]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Phone className="w-8 h-8 text-[#8A6A2E]" />
                   </div>
                   <h1 className="font-playfair text-2xl font-bold mb-2">Login / Sign Up</h1>
-                  <p className="text-[#59615b]">Enter your phone number to continue</p>
+                  <p className="text-[#5A4A3D]">Enter your phone number to continue</p>
                 </div>
 
                 <form onSubmit={handleSendOTP} className="space-y-4">
                   <div>
                     <label className="block text-sm font-semibold mb-2">Mobile Number</label>
                     <div className="flex">
-                      <span className="inline-flex items-center px-4 bg-[#dce6d7] border border-r-0 border-[#d9cbb5] rounded-l-lg text-[#59615b]">
+                      <span className="inline-flex items-center px-4 bg-[#EFE6D3] border border-r-0 border-[#d9cbb5] rounded-l-lg text-[#5A4A3D]">
                         +91
                       </span>
                       <input
@@ -221,7 +221,7 @@ function LoginContent() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
                         placeholder="Enter 10-digit number"
-                        className="flex-1 min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-r-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                        className="flex-1 min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-r-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                         required
                       />
                     </div>
@@ -248,11 +248,11 @@ function LoginContent() {
                   </Button>
                 </form>
 
-                <p className="text-xs text-[#6b736d] text-center mt-6">
+                <p className="text-xs text-[#6B5D50] text-center mt-6">
                   By continuing, you agree to our{' '}
-                  <Link href="/terms" className="text-[#6f8a74] hover:underline">Terms of Service</Link>
+                  <Link href="/terms" className="text-[#8A6A2E] hover:underline">Terms of Service</Link>
                   {' '}and{' '}
-                  <Link href="/privacy" className="text-[#6f8a74] hover:underline">Privacy Policy</Link>
+                  <Link href="/privacy" className="text-[#8A6A2E] hover:underline">Privacy Policy</Link>
                 </p>
               </>
             )}
@@ -261,11 +261,11 @@ function LoginContent() {
             {step === 'otp' && (
               <>
                 <div className="text-center mb-8">
-                  <div className="w-16 h-16 bg-[#6f8a74]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Shield className="w-8 h-8 text-[#6f8a74]" />
+                  <div className="w-16 h-16 bg-[#8A6A2E]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Shield className="w-8 h-8 text-[#8A6A2E]" />
                   </div>
                   <h1 className="font-playfair text-2xl font-bold mb-2">Verify OTP</h1>
-                  <p className="text-[#59615b]">
+                  <p className="text-[#5A4A3D]">
                     Enter the 6-digit code sent to<br />
                     <span className="font-semibold">+91 {phone}</span>
                   </p>
@@ -279,7 +279,7 @@ function LoginContent() {
                       value={otp}
                       onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                       placeholder="Enter 6-digit OTP"
-                      className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] text-center text-2xl tracking-widest"
+                      className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] text-center text-2xl tracking-widest"
                       required
                       autoFocus
                     />
@@ -309,7 +309,7 @@ function LoginContent() {
                     type="button"
                     onClick={handleResendOTP}
                     disabled={loading}
-                    className="w-full text-center text-[#6f8a74] hover:underline text-sm"
+                    className="w-full text-center text-[#8A6A2E] hover:underline text-sm"
                   >
                     Didn't receive OTP? Resend
                   </button>
@@ -322,7 +322,7 @@ function LoginContent() {
               <>
                 <div className="text-center mb-8">
                   <h1 className="font-playfair text-2xl font-bold mb-2">Complete Your Profile</h1>
-                  <p className="text-[#59615b]">Just a few more details to get started</p>
+                  <p className="text-[#5A4A3D]">Just a few more details to get started</p>
                 </div>
 
                 <form onSubmit={handleProfileSubmit} className="space-y-4">
@@ -333,7 +333,7 @@ function LoginContent() {
                       value={profileData.name}
                       onChange={(e) => setProfileData({...profileData, name: e.target.value})}
                       placeholder="Enter your full name"
-                      className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                      className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                       required
                     />
                   </div>
@@ -345,7 +345,7 @@ function LoginContent() {
                       value={profileData.email}
                       onChange={(e) => setProfileData({...profileData, email: e.target.value})}
                       placeholder="your@email.com"
-                      className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                      className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                     />
                   </div>
 
@@ -358,7 +358,7 @@ function LoginContent() {
                       placeholder="Your age"
                       min="1"
                       max="120"
-                      className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                      className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                     />
                   </div>
 
@@ -395,7 +395,7 @@ export default function LoginPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#6f8a74]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#8A6A2E]" />
       </div>
     }>
       <LoginContent />

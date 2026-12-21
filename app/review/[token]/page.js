@@ -66,7 +66,7 @@ export default function ReviewPage() {
       <div className="container mx-auto px-4">
         <div className="brand-panel p-5 sm:p-8 max-w-lg mx-auto">
           {state === 'loading' && (
-            <div className="flex items-center gap-2 text-[#59615b] justify-center py-8">
+            <div className="flex items-center gap-2 text-[#5A4A3D] justify-center py-8">
               <Loader2 className="w-5 h-5 animate-spin" />
               Loading...
             </div>
@@ -75,7 +75,7 @@ export default function ReviewPage() {
           {state === 'invalid' && (
             <div className="text-center py-6">
               <h1 className="font-playfair text-2xl font-bold mb-2">This link has expired</h1>
-              <p className="text-[#59615b] mb-6">
+              <p className="text-[#5A4A3D] mb-6">
                 We could not find this review request. If you ordered recently, check for a newer email from us.
               </p>
               <Link href="/shop"><Button>Back to shop</Button></Link>
@@ -91,10 +91,10 @@ export default function ReviewPage() {
                 </p>
               )}
               <h1 className="font-playfair text-2xl sm:text-3xl font-bold mb-2">How did it go?</h1>
-              <p className="text-[#59615b] mb-1">
+              <p className="text-[#5A4A3D] mb-1">
                 Good or bad, we would like the honest version.
               </p>
-              <p className="text-xs text-[#8b938b] mb-6">
+              <p className="text-xs text-[#8E806C] mb-6">
                 The ₹20 is for writing a review.
               </p>
 
@@ -115,7 +115,7 @@ export default function ReviewPage() {
                         <Star
                           className={`w-9 h-9 transition-colors ${
                             i <= (hover || rating)
-                              ? 'fill-[#6f8a74] text-[#6f8a74]'
+                              ? 'fill-[#8A6A2E] text-[#8A6A2E]'
                               : 'text-[#d9cbb5]'
                           }`}
                         />
@@ -126,7 +126,7 @@ export default function ReviewPage() {
 
                 <div>
                   <label className="block text-sm font-semibold mb-2">
-                    What happened? <span className="font-normal text-[#8b938b]">(optional)</span>
+                    What happened? <span className="font-normal text-[#8E806C]">(optional)</span>
                   </label>
                   <textarea
                     value={comment}
@@ -134,7 +134,7 @@ export default function ReviewPage() {
                     rows={4}
                     maxLength={800}
                     placeholder="What were you using it for, and did it help?"
-                    className="w-full min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                    className="w-full min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                   />
                 </div>
 
@@ -146,7 +146,7 @@ export default function ReviewPage() {
                     onChange={(e) => setName(e.target.value)}
                     maxLength={60}
                     placeholder="First name is fine"
-                    className="w-full min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                    className="w-full min-w-0 px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                   />
                 </div>
 
@@ -166,20 +166,20 @@ export default function ReviewPage() {
 
           {state === 'done' && (
             <div className="text-center py-4">
-              <div className="w-14 h-14 rounded-full bg-[#dce6d7] flex items-center justify-center mx-auto mb-4">
-                <Check className="w-7 h-7 text-[#3f5a46]" />
+              <div className="w-14 h-14 rounded-full bg-[#EFE6D3] flex items-center justify-center mx-auto mb-4">
+                <Check className="w-7 h-7 text-[#5A4030]" />
               </div>
               <h1 className="font-playfair text-2xl font-bold mb-2">Thank you</h1>
-              <p className="text-[#59615b] mb-5">
+              <p className="text-[#5A4A3D] mb-5">
                 That genuinely helps the next person decide.
               </p>
               {coupon && (
                 <>
-                  <p className="text-sm text-[#59615b] mb-2">₹20 off your next order:</p>
-                  <p className="text-2xl font-bold tracking-widest text-[#3f5a46] bg-[#dce6d7] rounded-xl py-3 px-4 inline-block mb-2">
+                  <p className="text-sm text-[#5A4A3D] mb-2">₹20 off your next order:</p>
+                  <p className="text-2xl font-bold tracking-widest text-[#5A4030] bg-[#EFE6D3] rounded-xl py-3 px-4 inline-block mb-2">
                     {coupon}
                   </p>
-                  <p className="text-xs text-[#8b938b] mb-6">Valid for 90 days · one use</p>
+                  <p className="text-xs text-[#8E806C] mb-6">Valid for 90 days · one use</p>
                 </>
               )}
               <div>

@@ -78,7 +78,7 @@ export default function ContactPage() {
 
     } catch (err) {
       console.error('Contact form error:', err)
-      setError('Failed to send message. Please try again or email us directly at healhat25@gmail.com')
+      setError('Failed to send message. Please try again or email us directly at support@begoodshop.in')
     } finally {
       setLoading(false)
     }
@@ -90,7 +90,7 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h1 className="font-playfair text-5xl md:text-6xl font-bold mb-6">Get in Touch</h1>
-            <p className="text-xl text-[#59615b] max-w-2xl mx-auto">
+            <p className="text-xl text-[#5A4A3D] max-w-2xl mx-auto">
               Have questions or feedback? We'd love to hear from you!
             </p>
           </div>
@@ -100,41 +100,41 @@ export default function ContactPage() {
             <div className="space-y-8">
               <div>
                 <h2 className="font-playfair text-3xl font-bold mb-6">Contact Information</h2>
-                <p className="text-[#464c49] mb-8">
+                <p className="text-[#4A3D33] mb-8">
                   Our customer support team is here to help you with any questions about our products, orders, or anything else.
                 </p>
               </div>
 
               <div className="space-y-6">
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-[#6f8a74]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-[#6f8a74]" />
+                  <div className="w-12 h-12 bg-[#8A6A2E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-6 h-6 text-[#8A6A2E]" />
                   </div>
                   <div>
                     <p className="font-semibold mb-1">Email</p>
-                    <p className="text-[#59615b]">healhat25@gmail.com</p>
-                    <p className="text-sm text-[#6b736d] mt-1">We'll respond within 24 hours</p>
+                    <p className="text-[#5A4A3D]">support@begoodshop.in</p>
+                    <p className="text-sm text-[#6B5D50] mt-1">We'll respond within 24 hours</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-[#6f8a74]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6 text-[#6f8a74]" />
+                  <div className="w-12 h-12 bg-[#8A6A2E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-6 h-6 text-[#8A6A2E]" />
                   </div>
                   <div>
                     <p className="font-semibold mb-1">Phone</p>
-                    <p className="text-[#59615b]">+91 8000366966</p>
-                    <p className="text-sm text-[#6b736d] mt-1">Mon-Sun, 24 X 7</p>
+                    <p className="text-[#5A4A3D]">+91 8000366966</p>
+                    <p className="text-sm text-[#6B5D50] mt-1">Mon-Sun, 24 X 7</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-[#6f8a74]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-[#6f8a74]" />
+                  <div className="w-12 h-12 bg-[#8A6A2E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-6 h-6 text-[#8A6A2E]" />
                   </div>
                   <div>
                     <p className="font-semibold mb-1">Address</p>
-                    <p className="text-[#59615b]">
+                    <p className="text-[#5A4A3D]">
                       BeGood<br />
                       [Vidhyadhar Nagar, Jaipur, Rajasthan]<br />
                       [Jaipur, Rajasthan, 302039]
@@ -143,12 +143,12 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-[#6f8a74]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-6 h-6 text-[#6f8a74]" />
+                  <div className="w-12 h-12 bg-[#8A6A2E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Clock className="w-6 h-6 text-[#8A6A2E]" />
                   </div>
                   <div>
                     <p className="font-semibold mb-1">Business Hours</p>
-                    <p className="text-[#59615b]">Monday - Sunday: 24 X 7</p>
+                    <p className="text-[#5A4A3D]">Monday - Sunday: 24 X 7</p>
                   </div>
                 </div>
               </div>
@@ -179,7 +179,7 @@ export default function ContactPage() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] bg-[#fbf7ed]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] bg-[#F6F1E7]"
                     placeholder="Your name"
                   />
                 </div>
@@ -191,7 +191,7 @@ export default function ContactPage() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] bg-[#fbf7ed]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] bg-[#F6F1E7]"
                     placeholder="your@email.com"
                   />
                 </div>
@@ -202,7 +202,7 @@ export default function ContactPage() {
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] bg-[#fbf7ed]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] bg-[#F6F1E7]"
                     placeholder="Your phone number"
                   />
                 </div>
@@ -214,7 +214,7 @@ export default function ContactPage() {
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     required
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] bg-[#fbf7ed]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] bg-[#F6F1E7]"
                     placeholder="What is this regarding?"
                   />
                 </div>
@@ -226,7 +226,7 @@ export default function ContactPage() {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     required
                     rows={5}
-                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74] bg-[#fbf7ed]"
+                    className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E] bg-[#F6F1E7]"
                     placeholder="Your message"
                   />
                 </div>
@@ -234,7 +234,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#6f8a74] text-white hover:bg-[#536a58] focus:ring-[#6f8a74] px-8 py-4 text-lg rounded-lg disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 bg-[#8A6A2E] text-white hover:bg-[#6B5240] focus:ring-[#8A6A2E] px-8 py-4 text-lg rounded-lg disabled:opacity-50"
                 >
                   {loading ? (
                     <>

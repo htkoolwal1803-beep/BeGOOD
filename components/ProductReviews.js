@@ -46,7 +46,7 @@ export function Stars({ rating = 0, className = 'w-4 h-4' }) {
           key={i}
           className={`${className} ${
             i <= Math.round(rating)
-              ? 'fill-[#6f8a74] text-[#6f8a74]'
+              ? 'fill-[#8A6A2E] text-[#8A6A2E]'
               : 'text-[#d9cbb5]'
           }`}
         />
@@ -60,7 +60,7 @@ export function Stars({ rating = 0, className = 'w-4 h-4' }) {
  * Renders nothing when a product has no reviews - an empty "0 reviews" label
  * is worse than no label at all.
  */
-export function RatingSummary({ product, className = '' }) {
+export function RatingSummary({ product, className = '', dark = false }) {
   const extra = useCustomerReviews(product?.bundleOf || product?.id)
   const merged = combine(product, extra)
   const avg = merged.length ? averageOf(merged) : getAverageRating(product)
@@ -70,8 +70,8 @@ export function RatingSummary({ product, className = '' }) {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <Stars rating={avg} />
-      <span className="text-sm font-semibold text-[#464c49]">{avg.toFixed(1)}</span>
-      <span className="text-sm text-[#6b736d]">
+      <span className={`text-sm font-semibold ${dark ? 'text-[#F3EBDD]' : 'text-[#4A3D33]'}`}>{avg.toFixed(1)}</span>
+      <span className={`text-sm ${dark ? 'text-[#B9AA93]' : 'text-[#6B5D50]'}`}>
         ({count} {count === 1 ? 'review' : 'reviews'})
       </span>
     </div>
@@ -96,7 +96,7 @@ export default function ProductReviews({ product }) {
     return (
       <section className="brand-card p-5 sm:p-8">
         <h2 className="font-playfair text-2xl sm:text-3xl font-bold mb-3">Reviews</h2>
-        <p className="text-[#59615b]">
+        <p className="text-[#5A4A3D]">
           No reviews yet. If you have tried this, we would love to hear how it went.
         </p>
       </section>
@@ -112,7 +112,7 @@ export default function ProductReviews({ product }) {
         <div className="flex items-center gap-2">
           <Stars rating={avg} className="w-5 h-5" />
           <span className="font-semibold">{avg.toFixed(1)}</span>
-          <span className="text-sm text-[#6b736d]">out of 5 &middot; {count} reviews</span>
+          <span className="text-sm text-[#6B5D50]">out of 5 &middot; {count} reviews</span>
         </div>
       </div>
 
@@ -120,17 +120,17 @@ export default function ProductReviews({ product }) {
         {reviews.map((r, i) => (
           <div
             key={`${r.name}-${i}`}
-            className="rounded-2xl border border-[#e6ddcd] bg-[#fbf7ed]/60 p-4 sm:p-5 flex flex-col"
+            className="rounded-2xl border border-[#e6ddcd] bg-[#F6F1E7]/60 p-4 sm:p-5 flex flex-col"
           >
             <div className="flex items-start justify-between gap-3">
               <Stars rating={r.rating} />
-              <span className="text-[11px] font-semibold text-[#3f5a46] bg-[#dce6d7] rounded-full px-2 py-0.5 whitespace-nowrap">
+              <span className="text-[11px] font-semibold text-[#5A4030] bg-[#EFE6D3] rounded-full px-2 py-0.5 whitespace-nowrap">
                 Verified buyer
               </span>
             </div>
 
             {r.comment && (
-              <p className="mt-3 text-[15px] leading-relaxed text-[#464c49]">
+              <p className="mt-3 text-[15px] leading-relaxed text-[#4A3D33]">
                 &ldquo;{r.comment}&rdquo;
               </p>
             )}
@@ -142,10 +142,10 @@ export default function ProductReviews({ product }) {
               <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2">
                 {r.details.map((d, di) => (
                   <div key={di} className="min-w-0">
-                    <dt className="text-[11px] uppercase tracking-wide text-[#8b938b] truncate">
+                    <dt className="text-[11px] uppercase tracking-wide text-[#8E806C] truncate">
                       {d.label}
                     </dt>
-                    <dd className="text-sm font-semibold text-[#3f5a46]">{d.value}</dd>
+                    <dd className="text-sm font-semibold text-[#5A4030]">{d.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -153,13 +153,13 @@ export default function ProductReviews({ product }) {
 
             <div className="mt-auto pt-4">
               <p className="text-sm font-semibold text-[#1f2229]">{r.name}</p>
-              <p className="text-xs text-[#6b736d]">
+              <p className="text-xs text-[#6B5D50]">
                 {[r.role, formatDate(r.date)].filter(Boolean).join(' · ')}
               </p>
               {r.incentivised && (
                 /* Disclosed rather than hidden: the reward was for writing a
                    review, not for a positive one. */
-                <p className="text-[11px] text-[#8b938b] mt-1">
+                <p className="text-[11px] text-[#8E806C] mt-1">
                   Received a discount code for reviewing
                 </p>
               )}

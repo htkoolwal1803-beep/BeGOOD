@@ -1,16 +1,68 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { ArrowRight, Brain, Check, ChevronRight, Leaf, Minus, Package, Plus, ShieldCheck, Sparkles, Truck } from 'lucide-react'
-import Button from '@/components/Button'
 import ProductReviews, { RatingSummary } from '@/components/ProductReviews'
 import { useCart } from '@/lib/CartContext'
 import NutritionTable from '@/components/NutritionTable'
 import { SHIPPING_CONFIG } from '@/lib/constants'
 
 const ingredientIcons = [Brain, Sparkles, Leaf]
+const PACK_CLIP = { clipPath: 'polygon(0 0, 88% 0, 100% 11%, 100% 100%, 0 100%)' }
+
+function PPowderPage({ product }) {
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState('')
+
+  const join = async (event) => {
+    event.preventDefault()
+    setStatus('loading')
+    try {
+      const response = await fetch('/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, product: 'P-Powder' })
+      })
+      const data = await response.json()
+      if (!data.success) throw new Error(data.message)
+      setEmail('')
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-[linear-gradient(180deg,#3B1D36_0%,#4A2443_100%)] py-20 text-[#FBEDEA] sm:py-28">
+      <div aria-hidden="true" className="absolute -bottom-40 -left-32 h-[560px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(244,191,184,0.35),rgba(244,191,184,0))]" />
+      <div className="brand-container relative grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div>
+          <p className="inline-block rounded-full bg-[#F4D3CF] px-3.5 py-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#4A2443]">Coming soon</p>
+          <h1 className="mt-6 font-serif text-6xl font-medium leading-none tracking-[-0.02em] sm:text-[5rem]">{product.name}<span className="italic text-[#F4BFB8]">.</span></h1>
+          <p className="mt-4 font-serif text-[1.9rem] italic leading-tight text-[#F4D3CF]">{product.tagline}</p>
+          <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-[#E9CFD6]">{product.fullDescription}</p>
+        </div>
+        <form onSubmit={join} className="flex flex-col gap-4 rounded-[28px] bg-[#FBEDEA] p-9 text-[#3B1D36]">
+          <h2 className="font-serif text-3xl font-semibold tracking-normal">Be first to know</h2>
+          <p className="text-[15px] leading-relaxed text-[#6E4A64]">Join the waitlist and we’ll email you the day {product.name} launches.</p>
+          {status === 'success' ? (
+            <p role="status" className="rounded-[14px] bg-[#F4D3CF] p-4 font-semibold">You’re on the list. We’ll be in touch.</p>
+          ) : (
+            <>
+              <label htmlFor="waitlist-email" className="text-sm font-semibold">Email</label>
+              <input id="waitlist-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="min-h-[52px] rounded-[14px] border-[1.5px] border-[#D9B3C4] bg-white px-4 text-[#3B1D36] placeholder:text-[#9C7B90]" />
+              <button type="submit" disabled={status === 'loading'} className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#4A2443] px-7 font-bold text-[#FBEDEA] transition-all hover:bg-[#3B1D36] disabled:opacity-60">
+                {status === 'loading' ? 'Joining…' : 'Join the waitlist'}
+              </button>
+              {status === 'error' && <p role="alert" className="text-sm text-[#9B2C2C]">That didn’t work. Please check your email and try again.</p>}
+            </>
+          )}
+        </form>
+      </div>
+    </div>
+  )
+}
 
 export default function ProductPage({ product }) {
   const { addToCart } = useCart()
@@ -35,15 +87,17 @@ export default function ProductPage({ product }) {
 
   if (!product) {
     return (
-      <div className="brand-page flex min-h-[70vh] items-center justify-center px-4 py-20">
-        <div className="brand-panel max-w-md p-8 text-center">
-          <h1 className="font-playfair text-3xl font-bold">Product not found</h1>
-          <p className="mt-3 text-[#59615b]">This product may have moved or is no longer available.</p>
-          <Link href="/shop" className="mt-7 inline-block"><Button>Back to shop</Button></Link>
+      <div className="abar-world flex min-h-[70vh] items-center justify-center px-4 py-20">
+        <div className="max-w-md rounded-3xl bg-[#241812] p-8 text-center">
+          <h1 className="font-display text-3xl font-bold">Product not found</h1>
+          <p className="mt-3 text-[#CFC2AE]">This product may have moved or is no longer available.</p>
+          <Link href="/shop" className="cta-brass mt-7">Back to shop</Link>
         </div>
       </div>
     )
   }
+
+  if (product.comingSoon) return <PPowderPage product={product} />
 
   const handleAddToCart = () => {
     addToCart(product, { size: product.weight, price: product.price }, quantity)
@@ -57,43 +111,52 @@ export default function ProductPage({ product }) {
   }
 
   const isAbar = product.id.startsWith('begood-abar')
+  const saving = product.compareAtPrice > product.price ? product.compareAtPrice - product.price : 0
 
   return (
-    <div className="brand-page min-h-screen pb-20">
+    <div className="abar-world min-h-screen pb-20">
       <div className="brand-container pt-6 sm:pt-8">
-        <nav className="mb-6 flex items-center gap-2 text-sm text-[#6b736d]" aria-label="Breadcrumb">
-          <Link href="/shop" className="transition-colors hover:text-[#1f4b3c]">Shop</Link>
+        <nav className="mb-6 flex items-center gap-2 text-sm text-[#B9AA93]" aria-label="Breadcrumb">
+          <Link href="/shop" className="transition-colors hover:text-[#E2C27E]">Shop</Link>
           <ChevronRight className="h-4 w-4" />
-          <span className="truncate text-[#2d2019]">{product.name}</span>
+          <span className="truncate text-[#F3EBDD]">{product.name}</span>
         </nav>
 
-        <section className="brand-panel grid overflow-hidden lg:grid-cols-[1.03fr_0.97fr]">
-          <div className="relative min-h-[360px] bg-[radial-gradient(circle_at_50%_35%,#fffaf1_0%,#eee3ce_72%)] sm:min-h-[520px] lg:min-h-[650px]">
-            <Image src={product.image} alt={product.name} fill priority unoptimized={typeof product.image === 'string' && product.image.startsWith('data:')} className="object-contain p-7 sm:p-12" />
+        <section className="grid gap-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-14">
+          <div className="relative flex min-h-[340px] items-center justify-center rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_35%,#3A271C_0%,#241812_70%)] p-8 sm:min-h-[480px] sm:p-12">
+            {product.bundleQty ? (
+              <div className="flex flex-col items-center gap-3">
+                <img src={product.image} alt="A-Bar box" width="795" height="640" style={PACK_CLIP} className="w-[70%] shadow-[0_30px_60px_rgba(0,0,0,0.5)]" />
+                <span className="font-display text-6xl font-black text-[#E2C27E] [font-stretch:80%]">×{product.bundleQty}</span>
+              </div>
+            ) : (
+              <img src={product.image} alt="BeGood A-Bar box: a brass axe in a chopping block, with the line Calm mind. Sharp focus." width="795" height="640" style={PACK_CLIP} className="w-full max-w-[560px] shadow-[0_40px_80px_rgba(0,0,0,0.55)]" />
+            )}
             {isAbar && (
-              <div className="absolute left-5 top-5 rounded-full border border-[#d8c8b0] bg-[#fffaf1]/90 px-3 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1f4b3c] shadow-sm backdrop-blur">
+              <div className="absolute left-5 top-5 rounded-full border border-[#E2C27E]/30 bg-[#1A110C]/80 px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#E2C27E] backdrop-blur">
                 Functional chocolate · 40 g
               </div>
             )}
           </div>
 
-          <div className="flex flex-col p-6 sm:p-10 lg:p-12">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#8a79a8]">{product.category}</p>
-            <h1 className="mt-3 font-playfair text-4xl font-bold leading-tight text-[#2d2019] sm:text-5xl">{product.name}</h1>
-            <p className="mt-4 text-lg leading-8 text-[#59615b]">{product.shortDescription}</p>
-            <RatingSummary product={product} className="mt-5" />
+          <div className="flex flex-col">
+            <p className="kicker">{product.category}</p>
+            <h1 className="mt-3 font-display text-5xl font-extrabold leading-none tracking-[-0.03em] [font-stretch:88%] sm:text-6xl">{product.name}</h1>
+            <p className="mt-5 text-lg leading-8 text-[#CFC2AE]">{product.shortDescription}</p>
+            <RatingSummary product={product} className="mt-5" dark />
 
-            <div className="mt-7 flex flex-wrap items-end gap-x-3 gap-y-2 border-y border-[#e3d7c5] py-6">
-              <span className="text-4xl font-extrabold text-[#1f4b3c]">₹{product.price}</span>
-              {product.compareAtPrice > product.price && <span className="pb-1 text-xl text-[#9a938a] line-through">₹{product.compareAtPrice}</span>}
-              {product.weight && <span className="pb-1 text-sm font-semibold text-[#6b736d]">{product.weight}</span>}
+            <div className="mt-7 flex flex-wrap items-end gap-x-3 gap-y-2 border-y border-[#E2C27E]/15 py-6">
+              <span className="font-display text-5xl font-extrabold text-[#F3EBDD]">₹{product.price}</span>
+              {saving > 0 && <span className="pb-1.5 text-xl text-[#9C8E7A] line-through">₹{product.compareAtPrice}</span>}
+              {saving > 0 && <span className="mb-1.5 rounded-full bg-[#E2C27E] px-3 py-1 text-sm font-bold text-[#1A110C]">Save ₹{saving}</span>}
+              {product.weight && <span className="pb-1.5 text-sm font-semibold text-[#B9AA93]">{product.weight}</span>}
             </div>
 
             {product.keyAspects?.length > 0 && (
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
                 {product.keyAspects.slice(0, 6).map((aspect) => (
-                  <div key={aspect} className="flex items-start gap-2 rounded-xl bg-[#eef3ea] px-3 py-3 text-sm font-medium text-[#31483d]">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1f4b3c]" /> {aspect}
+                  <div key={aspect} className="flex items-start gap-2 rounded-xl border border-[#E2C27E]/15 bg-white/[0.03] px-3 py-3 text-sm font-medium text-[#E6DCCB]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E2C27E]" /> {aspect}
                   </div>
                 ))}
               </div>
@@ -102,34 +165,35 @@ export default function ProductPage({ product }) {
             <div className="mt-auto pt-7">
               <div className="mb-4 flex items-center justify-between gap-4">
                 <span className="text-sm font-bold">Quantity</span>
-                <div className="flex items-center rounded-full border border-[#d8c8b0] bg-white p-1">
-                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease quantity" className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-[#eef3ea]"><Minus className="h-4 w-4" /></button>
+                <div className="flex items-center rounded-full border border-[#E2C27E]/30 p-1">
+                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease quantity" className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-white/10"><Minus className="h-4 w-4" /></button>
                   <span className="w-10 text-center font-bold" aria-live="polite">{quantity}</span>
-                  <button onClick={() => setQuantity(quantity + 1)} aria-label="Increase quantity" className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-[#eef3ea]"><Plus className="h-4 w-4" /></button>
+                  <button onClick={() => setQuantity(quantity + 1)} aria-label="Increase quantity" className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-white/10"><Plus className="h-4 w-4" /></button>
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <Button onClick={handleBuyNow} size="lg" className="w-full">Buy now <ArrowRight className="ml-2 h-4 w-4" /></Button>
-                <Button onClick={handleAddToCart} variant="outline" size="lg" className="w-full">{added ? 'Added to cart' : 'Add to cart'}</Button>
+                <button onClick={handleBuyNow} className="cta-brass w-full">Buy now <ArrowRight className="ml-2 h-4 w-4" /></button>
+                <button onClick={handleAddToCart} className="cta-ghost w-full">{added ? 'Added to cart' : 'Add to cart'}</button>
               </div>
-              <p className="mt-4 text-center text-xs leading-5 text-[#6b736d]">
+              <p className="mt-4 text-center text-xs leading-5 text-[#B9AA93]">
                 {product.price >= SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD
                   ? 'Free delivery on this item.'
                   : `Delivery ₹${SHIPPING_CONFIG.SHIPPING_FEE} · Free above ₹${SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD}.`}
               </p>
+              <p className="mt-5 text-center font-display text-lg font-bold leading-snug text-[#E2C27E]">“Remember, your results matter more than the price you are paying here.”</p>
             </div>
           </div>
         </section>
 
-        <section className="mt-8 grid gap-3 sm:grid-cols-3">
+        <section className="mt-10 grid gap-3 sm:grid-cols-3">
           {[
             [Package, 'Carefully packed', 'Protected for the journey'],
             [ShieldCheck, 'Secure checkout', 'Razorpay encrypted payment'],
             [Truck, 'Delivery clarity', 'Charges shown before payment']
           ].map(([Icon, title, text]) => (
-            <div key={title} className="brand-card flex items-center gap-4 p-5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#dce6d7]"><Icon className="h-5 w-5 text-[#1f4b3c]" /></span>
-              <div><p className="font-bold text-[#2d2019]">{title}</p><p className="text-sm text-[#6b736d]">{text}</p></div>
+            <div key={title} className="flex items-center gap-4 rounded-2xl border border-[#E2C27E]/15 bg-[#241812] p-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#E2C27E]/15"><Icon className="h-5 w-5 text-[#E2C27E]" /></span>
+              <div><p className="font-bold">{title}</p><p className="text-sm text-[#B9AA93]">{text}</p></div>
             </div>
           ))}
         </section>
@@ -137,67 +201,63 @@ export default function ProductPage({ product }) {
         <div className="mx-auto mt-20 max-w-6xl space-y-20">
           <section className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <span className="brand-pill">Formula focus</span>
-              <h2 className="mt-5 font-playfair text-4xl font-bold text-[#2d2019] sm:text-5xl">Three ingredients at the centre.</h2>
-              <p className="mt-5 text-lg leading-8 text-[#59615b]">A focused formula explained in plain language—what is in the bar and why it is there.</p>
-              <Link href="/how-it-works" className="mt-6 inline-flex items-center gap-2 font-bold text-[#1f4b3c]">See the full journey <ArrowRight className="h-4 w-4" /></Link>
+              <p className="kicker">Formula focus</p>
+              <h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.02em] sm:text-5xl">Three ingredients at the centre.</h2>
+              <p className="mt-5 text-lg leading-8 text-[#CFC2AE]">What is in the bar and why it is there, in plain language.</p>
+              <Link href="/how-it-works" className="mt-6 inline-flex items-center gap-2 font-bold text-[#E2C27E]">See how it works <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               {product.ingredients?.map((ingredient, index) => {
                 const Icon = ingredientIcons[index % ingredientIcons.length]
                 return (
-                  <article key={ingredient.name} className="brand-card p-5 sm:p-6">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#e7def1]"><Icon className="h-6 w-6 text-[#735f94]" /></span>
-                    <h3 className="mt-5 text-xl font-bold text-[#2d2019]">{ingredient.name}</h3>
-                    <p className="mt-3 text-sm leading-6 text-[#59615b]">{ingredient.benefit}</p>
+                  <article key={ingredient.name} className="rounded-[20px] border border-[#E2C27E]/20 bg-white/[0.02] p-5 sm:p-6">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#E2C27E]/15"><Icon className="h-6 w-6 text-[#E2C27E]" /></span>
+                    <h3 className="mt-5 text-xl font-bold">{ingredient.name}</h3>
+                    <p className="mt-3 text-sm leading-6 text-[#CFC2AE]">{ingredient.benefit}</p>
                   </article>
                 )
               })}
             </div>
           </section>
 
-          {product.fullIngredients?.length > 0 ? (
-            <section className="brand-panel overflow-hidden">
-              <div className="border-b border-[#e3d7c5] p-6 sm:p-8">
-                <span className="brand-pill">Complete formula</span>
-                <h2 className="mt-4 font-playfair text-3xl font-bold text-[#2d2019] sm:text-4xl">Every ingredient, clearly listed.</h2>
-                <p className="mt-3 text-[#59615b]">The complete A-Bar ingredient list, presented clearly without proprietary quantities.</p>
+          {product.fullIngredients?.length > 0 && (
+            <section className="overflow-hidden rounded-[1.75rem] bg-[#E9E6DE] text-[#241812]">
+              <div className="border-b border-[#241812]/10 p-6 sm:p-8">
+                <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#8A6A2E]">Complete formula · Made with natural ingredients</p>
+                <h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Every ingredient, clearly listed.</h2>
+                <p className="mt-3 text-[#5A4A3D]">The same list that’s printed on the box.</p>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4">
                 {product.fullIngredients.map((ingredient, index) => (
-                  <div key={ingredient.name} className="flex min-h-[92px] items-start justify-between gap-4 border-b border-[#e9dfcf] p-5 sm:border-r">
-                    <div className="flex gap-3">
-                      <span className="mt-0.5 text-xs font-extrabold text-[#9a8a73]">{String(index + 1).padStart(2, '0')}</span>
-                      <div><p className="font-semibold leading-5 text-[#2d2019]">{ingredient.name}</p></div>
-                    </div>
+                  <div key={ingredient.name} className="flex min-h-[76px] items-start gap-3 border-b border-[#241812]/10 p-5 sm:border-r">
+                    <span className="mt-0.5 text-xs font-bold text-[#8A6A2E]">{String(index + 1).padStart(2, '0')}</span>
+                    <p className="font-semibold leading-5">{ingredient.name}</p>
                   </div>
                 ))}
               </div>
-              <p className="px-6 py-4 text-xs leading-5 text-[#6b736d] sm:px-8">Contains walnuts, almonds and soy. Contains honey and is not vegan. Check the pack before use if you have food allergies or sensitivities.</p>
+              <p className="px-6 py-4 text-xs leading-5 text-[#5A4A3D] sm:px-8">Contains nuts (almonds, walnuts). Contains caffeine from coffee and cocoa. Check the pack before use if you have food allergies or sensitivities.</p>
             </section>
-          ) : product.ingredientsList && (
-            <section className="brand-card p-6 sm:p-8"><h2 className="font-playfair text-3xl font-bold">Full ingredients</h2><p className="mt-4 leading-7 text-[#59615b]">{product.ingredientsList}</p></section>
           )}
 
           {isAbar && <NutritionTable />}
 
           {product.howItWorks && (
-            <section className="grid gap-6 rounded-[2rem] bg-[#172f28] p-6 text-[#fffaf1] sm:p-10 lg:grid-cols-[0.75fr_1.25fr] lg:p-12">
-              <div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#bfaed7]">How it works</p><h2 className="mt-4 font-playfair text-4xl font-bold">A simple ritual, not a complicated routine.</h2></div>
-              <p className="text-lg leading-8 text-[#dce6e1]">{product.howItWorks}</p>
+            <section className="grid gap-6 rounded-[2rem] border border-[#E2C27E]/15 bg-[#241812] p-6 sm:p-10 lg:grid-cols-[0.75fr_1.25fr] lg:p-12">
+              <div><p className="kicker">How it works</p><h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.02em]">A simple ritual, not a complicated routine.</h2></div>
+              <p className="text-lg leading-8 text-[#E6DCCB]">{product.howItWorks}</p>
             </section>
           )}
 
           {product.occasions?.length > 0 && (
             <section>
-              <div className="text-center"><span className="brand-pill">Made for real moments</span><h2 className="mt-5 font-playfair text-4xl font-bold">When to reach for A-Bar.</h2></div>
+              <div className="text-center"><p className="kicker">Made for real moments</p><h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.02em]">When to reach for A-Bar.</h2></div>
               <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {product.occasions.map((occasion) => <div key={occasion} className="brand-card flex items-center gap-3 p-5"><Check className="h-5 w-5 shrink-0 text-[#1f4b3c]" /><span className="font-semibold text-[#3d403e]">{occasion}</span></div>)}
+                {product.occasions.map((occasion) => <div key={occasion} className="flex items-center gap-3 rounded-2xl border border-[#E2C27E]/15 bg-[#241812] p-5"><Check className="h-5 w-5 shrink-0 text-[#E2C27E]" /><span className="font-semibold text-[#E6DCCB]">{occasion}</span></div>)}
               </div>
             </section>
           )}
 
-          {product.usage && <section className="rounded-[1.75rem] border border-[#c9badc] bg-[#f1eaf7] p-6 sm:p-8"><p className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#735f94]">How to enjoy it</p><p className="mt-3 text-lg leading-8 text-[#493f52]">{product.usage}</p></section>}
+          {product.usage && <section className="rounded-[1.75rem] border border-[#E2C27E]/25 bg-[#E2C27E]/10 p-6 sm:p-8"><p className="kicker">How to enjoy it</p><p className="mt-3 text-lg leading-8 text-[#E6DCCB]">{product.usage}</p></section>}
 
           <ProductReviews product={product} />
         </div>
@@ -205,4 +265,3 @@ export default function ProductPage({ product }) {
     </div>
   )
 }
-

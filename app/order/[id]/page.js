@@ -35,8 +35,8 @@ export default function OrderConfirmationPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#6f8a74] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-[#59615b]">Loading order details...</p>
+          <div className="w-16 h-16 border-4 border-[#8A6A2E] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-[#5A4A3D]">Loading order details...</p>
         </div>
       </div>
     )
@@ -47,7 +47,7 @@ export default function OrderConfirmationPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="font-playfair text-3xl font-bold mb-4">Order Not Found</h1>
-          <p className="text-[#59615b] mb-8">We couldn't find the order you're looking for</p>
+          <p className="text-[#5A4A3D] mb-8">We couldn't find the order you're looking for</p>
           <Link href="/shop">
             <Button>Continue Shopping</Button>
           </Link>
@@ -66,10 +66,10 @@ export default function OrderConfirmationPage() {
               <CheckCircle className="w-12 h-12 text-green-600" />
             </div>
             <h1 className="font-playfair text-4xl md:text-5xl font-bold mb-4">Order Confirmed!</h1>
-            <p className="text-xl text-[#59615b] mb-2">
+            <p className="text-xl text-[#5A4A3D] mb-2">
               Thank you for your order, {order.customerName}!
             </p>
-            <p className="text-[#6b736d]">
+            <p className="text-[#6B5D50]">
               Order ID: <span className="font-mono font-semibold">{order.orderId}</span>
             </p>
           </div>
@@ -77,7 +77,7 @@ export default function OrderConfirmationPage() {
           {/* Order Details */}
           <div className="brand-panel p-5 sm:p-8 mb-6">
             <h2 className="font-playfair text-2xl font-bold mb-6 flex items-center">
-              <Package className="w-6 h-6 mr-2 text-[#6f8a74]" />
+              <Package className="w-6 h-6 mr-2 text-[#8A6A2E]" />
               Order Details
             </h2>
 
@@ -86,14 +86,14 @@ export default function OrderConfirmationPage() {
                 <div key={index} className="flex justify-between items-start pb-4 border-b border-[#d9cbb5] last:border-0">
                   <div>
                     <p className="font-semibold">{product.productName}</p>
-                    <p className="text-sm text-[#59615b]">
+                    <p className="text-sm text-[#5A4A3D]">
                       {product.variant.size} - {product.variant.flavor}
                     </p>
-                    <p className="text-sm text-[#59615b]">Quantity: {product.quantity}</p>
+                    <p className="text-sm text-[#5A4A3D]">Quantity: {product.quantity}</p>
                   </div>
                   <div className="text-right">
                     <p className="font-semibold">₹{product.price * product.quantity}</p>
-                    <p className="text-xs text-[#6b736d]">₹{product.price} each</p>
+                    <p className="text-xs text-[#6B5D50]">₹{product.price} each</p>
                   </div>
                 </div>
               ))}
@@ -102,10 +102,10 @@ export default function OrderConfirmationPage() {
             <div className="border-t border-[#d9cbb5] pt-4 space-y-2">
               <div className="flex justify-between text-lg">
                 <span className="font-semibold">Total Amount</span>
-                <span className="font-bold text-[#6f8a74]">₹{order.totalAmount}</span>
+                <span className="font-bold text-[#8A6A2E]">₹{order.totalAmount}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-[#59615b]">Status</span>
+                <span className="text-[#5A4A3D]">Status</span>
                 <span className="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-semibold">
                   {order.status}
                 </span>
@@ -118,23 +118,23 @@ export default function OrderConfirmationPage() {
             <h2 className="font-playfair text-2xl font-bold mb-6">Shipping Information</h2>
             <div className="space-y-3">
               <div className="flex items-start">
-                <Mail className="w-5 h-5 text-[#6f8a74] mr-3 mt-0.5" />
+                <Mail className="w-5 h-5 text-[#8A6A2E] mr-3 mt-0.5" />
                 <div>
-                  <p className="text-sm text-[#59615b]">Email</p>
+                  <p className="text-sm text-[#5A4A3D]">Email</p>
                   <p className="font-semibold">{order.email}</p>
                 </div>
               </div>
               <div className="flex items-start">
-                <Phone className="w-5 h-5 text-[#6f8a74] mr-3 mt-0.5" />
+                <Phone className="w-5 h-5 text-[#8A6A2E] mr-3 mt-0.5" />
                 <div>
-                  <p className="text-sm text-[#59615b]">Phone</p>
+                  <p className="text-sm text-[#5A4A3D]">Phone</p>
                   <p className="font-semibold">{order.phone}</p>
                 </div>
               </div>
               <div className="flex items-start">
-                <Package className="w-5 h-5 text-[#6f8a74] mr-3 mt-0.5" />
+                <Package className="w-5 h-5 text-[#8A6A2E] mr-3 mt-0.5" />
                 <div>
-                  <p className="text-sm text-[#59615b]">Delivery Address</p>
+                  <p className="text-sm text-[#5A4A3D]">Delivery Address</p>
                   <p className="font-semibold">{order.address}</p>
                   <p className="font-semibold">Pincode: {order.pincode}</p>
                 </div>
@@ -143,7 +143,7 @@ export default function OrderConfirmationPage() {
           </div>
 
           {/* What's Next */}
-          <div className="bg-gradient-to-br from-[#6f8a74] to-[#536a58] text-white rounded-xl p-8 mb-6">
+          <div className="bg-gradient-to-br from-[#8A6A2E] to-[#6B5240] text-white rounded-xl p-8 mb-6">
             <h2 className="font-playfair text-2xl font-bold mb-4">What's Next?</h2>
             <ul className="space-y-3">
               <li className="flex items-start">

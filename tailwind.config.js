@@ -17,6 +17,12 @@ module.exports = {
     		}
     	},
     	extend: {
+    		fontFamily: {
+    			display: ['var(--font-display)', 'Archivo', 'sans-serif'],
+    			playfair: ['var(--font-display)', 'Archivo', 'sans-serif'],
+    			serif: ['var(--font-serif)', 'Fraunces', 'Georgia', 'serif'],
+    			sans: ['var(--font-inter)', 'Inter', 'sans-serif']
+    		},
     		colors: {
     			border: 'hsl(var(--border))',
     			input: 'hsl(var(--input))',

@@ -25,7 +25,7 @@ export default function AdminReviewsPage() {
     if (hasAdminKey()) setAuthenticated(true)
   }, [])
 
-  // ?tab=notifications opens straight on the P-Bar list, so it can be linked
+  // ?tab=notifications opens straight on the P-Powder list, so it can be linked
   // to directly from the dashboard. Read from location rather than
   // useSearchParams, which would force a Suspense boundary at build time.
   useEffect(() => {
@@ -86,11 +86,11 @@ export default function AdminReviewsPage() {
       <div className="brand-page min-h-screen flex items-center justify-center">
         <div className="brand-panel p-8 w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-[#6f8a74]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Lock className="w-8 h-8 text-[#6f8a74]" />
+            <div className="w-16 h-16 bg-[#8A6A2E]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Lock className="w-8 h-8 text-[#8A6A2E]" />
             </div>
             <h1 className="font-playfair text-3xl font-bold mb-2">Admin Access</h1>
-            <p className="text-[#59615b]">Reviews & Notifications Management</p>
+            <p className="text-[#5A4A3D]">Reviews & Notifications Management</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -100,7 +100,7 @@ export default function AdminReviewsPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                 placeholder="Enter admin password"
                 required
               />
@@ -117,7 +117,7 @@ export default function AdminReviewsPage() {
             <button
               type="button"
               onClick={() => router.push('/admin')}
-              className="w-full text-center text-sm text-[#59615b] hover:text-[#6f8a74] mt-4"
+              className="w-full text-center text-sm text-[#5A4A3D] hover:text-[#8A6A2E] mt-4"
             >
               ← Back to Dashboard
             </button>
@@ -133,14 +133,14 @@ export default function AdminReviewsPage() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="font-playfair text-4xl font-bold mb-2">Reviews & Notifications</h1>
-            <p className="text-[#59615b]">
+            <p className="text-[#5A4A3D]">
               Customer reviews written on the site are managed under{' '}
-              <a href="/admin/feedback" className="underline text-[#3f5a46]">Feedback</a>.
+              <a href="/admin/feedback" className="underline text-[#5A4030]">Feedback</a>.
             </p>
           </div>
           <button
             onClick={() => router.push('/admin')}
-            className="text-[#59615b] hover:text-[#6f8a74]"
+            className="text-[#5A4A3D] hover:text-[#8A6A2E]"
           >
             ← Back to Dashboard
           </button>
@@ -152,8 +152,8 @@ export default function AdminReviewsPage() {
             onClick={() => setActiveTab('reviews')}
             className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
               activeTab === 'reviews'
-                ? 'bg-[#6f8a74] text-white'
-                : 'bg-[#fbf7ed] text-[#59615b] hover:bg-[#dce6d7]'
+                ? 'bg-[#8A6A2E] text-white'
+                : 'bg-[#F6F1E7] text-[#5A4A3D] hover:bg-[#EFE6D3]'
             }`}
           >
             <Star className="inline-block w-5 h-5 mr-2" />
@@ -163,8 +163,8 @@ export default function AdminReviewsPage() {
             onClick={() => setActiveTab('notifications')}
             className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
               activeTab === 'notifications'
-                ? 'bg-[#6f8a74] text-white'
-                : 'bg-[#fbf7ed] text-[#59615b] hover:bg-[#dce6d7]'
+                ? 'bg-[#8A6A2E] text-white'
+                : 'bg-[#F6F1E7] text-[#5A4A3D] hover:bg-[#EFE6D3]'
             }`}
           >
             <Bell className="inline-block w-5 h-5 mr-2" />
@@ -178,7 +178,7 @@ export default function AdminReviewsPage() {
             <div className="brand-card p-6 mb-6">
               <div className="mb-6">
                 <h2 className="font-playfair text-2xl font-bold mb-1">Customer Reviews</h2>
-                <p className="text-sm text-[#59615b]">
+                <p className="text-sm text-[#5A4A3D]">
                   Read-only. Reviews arrive from customers through the review link in
                   their email; they are not written here.
                 </p>
@@ -187,7 +187,7 @@ export default function AdminReviewsPage() {
               {/* Reviews List */}
               <div className="space-y-4">
                 {reviews.length === 0 ? (
-                  <p className="text-[#6b736d] text-center py-8">No reviews yet</p>
+                  <p className="text-[#6B5D50] text-center py-8">No reviews yet</p>
                 ) : (
                   reviews.map((review) => (
                     <div key={review._id} className="border border-[#d9cbb5] rounded-lg p-6">
@@ -197,15 +197,15 @@ export default function AdminReviewsPage() {
                             <p className="font-semibold">{review.name}</p>
                             <div className="flex">
                               {[...Array(review.rating)].map((_, i) => (
-                                <Star key={i} className="w-4 h-4 fill-[#6f8a74] text-[#6f8a74]" />
+                                <Star key={i} className="w-4 h-4 fill-[#8A6A2E] text-[#8A6A2E]" />
                               ))}
                             </div>
-                            <span className="text-sm text-[#6b736d]">
+                            <span className="text-sm text-[#6B5D50]">
                               {new Date(review.date).toLocaleDateString()}
                             </span>
                           </div>
-                          <p className="text-[#464c49]">{review.comment}</p>
-                          <p className="text-sm text-[#6b736d] mt-2">Product: {review.productId === 'begood-abar-001' ? 'A-Bar' : review.productId}</p>
+                          <p className="text-[#4A3D33]">{review.comment}</p>
+                          <p className="text-sm text-[#6B5D50] mt-2">Product: {review.productId === 'begood-abar-001' ? 'A-Bar' : review.productId}</p>
                         </div>
                       </div>
                     </div>
@@ -219,13 +219,13 @@ export default function AdminReviewsPage() {
         {/* Notifications Tab */}
         {activeTab === 'notifications' && (
           <div className="brand-card p-6">
-            <h2 className="font-playfair text-2xl font-bold mb-2">P-Bar Launch Notifications</h2>
-            <p className="text-sm text-[#59615b] mb-6">
-              Everyone who asked to be told when P-Bar launches.
+            <h2 className="font-playfair text-2xl font-bold mb-2">P-Powder Launch Notifications</h2>
+            <p className="text-sm text-[#5A4A3D] mb-6">
+              Everyone who asked to be told when P-Powder launches (earlier sign-ups were for P-Bar).
             </p>
             
             {notifications.length === 0 ? (
-              <p className="text-[#6b736d] text-center py-8">No signups yet</p>
+              <p className="text-[#6B5D50] text-center py-8">No signups yet</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
@@ -243,7 +243,7 @@ export default function AdminReviewsPage() {
                         <td className="py-4 px-4 text-sm">{idx + 1}</td>
                         <td className="py-4 px-4 text-sm font-medium">{notification.email}</td>
                         <td className="py-4 px-4 text-sm">{notification.product}</td>
-                        <td className="py-4 px-4 text-sm text-[#59615b]">
+                        <td className="py-4 px-4 text-sm text-[#5A4A3D]">
                           {new Date(notification.createdAt).toLocaleDateString()}
                         </td>
                       </tr>
@@ -255,7 +255,7 @@ export default function AdminReviewsPage() {
             
             <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
               <p className="text-sm text-blue-800">
-                <strong>Total Signups:</strong> {notifications.length} people interested in P-Bar
+                <strong>Total Signups:</strong> {notifications.length} people interested in P-Powder
               </p>
             </div>
           </div>

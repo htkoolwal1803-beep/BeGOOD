@@ -85,11 +85,11 @@ export default function AdminDashboard() {
       <div className="brand-page min-h-screen flex items-center justify-center">
         <div className="brand-panel p-8 w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-[#6f8a74]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Lock className="w-8 h-8 text-[#6f8a74]" />
+            <div className="w-16 h-16 bg-[#8A6A2E]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Lock className="w-8 h-8 text-[#8A6A2E]" />
             </div>
             <h1 className="font-playfair text-3xl font-bold mb-2">Admin Dashboard</h1>
-            <p className="text-[#59615b]">Enter password to continue</p>
+            <p className="text-[#5A4A3D]">Enter password to continue</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -99,7 +99,7 @@ export default function AdminDashboard() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                className="w-full px-4 py-3 border border-[#d9cbb5] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                 placeholder="Enter admin password"
                 required
               />
@@ -125,7 +125,7 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="font-playfair text-4xl font-bold mb-2">Admin Dashboard</h1>
-              <p className="text-[#59615b]">Manage orders and view analytics</p>
+              <p className="text-[#5A4A3D]">Manage orders and view analytics</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Link href="/admin/users">
@@ -191,15 +191,15 @@ export default function AdminDashboard() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <div className="brand-card p-6">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-[#59615b] text-sm">Total Orders</p>
-                <ShoppingCart className="w-5 h-5 text-[#6f8a74]" />
+                <p className="text-[#5A4A3D] text-sm">Total Orders</p>
+                <ShoppingCart className="w-5 h-5 text-[#8A6A2E]" />
               </div>
               <p className="text-3xl font-bold">{analytics.totalOrders}</p>
             </div>
 
             <div className="brand-card p-6">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-[#59615b] text-sm">Total Revenue</p>
+                <p className="text-[#5A4A3D] text-sm">Total Revenue</p>
                 <TrendingUp className="w-5 h-5 text-green-600" />
               </div>
               <p className="text-3xl font-bold">₹{analytics.totalRevenue}</p>
@@ -207,7 +207,7 @@ export default function AdminDashboard() {
 
             <div className="brand-card p-6">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-[#59615b] text-sm">Unique Visitors</p>
+                <p className="text-[#5A4A3D] text-sm">Unique Visitors</p>
                 <Users className="w-5 h-5 text-blue-600" />
               </div>
               <p className="text-3xl font-bold">{analytics.uniqueVisitors}</p>
@@ -215,7 +215,7 @@ export default function AdminDashboard() {
 
             <div className="brand-card p-6">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-[#59615b] text-sm">Conversion Rate</p>
+                <p className="text-[#5A4A3D] text-sm">Conversion Rate</p>
                 <TrendingUp className="w-5 h-5 text-purple-600" />
               </div>
               <p className="text-3xl font-bold">
@@ -240,7 +240,7 @@ export default function AdminDashboard() {
                     <span className="text-sm font-bold">{analytics.funnel.pageViews}</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-3">
-                    <div className="bg-[#6f8a74] h-3 rounded-full" style={{ width: '100%' }}></div>
+                    <div className="bg-[#8A6A2E] h-3 rounded-full" style={{ width: '100%' }}></div>
                   </div>
                 </div>
 
@@ -251,7 +251,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-3">
                     <div 
-                      className="bg-[#6f8a74] h-3 rounded-full" 
+                      className="bg-[#8A6A2E] h-3 rounded-full" 
                       style={{ 
                         width: `${analytics.funnel.pageViews > 0 ? (analytics.funnel.addToCart / analytics.funnel.pageViews * 100) : 0}%` 
                       }}
@@ -266,7 +266,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-3">
                     <div 
-                      className="bg-[#6f8a74] h-3 rounded-full" 
+                      className="bg-[#8A6A2E] h-3 rounded-full" 
                       style={{ 
                         width: `${analytics.funnel.pageViews > 0 ? (analytics.funnel.checkout / analytics.funnel.pageViews * 100) : 0}%` 
                       }}
@@ -299,14 +299,14 @@ export default function AdminDashboard() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center">
-                      <Smartphone className="w-5 h-5 text-[#6f8a74] mr-2" />
+                      <Smartphone className="w-5 h-5 text-[#8A6A2E] mr-2" />
                       <span>Mobile</span>
                     </div>
                     <span className="font-bold">{analytics.devices.mobile}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center">
-                      <Monitor className="w-5 h-5 text-[#6f8a74] mr-2" />
+                      <Monitor className="w-5 h-5 text-[#8A6A2E] mr-2" />
                       <span>Desktop</span>
                     </div>
                     <span className="font-bold">{analytics.devices.desktop}</span>
@@ -321,14 +321,14 @@ export default function AdminDashboard() {
                   {analytics.topLocations.slice(0, 5).map((location, idx) => (
                     <div key={idx} className="flex items-center justify-between">
                       <div className="flex items-center">
-                        <MapPin className="w-4 h-4 text-[#6f8a74] mr-2" />
+                        <MapPin className="w-4 h-4 text-[#8A6A2E] mr-2" />
                         <span className="text-sm">{location.pincode}</span>
                       </div>
                       <span className="text-sm font-bold">{location.orders} orders</span>
                     </div>
                   ))}
                   {analytics.topLocations.length === 0 && (
-                    <p className="text-[#6b736d] text-sm">No data yet</p>
+                    <p className="text-[#6B5D50] text-sm">No data yet</p>
                   )}
                 </div>
               </div>
@@ -355,14 +355,14 @@ export default function AdminDashboard() {
               <tbody>
                 {orders.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="text-center py-8 text-[#6b736d]">
+                    <td colSpan="7" className="text-center py-8 text-[#6B5D50]">
                       No orders yet
                     </td>
                   </tr>
                 ) : (
                   orders.map(order => (
                     <>
-                      <tr key={order.orderId} className={`border-b border-gray-100 hover:bg-[#eef3ea] ${expandedOrderId === order.orderId ? 'bg-[#eef3ea]' : ''}`}>
+                      <tr key={order.orderId} className={`border-b border-gray-100 hover:bg-[#F4EEE2] ${expandedOrderId === order.orderId ? 'bg-[#F4EEE2]' : ''}`}>
                         <td className="py-4 px-4 text-sm font-mono">{order.orderId.slice(0, 8)}</td>
                         <td className="py-4 px-4 text-sm">{order.customerName}</td>
                         <td className="py-4 px-4 text-sm font-semibold">₹{order.totalAmount}</td>
@@ -373,14 +373,14 @@ export default function AdminDashboard() {
                               {order.affiliateCode}
                             </span>
                           ) : (
-                            <span className="text-[#8b938b] text-xs">-</span>
+                            <span className="text-[#8E806C] text-xs">-</span>
                           )}
                         </td>
                         <td className="py-4 px-4 text-sm">
                           <select
                             value={order.status}
                             onChange={(e) => updateOrderStatus(order.orderId, e.target.value)}
-                            className="px-3 py-1 rounded-full text-xs font-semibold border-0 focus:outline-none focus:ring-2 focus:ring-[#6f8a74]"
+                            className="px-3 py-1 rounded-full text-xs font-semibold border-0 focus:outline-none focus:ring-2 focus:ring-[#8A6A2E]"
                             style={{
                               backgroundColor: 
                                 order.status === 'Pending' ? '#FEF3C7' :
@@ -401,14 +401,14 @@ export default function AdminDashboard() {
                             <option value="Cancelled">Cancelled</option>
                           </select>
                         </td>
-                        <td className="py-4 px-4 text-sm text-[#59615b]">
+                        <td className="py-4 px-4 text-sm text-[#5A4A3D]">
                           {new Date(order.createdAt).toLocaleDateString()}
                         </td>
                         <td className="py-4 px-4 text-sm">
                           <div className="flex items-center gap-3">
                             <button
                               onClick={() => toggleOrderDetails(order.orderId)}
-                              className="flex items-center text-[#6f8a74] hover:text-[#536a58] font-medium"
+                              className="flex items-center text-[#8A6A2E] hover:text-[#6B5240] font-medium"
                             >
                               {expandedOrderId === order.orderId ? (
                                 <>
@@ -435,58 +435,58 @@ export default function AdminDashboard() {
                       </tr>
                       {/* Expanded Shipping Details Row */}
                       {expandedOrderId === order.orderId && (
-                        <tr key={`${order.orderId}-details`} className="bg-[#eef3ea]">
+                        <tr key={`${order.orderId}-details`} className="bg-[#F4EEE2]">
                           <td colSpan="6" className="py-4 px-4">
                             <div className="grid md:grid-cols-3 gap-6">
                               {/* Shipping Information */}
-                              <div className="bg-[#fbf7ed] rounded-lg p-4 border border-[#d9cbb5]">
+                              <div className="bg-[#F6F1E7] rounded-lg p-4 border border-[#d9cbb5]">
                                 <h4 className="font-semibold text-[#1f2229] mb-3 flex items-center">
-                                  <MapPin className="w-4 h-4 mr-2 text-[#6f8a74]" />
+                                  <MapPin className="w-4 h-4 mr-2 text-[#8A6A2E]" />
                                   Shipping Address
                                 </h4>
                                 <div className="space-y-2 text-sm">
                                   <p className="font-medium">{order.customerName}</p>
-                                  <p className="text-[#59615b]">{order.address || 'N/A'}</p>
-                                  <p className="text-[#59615b]">
+                                  <p className="text-[#5A4A3D]">{order.address || 'N/A'}</p>
+                                  <p className="text-[#5A4A3D]">
                                     {[order.city, order.state].filter(Boolean).join(', ') || ''}
                                   </p>
-                                  <p className="text-[#59615b]">Pincode: {order.pincode || 'N/A'}</p>
+                                  <p className="text-[#5A4A3D]">Pincode: {order.pincode || 'N/A'}</p>
                                 </div>
                               </div>
 
                               {/* Contact Information */}
-                              <div className="bg-[#fbf7ed] rounded-lg p-4 border border-[#d9cbb5]">
+                              <div className="bg-[#F6F1E7] rounded-lg p-4 border border-[#d9cbb5]">
                                 <h4 className="font-semibold text-[#1f2229] mb-3 flex items-center">
-                                  <Phone className="w-4 h-4 mr-2 text-[#6f8a74]" />
+                                  <Phone className="w-4 h-4 mr-2 text-[#8A6A2E]" />
                                   Contact Details
                                 </h4>
                                 <div className="space-y-2 text-sm">
                                   <p>
-                                    <span className="text-[#6b736d]">Phone:</span>{' '}
+                                    <span className="text-[#6B5D50]">Phone:</span>{' '}
                                     <span className="font-medium">{order.phone || 'N/A'}</span>
                                   </p>
                                   <p>
-                                    <span className="text-[#6b736d]">Email:</span>{' '}
+                                    <span className="text-[#6B5D50]">Email:</span>{' '}
                                     <span className="font-medium">{order.email || 'N/A'}</span>
                                   </p>
                                   <p>
-                                    <span className="text-[#6b736d]">Payment ID:</span>{' '}
+                                    <span className="text-[#6B5D50]">Payment ID:</span>{' '}
                                     <span className="font-mono text-xs">{order.paymentId || 'N/A'}</span>
                                   </p>
                                 </div>
                               </div>
 
                               {/* Order Items */}
-                              <div className="bg-[#fbf7ed] rounded-lg p-4 border border-[#d9cbb5]">
+                              <div className="bg-[#F6F1E7] rounded-lg p-4 border border-[#d9cbb5]">
                                 <h4 className="font-semibold text-[#1f2229] mb-3 flex items-center">
-                                  <Package className="w-4 h-4 mr-2 text-[#6f8a74]" />
+                                  <Package className="w-4 h-4 mr-2 text-[#8A6A2E]" />
                                   Order Items
                                 </h4>
                                 <div className="space-y-2 text-sm max-h-32 overflow-y-auto">
                                   {order.products && order.products.length > 0 ? (
                                     order.products.map((product, idx) => (
                                       <div key={idx} className="flex justify-between">
-                                        <span className="text-[#59615b]">
+                                        <span className="text-[#5A4A3D]">
                                           {product.productName || product.name} 
                                           {product.variant?.size && ` (${product.variant.size})`} 
                                           × {product.quantity}
@@ -495,11 +495,11 @@ export default function AdminDashboard() {
                                       </div>
                                     ))
                                   ) : (
-                                    <p className="text-[#6b736d]">No items</p>
+                                    <p className="text-[#6B5D50]">No items</p>
                                   )}
                                   <div className="border-t pt-2 mt-2">
                                     {order.shippingFee !== undefined && (
-                                      <div className="flex justify-between text-[#6b736d]">
+                                      <div className="flex justify-between text-[#6B5D50]">
                                         <span>Shipping</span>
                                         <span>{order.shippingFee === 0 ? 'FREE' : `₹${order.shippingFee}`}</span>
                                       </div>
