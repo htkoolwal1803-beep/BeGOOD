@@ -91,9 +91,9 @@ export default function Home() {
       <section id="a-bar" className="bg-[radial-gradient(ellipse_at_75%_30%,#3A271C_0%,#1A110C_60%)] py-16 sm:py-24">
         <div className="brand-container grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
-            <p className="kicker">A-Bar · Functional chocolate</p>
-            <h1 className="mt-5 font-display text-[3.4rem] font-extrabold leading-[0.95] tracking-[-0.035em] text-[#F3EBDD] [font-stretch:88%] sm:text-7xl lg:text-[5.5rem]">
-              Calm mind<br />Sharp focus
+            <h1 className="font-display text-[3.4rem] font-extrabold leading-[0.95] tracking-[-0.035em] text-[#F3EBDD] [font-stretch:88%] sm:text-7xl lg:text-[5.5rem]">
+              <span className="kicker mb-5 block font-sans leading-6 [font-stretch:100%]">A-Bar · Functional chocolate</span>{' '}
+              Calm mind{' '}<br />Sharp focus
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-[#CFC2AE]">
               A 40&nbsp;g functional chocolate bar with L-Theanine and magnesium glycinate, made for the moments you have to perform: the deadline, the interview, the room where everyone is watching.

@@ -8,7 +8,7 @@ export default function PrivacyPage() {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto prose prose-lg">
           <h1 className="font-playfair text-5xl font-bold mb-8">Privacy Policy</h1>
-          <p className="text-[#5A4A3D] mb-8">Last updated: {new Date().toLocaleDateString()}</p>
+          <p className="text-[#5A4A3D] mb-8">Last updated: 30 December 2026</p>
 
           <section className="mb-8">
             <h2 className="font-playfair text-3xl font-bold mb-4">1. Information We Collect</h2>
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
             <h2 className="font-playfair text-3xl font-bold mb-4">8. Contact Us</h2>
             <p className="text-[#4A3D33] leading-relaxed">
               If you have any questions about this Privacy Policy, please contact us at:<br />
-              Email: admin@begoodshop.in<br />
+              Email: support@begoodshop.in<br />
               Phone: +91 8000366966
             </p>
           </section>

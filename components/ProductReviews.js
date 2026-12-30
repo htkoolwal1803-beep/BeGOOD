@@ -9,8 +9,8 @@ import { getAverageRating, getReviewCount, getSortedReviews } from '@/lib/produc
  * database, so the product page merges those with the seed reviews held in
  * lib/products.js. New reviews then appear without a code change.
  */
-function useCustomerReviews(productId) {
-  const [extra, setExtra] = useState([])
+function useCustomerReviews(productId, initialReviews) {
+  const [extra, setExtra] = useState(initialReviews)
 
   useEffect(() => {
     if (!productId) return
@@ -60,8 +60,8 @@ export function Stars({ rating = 0, className = 'w-4 h-4' }) {
  * Renders nothing when a product has no reviews - an empty "0 reviews" label
  * is worse than no label at all.
  */
-export function RatingSummary({ product, className = '', dark = false }) {
-  const extra = useCustomerReviews(product?.bundleOf || product?.id)
+export function RatingSummary({ product, initialReviews = [], className = '', dark = false }) {
+  const extra = useCustomerReviews(product?.bundleOf || product?.id, initialReviews)
   const merged = combine(product, extra)
   const avg = merged.length ? averageOf(merged) : getAverageRating(product)
   const count = merged.length || getReviewCount(product)
@@ -82,12 +82,12 @@ function formatDate(value) {
   if (!value) return ''
   const d = new Date(value)
   if (Number.isNaN(d.getTime())) return ''
-  return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+  return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
 }
 
 /** Full reviews block for the product page. */
-export default function ProductReviews({ product }) {
-  const extra = useCustomerReviews(product?.bundleOf || product?.id)
+export default function ProductReviews({ product, initialReviews = [] }) {
+  const extra = useCustomerReviews(product?.bundleOf || product?.id, initialReviews)
   const reviews = combine(product, extra)
   const avg = averageOf(reviews)
   const count = reviews.length

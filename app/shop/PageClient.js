@@ -7,7 +7,7 @@ import FirstOrderBanner from '@/components/FirstOrderBanner'
 import ProductCard from '@/components/ProductCard'
 import { products } from '@/lib/products'
 
-export default function ShopPage() {
+export default function ShopPage({ abarReviews = [] }) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       window.gtag?.('event', 'page_view', { page_title: 'Shop', page_location: window.location.href, page_path: '/shop' })
@@ -41,7 +41,7 @@ export default function ShopPage() {
 
       <section className="brand-container py-16 sm:py-20">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {availableProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+          {availableProducts.map((product) => <ProductCard key={product.id} product={product} initialReviews={(product.bundleOf || product.id) === 'begood-abar-001' ? abarReviews : []} />)}
         </div>
         <p className="mx-auto mt-14 max-w-3xl text-center font-display text-2xl font-bold leading-tight text-[#F3EBDD] [font-stretch:90%] sm:text-[1.9rem]">
           “Remember, your results matter more than the price you are paying here.”

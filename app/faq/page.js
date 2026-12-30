@@ -1,6 +1,6 @@
 import { pageMetadata, faqSchema } from '@/lib/seo'
 import StructuredData from '@/components/StructuredData'
-export const metadata = pageMetadata("A-Bar FAQs: Nutrition, Caffeine, Ingredients & Orders | BeGood", "Answers about BeGood A-Bar sugar, caffeine, calories, ingredients, research, allergies, daily use, delivery and orders.", "/faq")
+export const metadata = pageMetadata("A-Bar FAQs: Ingredients, Caffeine & Orders | BeGood", "Answers about BeGood A-Bar: sugar, caffeine, calories, ingredients, allergens, daily use, delivery and orders.", "/faq")
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, HelpCircle, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react'
 import Button from '@/components/Button'

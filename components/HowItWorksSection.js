@@ -132,7 +132,7 @@ export default function HowItWorksSection() {
           </div>
           <div className="relative mx-auto h-[330px] w-full max-w-xl sm:h-[420px]">
             <div className="absolute inset-[8%] rounded-full bg-[#c9badc]/30 blur-3xl" />
-            <img src={ABAR_HERO_SRC} alt="BeGood A-Bar transparent product pack" className="relative z-10 h-full w-full object-contain drop-shadow-[0_30px_26px_rgba(45,32,25,.2)]" />
+            <img src={ABAR_HERO_SRC} alt="BeGood A-Bar box, front view" className="relative z-10 h-full w-full object-contain drop-shadow-[0_30px_26px_rgba(45,32,25,.2)]" />
             <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#cbbddd] bg-[#FBF8F2]/95 px-4 py-2 text-sm font-extrabold text-[#3D2518] shadow-lg backdrop-blur">
               <Clock3 className="h-4 w-4" /> 40 g functional chocolate
             </div>

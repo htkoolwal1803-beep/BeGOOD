@@ -7,7 +7,7 @@ import { useState } from 'react'
 import { RatingSummary } from '@/components/ProductReviews'
 
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, initialReviews = [] }) {
   const { addToCart } = useCart()
   const [added, setAdded] = useState(false)
 
@@ -64,7 +64,7 @@ export default function ProductCard({ product }) {
             <Link href={`/product/${product.id}`}>
               <h3 className="font-display text-[1.75rem] font-extrabold leading-tight">{product.name}</h3>
             </Link>
-            <RatingSummary product={product} className="mt-2" />
+            <RatingSummary product={product} initialReviews={initialReviews} className="mt-2" />
           </div>
           <div className="shrink-0 text-right">
             <p className="font-display text-[2rem] font-extrabold leading-none">₹{product.price}</p>

@@ -125,11 +125,11 @@ function PendingOrderContent() {
               <span>support@begoodshop.in</span>
             </a>
             <a 
-              href="tel:+918209828412"
+              href="tel:+918000366966"
               className="flex items-center justify-center space-x-2 text-[#8A6A2E] hover:underline"
             >
               <Phone className="w-4 h-4" />
-              <span>+91 82098 28412</span>
+              <span>+91 80003 66966</span>
             </a>
           </div>
         </div>
