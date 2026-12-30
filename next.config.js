@@ -28,6 +28,10 @@ const nextConfig = {
     maxInactiveAge: 10000,
     pagesBufferLength: 2,
   },
+  async redirects() {
+    // The old Rakhi hamper page is gone; send old links to the shop.
+    return [{ source: '/hampers', destination: '/shop', permanent: true }];
+  },
   async headers() {
     return [
       {

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { MongoClient } from 'mongodb'
 import { v4 as uuidv4 } from 'uuid'
 import crypto from 'crypto'
-import { cartHasHamper, getProductById, RETIRED_PRODUCT_IDS } from '@/lib/products'
+import { getProductById, RETIRED_PRODUCT_IDS } from '@/lib/products'
 import { resolveDeliveryFee } from '@/lib/constants'
 import { sendEmail, getEmailStatus, layout, siteUrl, siteLink } from '@/lib/email'
 import { TEMPLATE_KEYS, DEFAULT_TEMPLATES, mergeTemplate, fillTemplate, bodyToHtml, whatsappBody } from '@/lib/emailTemplates'
@@ -1450,6 +1450,7 @@ export async function POST(request) {
 
       for (const o of replenOrders) {
         const ids = (o.products || []).map((p) => p.productId || '')
+        // Old orders that held only a retired item get no restock reminder.
         const hamperOnly = ids.length > 0 && ids.every((id) => String(id).includes('hamper'))
         if (hamperOnly) { summary.skipped++; continue }
 
@@ -1529,15 +1530,6 @@ export async function POST(request) {
       
       if (Array.isArray(body.products) && body.products.some(product => RETIRED_PRODUCT_IDS.includes(product.productId || product.id))) {
         return NextResponse.json({ success: false, error: 'This product is no longer available. Please choose an item from the shop.' }, { status: 400 })
-      }
-
-      // Hampers are prepaid only. The UI hides COD for them, but a crafted
-      // request could still reach here, so reject it server-side too.
-      if (body.paymentMethod === 'cod' && cartHasHamper(body.products)) {
-        return NextResponse.json(
-          { success: false, error: 'Cash on Delivery is not available for hamper orders. Please pay online.' },
-          { status: 400 }
-        )
       }
 
       const order = {

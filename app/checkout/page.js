@@ -11,7 +11,6 @@ import Link from 'next/link'
 import emailjs from '@emailjs/browser'
 import { calculateShipping, calculateOrderTotal, SHIPPING_CONFIG, COD_CONFIG, DELIVERY_OPTIONS, getDeliveryFee, getDeliveryLabel, resolveDeliveryFee, freeShippingThreshold } from '@/lib/constants'
 import { estimateDeliveryByPincode } from '@/lib/deliveryDistance'
-import { cartHasHamper } from '@/lib/products'
 import { markReturningVisitor } from '@/lib/firstOrder'
 import { ABAR_HERO_SRC } from '@/components/HeroPack'
 
@@ -67,9 +66,6 @@ export default function CheckoutPage() {
   const [deliveryEstimate, setDeliveryEstimate] = useState(null)
   const [affiliateCode, setAffiliateCode] = useState(null)
 
-  // Hampers are prepaid only - see isHamperProduct in lib/products.js
-  const hasHamper = cartHasHamper(cart)
-
   // WhatsApp consent. Unticked by default: pre-ticked consent is not consent,
   // and Meta counts blocks from unwilling recipients against the sender.
   const [whatsappOptIn, setWhatsappOptIn] = useState(false)
@@ -82,7 +78,7 @@ export default function CheckoutPage() {
   const isPickup = fulfilment === 'pickup'
   const shippingFee = resolveDeliveryFee({ cartTotal, methodId: deliveryMethod, isPickup, isFirstOrder })
   const couponDiscount = appliedCoupon?.discountAmount || 0
-  const codFee = paymentMethod === 'cod' && !hasHamper ? COD_CONFIG.FEE : 0
+  const codFee = paymentMethod === 'cod' ? COD_CONFIG.FEE : 0
   const orderTotal = cartTotal + shippingFee - couponDiscount + codFee
   const amountToFreeShipping = SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD - cartTotal
 
@@ -99,11 +95,6 @@ export default function CheckoutPage() {
       .catch(() => {})
     return () => { cancelled = true }
   }, [user, phone])
-
-  // A hamper can be added after COD was already selected - snap back to online
-  useEffect(() => {
-    if (hasHamper && paymentMethod === 'cod') setPaymentMethod('online')
-  }, [hasHamper, paymentMethod])
 
   // Load affiliate code from localStorage (captured site-wide in layout.js)
   useEffect(() => {
@@ -611,11 +602,6 @@ Please prepare this order for shipment.
   }
 
   const handleCODOrder = async () => {
-    if (hasHamper) {
-      setPaymentMethod('online')
-      alert('Hampers are prepaid only. Please pay online to place this order.')
-      return
-    }
     setLoading(true)
 
     try {
@@ -1289,7 +1275,7 @@ Please prepare this order for shipment.
                   </label>
 
                   <Button
-                    onClick={paymentMethod === 'cod' && !hasHamper ? handleCODOrder : handleRazorpayPayment}
+                    onClick={paymentMethod === 'cod' ? handleCODOrder : handleRazorpayPayment}
                     size="lg"
                     className="w-full"
                     disabled={loading}
@@ -1299,11 +1285,11 @@ Please prepare this order for shipment.
                         <Loader2 className="w-5 h-5 animate-spin mr-2" />
                         Processing...
                       </span>
-                    ) : paymentMethod === 'cod' && !hasHamper ? `Place COD Order (₹${orderTotal})` : `Pay ₹${orderTotal} with Razorpay`}
+                    ) : paymentMethod === 'cod' ? `Place COD Order (₹${orderTotal})` : `Pay ₹${orderTotal} with Razorpay`}
                   </Button>
 
                   <p className="text-xs text-[#6B5D50] text-center mt-3">
-                    {paymentMethod === 'cod' && !hasHamper
+                    {paymentMethod === 'cod'
                       ? 'Pay ₹' + orderTotal + ' when your order is delivered. By placing this order, you agree to our Terms & Conditions and No Return Policy.'
                       : 'Secure payment powered by Razorpay. By placing this order, you agree to our Terms & Conditions and No Return Policy.'}
                   </p>
@@ -1475,46 +1461,25 @@ Please prepare this order for shipment.
                       </div>
                       <Lock className="w-4 h-4 text-green-600" />
                     </label>
-                    {hasHamper ? (
-                      <div className="flex items-center justify-between p-3 border border-[#d9cbb5] rounded-lg bg-stone-50 opacity-70 cursor-not-allowed">
-                        <div className="flex items-center">
-                          <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="cod"
-                            checked={false}
-                            disabled
-                            readOnly
-                            className="w-4 h-4"
-                          />
-                          <span className="ml-3 text-sm font-medium text-[#6B5D50] line-through">Cash on Delivery</span>
-                        </div>
-                        <span className="text-xs text-[#6B5D50]">Not available</span>
+                    <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${paymentMethod === 'cod' ? 'border-[#8A6A2E] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
+                      <div className="flex items-center">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="cod"
+                          checked={paymentMethod === 'cod'}
+                          onChange={(e) => setPaymentMethod(e.target.value)}
+                          className="w-4 h-4 text-[#8A6A2E] focus:ring-[#8A6A2E]"
+                        />
+                        <span className="ml-3 text-sm font-medium">Cash on Delivery</span>
                       </div>
-                    ) : (
-                      <label className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-all ${paymentMethod === 'cod' ? 'border-[#8A6A2E] bg-amber-50' : 'border-[#d9cbb5] hover:border-gray-400'}`}>
-                        <div className="flex items-center">
-                          <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="cod"
-                            checked={paymentMethod === 'cod'}
-                            onChange={(e) => setPaymentMethod(e.target.value)}
-                            className="w-4 h-4 text-[#8A6A2E] focus:ring-[#8A6A2E]"
-                          />
-                          <span className="ml-3 text-sm font-medium">Cash on Delivery</span>
-                        </div>
-                        <span className="text-xs text-[#6B5D50]">+₹{COD_CONFIG.FEE}</span>
-                      </label>
-                    )}
-                    {hasHamper && (
-                      <p className="text-xs text-[#6B5D50] mt-1">Hampers are prepaid only. Please pay online to place this order.</p>
-                    )}
+                      <span className="text-xs text-[#6B5D50]">+₹{COD_CONFIG.FEE}</span>
+                    </label>
                   </div>
                 </div>
 
                 {/* COD Fee if selected */}
-                {paymentMethod === 'cod' && !hasHamper && (
+                {paymentMethod === 'cod' && (
                   <div className="flex justify-between text-[#5A4A3D]">
                     <span>COD Charges</span>
                     <span className="font-semibold">₹{COD_CONFIG.FEE}</span>
