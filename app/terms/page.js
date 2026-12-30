@@ -61,8 +61,9 @@ export default function TermsPage() {
               We ship across India. Shipping terms:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-[#4A3D33]">
-              <li>Free shipping on orders of ₹600 and above</li>
-              <li>₹60 shipping fee for orders below ₹600</li>
+              <li>Free delivery on your first order of two bars or more (₹249 and above), and on later orders of ₹600 and above</li>
+              <li>Below that, delivery is charged by distance from our Jaipur store: free within 5 km, ₹60 for 5 to 8 km, ₹120 beyond 8 km</li>
+              <li>Self-pickup from our Jaipur store is always free</li>
               <li>Estimated delivery: 5-7 business days</li>
               <li>Delivery times are estimates and not guaranteed</li>
               <li>Risk of loss passes to you upon delivery to the shipping carrier</li>

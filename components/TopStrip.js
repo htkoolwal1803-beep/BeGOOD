@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 const MESSAGES = [
   'Healthy is the minimum. We made sure of it.',
-  'Free first-order delivery over ₹249 · Made with natural ingredients'
+  'Free delivery on your first order of 2 bars or more · Made with natural ingredients'
 ]
 
 // Rotates the announcement strip every few seconds. Pauses on hover and focus.
