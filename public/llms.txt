@@ -3,9 +3,9 @@
 > BeGood is a functional food brand based in Jaipur, India. Its first product, A-Bar, is a 40 g functional chocolate bar with L-Theanine, magnesium glycinate and chicory root, made with natural ingredients and sweetened with dates. It is made as a calm-focus ritual before high-stakes moments such as exams, job interviews and presentations. A-Bar is a food, not a medicine, and is not a treatment for anxiety or any other condition.
 
 ## Products
-- A-Bar, single 40 g bar: Rs 200. https://begoodshop.in/product/begood-abar-001
-- A-Bar Five Pack, 5 x 40 g: Rs 910. https://begoodshop.in/product/begood-abar-5pack
-- P-Powder, a water-mixable powder for period-day comfort, taken for 4 days (day -1 to day 3 of the period). Launching January-March 2027, only on begoodshop.in; waitlist open. Not a replacement for treatment of any medical condition (consult a doctor first); not to be consumed during pregnancy or when trying to conceive. https://begoodshop.in/#p-powder
+- [A-Bar, single 40 g bar](https://begoodshop.in/product/begood-abar-001): Rs 200.
+- [A-Bar Five Pack, 5 x 40 g](https://begoodshop.in/product/begood-abar-5pack): Rs 910.
+- [P-Powder](https://begoodshop.in/#p-powder): a water-mixable powder for period-day comfort, taken for 4 days (day -1 to day 3 of the period). Launching January-March 2027, only on begoodshop.in; waitlist open. Not a replacement for treatment of any medical condition (consult a doctor first); not to be consumed during pregnancy or when trying to conceive.
 
 ## About A-Bar
 - Key ingredients: L-Theanine, magnesium glycinate, chicory root extract.
@@ -20,10 +20,10 @@
 - Payment through Razorpay (UPI, cards, netbanking). Cash on delivery for eligible products.
 
 ## Key pages
-- Shop: https://begoodshop.in/shop
-- How it works: https://begoodshop.in/how-it-works
-- Research and nutrition: https://begoodshop.in/research
-- Guide, staying calm before exams and interviews: https://begoodshop.in/guides/calm-before-exams-interviews
-- FAQ: https://begoodshop.in/faq
-- About: https://begoodshop.in/about
-- Contact: https://begoodshop.in/contact, support@begoodshop.in or +91 80003 66966
+- [Shop](https://begoodshop.in/shop)
+- [How it works](https://begoodshop.in/how-it-works)
+- [Research and nutrition](https://begoodshop.in/research)
+- [Guide: staying calm before exams and interviews](https://begoodshop.in/guides/calm-before-exams-interviews)
+- [FAQ](https://begoodshop.in/faq)
+- [About](https://begoodshop.in/about)
+- [Contact](https://begoodshop.in/contact): support@begoodshop.in or +91 80003 66966

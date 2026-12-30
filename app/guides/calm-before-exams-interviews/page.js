@@ -7,7 +7,7 @@ const TITLE = 'How to Stay Calm Before an Exam, Interview or Presentation'
 const DESCRIPTION = 'Practical ways to manage nerves before an exam, job interview or presentation: sleep, food, caffeine, breathing and the last ten minutes. Plus where a calm-focus snack like A-Bar fits, and where it does not.'
 const PUBLISHED = '2026-12-21'
 
-export const metadata = pageMetadata(`${TITLE} | BeGood`, DESCRIPTION, PATH)
+export const metadata = pageMetadata('How to Stay Calm Before an Exam or Interview | BeGood', 'Practical ways to manage nerves before an exam or interview: sleep, food, caffeine, breathing and what to do in the last ten minutes.', PATH)
 
 const steps = [
   {

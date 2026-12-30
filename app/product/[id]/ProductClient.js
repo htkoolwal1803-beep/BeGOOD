@@ -6,8 +6,10 @@ import { ArrowRight, Brain, Check, ChevronRight, Leaf, Minus, Package, Plus, Shi
 import ProductReviews, { RatingSummary } from '@/components/ProductReviews'
 import { useCart } from '@/lib/CartContext'
 import NutritionTable from '@/components/NutritionTable'
-import { SHIPPING_CONFIG } from '@/lib/constants'
+import { DELIVERY_OPTIONS, SHIPPING_CONFIG } from '@/lib/constants'
+import { getProductById } from '@/lib/products'
 
+const maxDeliveryFee = Math.max(...DELIVERY_OPTIONS.map((option) => option.fee))
 const ingredientIcons = [Brain, Sparkles, Leaf]
 
 function PPowderPage({ product }) {
@@ -68,7 +70,7 @@ function PPowderPage({ product }) {
   )
 }
 
-export default function ProductPage({ product }) {
+export default function ProductPage({ product, initialReviews = [] }) {
   const { addToCart } = useCart()
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
@@ -115,6 +117,7 @@ export default function ProductPage({ product }) {
   }
 
   const isAbar = product.id.startsWith('begood-abar')
+  const fivePack = product.id === 'begood-abar-001' ? getProductById('begood-abar-5pack') : null
   const saving = product.compareAtPrice > product.price ? product.compareAtPrice - product.price : 0
 
   return (
@@ -147,7 +150,7 @@ export default function ProductPage({ product }) {
             <p className="kicker">{product.category}</p>
             <h1 className="mt-3 font-display text-5xl font-extrabold leading-none tracking-[-0.03em] [font-stretch:88%] sm:text-6xl">{product.name}</h1>
             <p className="mt-5 text-lg leading-8 text-[#CFC2AE]">{product.shortDescription}</p>
-            <RatingSummary product={product} className="mt-5" dark />
+            <RatingSummary product={product} initialReviews={initialReviews} className="mt-5" dark />
 
             <div className="mt-7 flex flex-wrap items-end gap-x-3 gap-y-2 border-y border-[#E2C27E]/15 py-6">
               <span className="font-display text-5xl font-extrabold text-[#F3EBDD]">₹{product.price}</span>
@@ -182,8 +185,13 @@ export default function ProductPage({ product }) {
               <p className="mt-4 text-center text-xs leading-5 text-[#B9AA93]">
                 {product.price >= SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD
                   ? 'Free delivery on this item.'
-                  : `Delivery ₹${SHIPPING_CONFIG.SHIPPING_FEE} · Free above ₹${SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD}.`}
+                  : `Delivery free to ₹${maxDeliveryFee} depending on distance · Free from ₹${SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD}, or from ₹${SHIPPING_CONFIG.FIRST_ORDER_FREE_SHIPPING_THRESHOLD} on your first order.`}
               </p>
+              {fivePack && (
+                <p className="mt-3 text-center text-sm">
+                  <Link href={`/product/${fivePack.id}`} className="font-semibold text-[#E2C27E] underline">A-Bar Five Pack: ₹{fivePack.price}, save ₹{fivePack.compareAtPrice - fivePack.price}</Link>
+                </p>
+              )}
               <p className="mt-5 text-center font-display text-lg font-bold leading-snug text-[#E2C27E]">“Remember, your results matter more than the price you are paying here.”</p>
             </div>
           </div>
@@ -263,7 +271,7 @@ export default function ProductPage({ product }) {
 
           {product.usage && <section className="rounded-[1.75rem] border border-[#E2C27E]/25 bg-[#E2C27E]/10 p-6 sm:p-8"><p className="kicker">How to enjoy it</p><p className="mt-3 text-lg leading-8 text-[#E6DCCB]">{product.usage}</p></section>}
 
-          <ProductReviews product={product} />
+          <ProductReviews product={product} initialReviews={initialReviews} />
         </div>
       </div>
     </div>

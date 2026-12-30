@@ -8,7 +8,7 @@ export default function RefundPage() {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto prose prose-lg">
           <h1 className="font-playfair text-5xl font-bold mb-8">Refund & Return Policy</h1>
-          <p className="text-[#5A4A3D] mb-8">Last updated: {new Date().toLocaleDateString()}</p>
+          <p className="text-[#5A4A3D] mb-8">Last updated: 30 December 2026</p>
 
           {/* Important Notice */}
           <div className="mb-8 p-6 bg-red-50 border-2 border-red-200 rounded-xl">
@@ -61,7 +61,7 @@ export default function RefundPage() {
             <div className="mt-6 p-4 rounded-lg bg-[#EFE6D3]/50 border border-[#E2D3B3]">
               <p className="font-semibold text-[#5A4030] mb-1">What is not a defect</p>
               <p className="text-[#5A4636] leading-relaxed">
-                A-Bar is real chocolate made without stabilisers or preservatives. In warm
+                A-Bar is real chocolate made with cocoa butter. In warm
                 weather the cocoa butter can separate and rise to the surface, leaving pale
                 streaks or a marbled, dusty appearance. This is called fat bloom. It is a
                 natural characteristic of the ingredients, the bar is perfectly safe to eat,
@@ -111,7 +111,7 @@ export default function RefundPage() {
             <p className="text-[#4A3D33] leading-relaxed">
               For any questions about our policy or to report an issue, please contact our customer support team:<br /><br />
               <strong>Email:</strong> support@begoodshop.in<br />
-              <strong>Phone:</strong> +91 8209828412<br />
+              <strong>Phone:</strong> +91 80003 66966<br />
               <strong>Hours:</strong> Monday - Friday, 9:00 AM - 6:00 PM IST<br />
               <strong>Response Time:</strong> Within 24-48 hours
             </p>

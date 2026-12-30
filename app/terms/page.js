@@ -8,7 +8,7 @@ export default function TermsPage() {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto prose prose-lg">
           <h1 className="font-playfair text-5xl font-bold mb-8">Terms & Conditions</h1>
-          <p className="text-[#5A4A3D] mb-8">Last updated: {new Date().toLocaleDateString()}</p>
+          <p className="text-[#5A4A3D] mb-8">Last updated: 30 December 2026</p>
 
           <section className="mb-8">
             <h2 className="font-playfair text-3xl font-bold mb-4">1. Acceptance of Terms</h2>
@@ -119,7 +119,7 @@ export default function TermsPage() {
             <h2 className="font-playfair text-3xl font-bold mb-4">9. Governing Law</h2>
             <p className="text-[#4A3D33] leading-relaxed">
               These Terms and Conditions are governed by the laws of India. Any disputes shall be subject to the exclusive 
-              jurisdiction of the courts in [Your City], India.
+              jurisdiction of the courts in Jaipur, Rajasthan, India.
             </p>
           </section>
 
@@ -143,7 +143,7 @@ export default function TermsPage() {
           <div className="mt-12 p-6 brand-panel">
             <p className="text-sm text-[#4A3D33] leading-relaxed">
               <strong>FSSAI Disclaimer:</strong> This product is a functional food and is not intended to diagnose, treat, 
-              cure, or prevent any disease. FSSAI License No: 
+              cure, or prevent any disease.
             </p>
           </div>
         </div>
