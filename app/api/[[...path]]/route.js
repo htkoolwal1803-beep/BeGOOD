@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { MongoClient } from 'mongodb'
 import { v4 as uuidv4 } from 'uuid'
 import crypto from 'crypto'
-import { cartHasHamper, getProductById, RETIRED_PRODUCT_IDS } from '@/lib/products'
+import { cartHasHamper, countUnits, getProductById, RETIRED_PRODUCT_IDS } from '@/lib/products'
 import { resolveDeliveryFee } from '@/lib/constants'
 import { sendEmail, getEmailStatus, layout, siteUrl, siteLink } from '@/lib/email'
 import { TEMPLATE_KEYS, DEFAULT_TEMPLATES, mergeTemplate, fillTemplate, bodyToHtml, whatsappBody } from '@/lib/emailTemplates'
@@ -475,7 +475,7 @@ export async function GET(request) {
         const orders = await db.collection('orders').find({ affiliateCode: affiliate.code }).toArray()
         const totalOrders = orders.length
         const totalUnits = orders.reduce((sum, order) => {
-          return sum + (order.products?.reduce((pSum, p) => pSum + (p.quantity || 0), 0) || 0)
+          return sum + countUnits(order.products)
         }, 0)
         const totalRevenue = orders.reduce((sum, order) => sum + (order.totalAmount || 0), 0)
         
@@ -508,7 +508,7 @@ export async function GET(request) {
       
       const totalOrders = orders.length
       const totalUnits = orders.reduce((sum, order) => {
-        return sum + (order.products?.reduce((pSum, p) => pSum + (p.quantity || 0), 0) || 0)
+        return sum + countUnits(order.products)
       }, 0)
       const totalRevenue = orders.reduce((sum, order) => sum + (order.totalAmount || 0), 0)
       
@@ -537,7 +537,7 @@ export async function GET(request) {
       
       const totalOrders = orders.length
       const totalUnits = orders.reduce((sum, order) => {
-        return sum + (order.products?.reduce((pSum, p) => pSum + (p.quantity || 0), 0) || 0)
+        return sum + countUnits(order.products)
       }, 0)
       const totalRevenue = orders.reduce((sum, order) => sum + (order.totalAmount || 0), 0)
       
@@ -545,7 +545,7 @@ export async function GET(request) {
       const ordersSummary = orders.map(order => ({
         orderId: order.orderId,
         date: order.createdAt,
-        units: order.products?.reduce((sum, p) => sum + (p.quantity || 0), 0) || 0,
+        units: countUnits(order.products),
         amount: order.totalAmount,
         pincode: order.pincode,
         status: order.status

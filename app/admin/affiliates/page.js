@@ -5,6 +5,7 @@ import { Lock, Users, Plus, Eye, EyeOff, ToggleLeft, ToggleRight, Copy, External
 import Button from '@/components/Button'
 import Link from 'next/link'
 import { adminFetch, setAdminKey } from '@/lib/adminAuth'
+import { countUnits } from '@/lib/products'
 
 export default function AdminAffiliatesPage() {
   const [authenticated, setAuthenticated] = useState(false)
@@ -247,7 +248,7 @@ export default function AdminAffiliatesPage() {
                           <p className="text-sm text-[#6B5D50]">{order.phone}</p>
                         </td>
                         <td className="p-4">
-                          {order.products?.reduce((sum, p) => sum + (p.quantity || 0), 0) || 0}
+                          {countUnits(order.products)}
                         </td>
                         <td className="p-4">{order.pincode}</td>
                         <td className="p-4 font-semibold">₹{order.totalAmount}</td>
